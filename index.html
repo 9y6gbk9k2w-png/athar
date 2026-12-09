@@ -1,0 +1,1530 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>أثر ATHAR نموذج أولي</title>
+<meta name="claude:search" content="نموذج أولي تفاعلي لمنصة أثر السياحية للمدينة المنورة: وش يناسبك اليوم، تخطيط رحلة بالذكاء الاصطناعي، عدسة أثر للتعرف على المعالم بالصور (3 صور مجانية ثم اشتراك أثر بلس)، واقع معزز لمحطة الحجاز، جولة 360 في أحد، احجز يومك وجدول مشترك للعائلة والأصدقاء، يوم مديني أصيل، ترشيحات أهل المدينة، ضيافة العائلات، دليل المطاعم، ورش، حجز موحد، سهولة الوصول لكبار السن والمكفوفين وذوي الإعاقة، 10 لغات، ولوحة الشركاء للمرشدين والفنادق وشركات العمرة. Interactive Madinah tourism app prototype.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Reem+Kufi:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday travel companion, a shipped app shown to hackathon judges
+   IDEA a pilgrim's travel passport for Madinah: stamps, routes, stories
+   PICTURE the working app itself inside a phone, opening on an illustrated Madinah skyline
+   COLOUR deep Madinah green field, limestone white app, brass accent from roshan wood
+   TYPE Reem Kufi display + IBM Plex Sans Arabic text
+   LAYOUT laptop: green field, story column + phone side by side; phone: app full screen, story below */
+:root{color-scheme:light dark;--field:light-dark(#0f4a3c,#08231c);--fink:#f3efe4;--ap:light-dark(#fbfaf6,#101915);--card:light-dark(#ffffff,#17231e);--ink:light-dark(#1b2420,#e6ede8);--mut:light-dark(#5a6862,#9fb2a8);--gf:light-dark(#0f4a3c,#1d6b55);--gt:light-dark(#0f4a3c,#83d3b3);--au:#c8963e;--aut:light-dark(#8a5f17,#e0b56a);--line:light-dark(#e4e1d8,#25342e);--soft:light-dark(#eaf2ed,#15302a);--s1:light-dark(#f4d3a0,#14303d);--s2:light-dark(#fbf4e6,#1f4552);--m1:light-dark(#d8b48c,#2c4a43);--m2:light-dark(#c2916a,#21403a);--grd:light-dark(#ecdcbc,#1a2a25);--bld:light-dark(#fffaf0,#c9d4ce);--palm:light-dark(#2f6b4f,#2a5c47)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html,body{margin:0;background:var(--field)}
+body{color:var(--ink);font:16px/1.6 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Reem Kufi","IBM Plex Sans Arabic",sans-serif;line-height:1.15;margin:0;text-wrap:balance}
+button{font:inherit;color:inherit;cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--au);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.stage{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(28px,5vw,72px);align-items:center;max-width:1240px;margin:0 auto;padding:24px max(5vw,16px);min-height:100svh}
+.story{color:var(--fink);max-width:520px}
+.story .logo{display:flex;align-items:center;gap:14px;margin-bottom:22px}
+.story .logo b{font-family:"Reem Kufi";font-size:52px;line-height:1;color:var(--au)}
+.story .logo span{font-size:15px;opacity:.85;line-height:1.3}
+.story h1{font-size:clamp(32px,4vw,46px);margin-bottom:14px}
+.story p{opacity:.88;margin:0 0 22px;max-width:62ch}
+.jr{list-style:none;margin:0 0 22px;padding:0;display:grid;gap:6px}
+.jr button{width:100%;display:grid;grid-template-columns:86px minmax(0,1fr);gap:12px;align-items:center;text-align:start;background:rgb(255 255 255/.07);border:1px solid rgb(255 255 255/.14);border-radius:14px;padding:10px 14px;color:var(--fink);min-height:52px}
+.jr button:hover{background:rgb(255 255 255/.13)}
+.jr small{color:var(--au);font-weight:600;font-size:14px}
+.note{font-size:13px;opacity:.7}
+</style>
+<main class="stage">
+<section class="story" aria-label="عن المشروع">
+ <div class="logo"><b>أثر</b><span>ATHAR<br>هاكثون طيبة السياحي</span></div>
+ <h1>اكتشف المدينة… كما لم ترها من قبل</h1>
+ <p>منصة سياحية متكاملة لزائر المدينة المنورة: تخطط رحلته بالذكاء الاصطناعي، وتحكي له قصة كل معلم بالواقع المعزز وبلغته، وتربطه بالمرشدين المعتمدين وأهل المدينة، ويحجز منها كل شيء في مكان واحد. جرّب كل خطوة من هنا:</p>
+ <ul class="jr">
+  <li><button data-go="today"><small>قبل الوصول</small><span>وش يناسبك اليوم؟ وخطط رحلتك حسب وقتك وميزانيتك</span></button></li>
+  <li><button data-go="lens"><small>عدسة أثر</small><span>صوّر جبل أحد واسمع قصته بلغتك (3 صور مجانية)</span></button></li>
+  <li><button data-go="ar"><small>أثناء الزيارة</small><span>وجّه الكاميرا وشاهد محطة الحجاز كما كانت عام 1908م</span></button></li>
+  <li><button data-go="pkg"><small>مع أهل المدينة</small><span>يوم مديني أصيل، ضيافة العائلات، الأكل والورش</span></button></li>
+  <li><button data-go="myday"><small>احجز يومك</small><span>جدول واحد للعائلة والأصدقاء، وحجز الكل بخطوة</span></button></li>
+  <li><button data-go="vr"><small>لا تستطيع الوصول؟</small><span>جولة 360° في جبل أحد قبل أن تصل</span></button></li>
+  <li><button data-act="a11y"><small>للجميع</small><span>كبار السن والمكفوفين وذوي الإعاقة، و10 لغات</span></button></li>
+  <li><button data-go="partners"><small>للشركاء</small><span>المرشدون والمضيفون والفنادق وشركات العمرة</span></button></li>
+  <li><button data-go="trip"><small>بعد الزيارة</small><span>ألبوم رحلتك وأختام جواز المدينة</span></button></li>
+ </ul>
+ <p class="note">نموذج أولي تفاعلي: المرشدون والمضيفون والأسعار والتقييمات والطقس بيانات تجريبية، ومواقع الخريطة وأوقات الصلاة تقريبية.</p>
+</section>
+
+<style>
+.phone{position:relative;width:390px;height:min(820px,calc(100svh - 48px));min-height:640px;background:var(--ap);border:10px solid #0b0f0d;border-radius:46px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 30px 60px rgb(0 0 0/.35)}
+.sb{display:flex;justify-content:space-between;align-items:center;padding:8px 22px 0;font-size:13px;font-weight:600;direction:ltr;height:30px;flex:none}
+.top{display:flex;align-items:center;gap:10px;padding:8px 16px 10px;flex:none}
+.top .brand{font-family:"Reem Kufi";font-size:26px;color:var(--gt);font-weight:700;line-height:1}
+.top .brand small{font-family:"IBM Plex Sans Arabic";font-size:12px;color:var(--mut);font-weight:500;margin-inline-start:6px}
+.top .sp{flex:1}
+.pill{border:1px solid var(--line);background:var(--card);border-radius:999px;min-height:36px;padding:0 12px;font-size:14px;font-weight:600;display:inline-flex;align-items:center;gap:6px}
+.back{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);display:grid;place-items:center}
+.view{flex:1;overflow-y:auto;overflow-x:hidden;position:relative;scroll-behavior:smooth}
+.scr{padding:4px 16px 24px}
+.nav{flex:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid var(--line);background:var(--card);padding:6px 4px 10px}
+.nav button{background:none;border:0;display:grid;justify-items:center;gap:2px;font-size:12px;font-weight:600;color:var(--mut);min-height:48px;padding:4px 0}
+.nav button[aria-current=true]{color:var(--gt)}
+.nav svg{width:24px;height:24px}
+.ico{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.h2{font-size:24px;margin:6px 0 4px;color:var(--ink)}
+.sub{color:var(--mut);font-size:14px;margin:0 0 14px}
+.btn{border:0;border-radius:14px;min-height:48px;padding:0 18px;font-weight:600;background:var(--gf);color:#fff;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn.alt{background:var(--soft);color:var(--gt)}
+.btn.w{width:100%}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;min-height:40px;padding:0 14px;font-size:14px;font-weight:500}
+.chip[aria-pressed=true]{background:var(--gf);color:#fff;border-color:transparent}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px}
+.lbl{font-size:14px;font-weight:600;margin:16px 0 8px;display:block}
+.toast{position:absolute;inset-inline:16px;bottom:84px;background:#0b0f0d;color:#fff;border-radius:14px;padding:12px 16px;font-size:14px;z-index:30;transform:translateY(20px);opacity:0;transition:.3s;pointer-events:none}
+.toast.on{transform:none;opacity:1}
+@media(max-width:980px){.stage{grid-template-columns:minmax(0,1fr);justify-items:center}.story{order:2;max-width:640px}.phone{order:1}}
+@media(max-width:600px){.stage{padding:0;gap:0}.phone{width:100%;height:100svh;min-height:0;border:0;border-radius:0;box-shadow:none}.sb{display:none}.story{padding:32px 16px}}
+</style>
+<div class="phone" id="app" dir="rtl" lang="ar">
+ <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></symbol>
+  <symbol id="i-plan" viewBox="0 0 24 24"><circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="6" r="2.2"/><path d="M8 18h6a3 3 0 0 0 0-6h-4a3 3 0 0 1 0-6h6"/></symbol>
+  <symbol id="i-map" viewBox="0 0 24 24"><path d="M12 21s-6-5.6-6-11a6 6 0 0 1 12 0c0 5.4-6 11-6 11z"/><circle cx="12" cy="10" r="2.3"/></symbol>
+  <symbol id="i-guide" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
+  <symbol id="i-trip" viewBox="0 0 24 24"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11M9 8h6"/></symbol>
+  <symbol id="i-ar" viewBox="0 0 24 24"><path d="M4 8V5h3M17 5h3v3M20 16v3h-3M7 19H4v-3"/><path d="m12 7 4 2.3v4.6L12 16l-4-2.1V9.3z"/></symbol>
+  <symbol id="i-vr" viewBox="0 0 24 24"><path d="M3 9a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2h-4l-2-3h-2l-2 3H5a2 2 0 0 1-2-2z"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8M8 13h5"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M20 12 4 4l3 8-3 8z"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  <symbol id="i-cam" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+  <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 10v4h4l5 4V6L8 10zM16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M19 15A8 8 0 0 1 9 5a8 8 0 1 0 10 10z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M5 19l1.5-1.5M17.5 6.5 19 5"/></symbol>
+  <symbol id="i-ticket" viewBox="0 0 24 24"><path d="M4 7h16v3a2 2 0 0 0 0 4v3H4v-3a2 2 0 0 0 0-4z"/><path d="M14 8v8" stroke-dasharray="2 2"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 19a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.5"/><path d="M15.5 14.5A5 5 0 0 1 21 19"/></symbol>
+  <symbol id="i-host" viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v9H4z"/><path d="M12 17s-3-2-3-4a1.5 1.5 0 0 1 3-.5 1.5 1.5 0 0 1 3 .5c0 2-3 4-3 4z"/></symbol>
+  <symbol id="i-cup" viewBox="0 0 24 24"><path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16M9 3c-1 1.5 1 2 0 4M12 3c-1 1.5 1 2 0 4"/></symbol>
+  <symbol id="i-hand" viewBox="0 0 24 24"><path d="M14 4l6 6-8 8H6v-6z"/><path d="M11 7l6 6M6 18l-2 2"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></symbol>
+  <symbol id="i-lens" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/><path d="M18.5 3.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4M8 14h3M8 17h6"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.7 1.8 1.8.7-1.8.7L19 21l-.7-1.8-1.8-.7 1.8-.7z"/></symbol>
+  <symbol id="i-a11y" viewBox="0 0 24 24"><circle cx="12" cy="4.5" r="1.8"/><path d="M5 8.5l7 1.5 7-1.5M12 10v4.5l-3 6M12 14.5l3 6"/></symbol>
+  <symbol id="i-biz" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 12h18"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="m6 14 6-6 6 6"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="m8.2 10.8 7.6-3.6M8.2 13.2l7.6 3.6"/></symbol>
+  <symbol id="i-palm" viewBox="0 0 40 60"><path d="M21 60c-1-18 0-30 3-40" stroke="#5b3f26" stroke-width="3" fill="none"/><path d="M24 20C16 12 6 14 0 20c8-3 15-3 24 0zM24 20c4-10 14-14 22-10-8 0-15 4-22 10zM24 20c-2-10-10-16-18-16 7 3 13 9 18 16zM24 20c8-4 16 0 20 8-6-5-13-7-20-8zM24 20c-8 0-14 6-16 14 4-7 9-11 16-14z"/></symbol>
+ </svg>
+ <div class="sb"><span>9:41</span><span>5G ▮▮▮</span></div>
+ <div class="top">
+  <button class="back" id="back" hidden aria-label="رجوع"><svg class="ico"><use href="#i-back"/></svg></button>
+  <div class="brand">أثر<small>ATHAR</small></div>
+  <div class="sp"></div>
+  <button class="pill" id="readBtn" hidden aria-label="اقرأ الشاشة"><svg class="ico" style="width:18px;height:18px"><use href="#i-sound"/></svg></button>
+  <button class="pill" id="a11yBtn" aria-label="سهولة الوصول"><svg class="ico" style="width:20px;height:20px"><use href="#i-a11y"/></svg></button>
+  <button class="pill" id="langBtn" aria-label="Language"><svg class="ico" viewBox="0 0 24 24" style="width:18px;height:18px"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span id="langLbl">EN</span></button>
+ </div>
+ <div class="clbar" id="clBar" hidden></div>
+ <div class="view" id="view">
+
+<style>
+.greet{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin:4px 0 12px}
+.greet h2{font-size:28px;color:var(--ink)}
+.hero{border-radius:22px;overflow:hidden;height:170px;position:relative;margin-bottom:14px}
+.hero svg{width:100%;height:100%;display:block}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin:-4px 0 14px}
+.tags>span{background:var(--soft);color:var(--gt);border-radius:999px;padding:4px 10px;font-size:13px;font-weight:600;display:inline-flex;gap:5px;align-items:center}
+.tags .ico{width:16px;height:16px}
+.grid6{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;text-align:start;display:grid;gap:6px;min-height:118px;align-content:start}
+.tile .ic{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:#fff}
+.tile b{font-size:16px}.tile span{font-size:13px;color:var(--mut);line-height:1.4}
+.ask{margin:14px 0;display:flex;align-items:center;gap:10px;width:100%;border:1px solid var(--line);background:var(--soft);color:var(--gt);border-radius:16px;min-height:54px;padding:0 14px;font-weight:600;text-align:start}
+.hs{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+.hs>*{scroll-snap-align:start;flex:0 0 168px}
+.near{border-radius:16px;background:var(--card);border:1px solid var(--line);padding:12px;text-align:start;display:grid;gap:4px}
+.near .dot{width:10px;height:10px;border-radius:50%;display:inline-block;margin-inline-end:6px}
+.near b{font-size:15px;line-height:1.3}.near span{font-size:13px;color:var(--mut)}
+.todayCard{width:100%;display:flex;gap:12px;align-items:center;text-align:start;border:0;border-radius:18px;padding:14px;margin:0 0 12px;background:linear-gradient(120deg,#c8963e,#a8742a);color:#fff}
+.todayCard b{display:block;font-size:17px}.todayCard span span{font-size:13px;opacity:.92;line-height:1.4;display:block}
+.tci{width:44px;height:44px;border-radius:50%;background:rgb(255 255 255/.22);display:grid;place-items:center;flex:none}
+.pkgBan{width:100%;text-align:start;border:0;border-radius:20px;padding:16px;margin:14px 0 0;background:var(--gf);color:#fff;display:grid;gap:4px;position:relative;overflow:hidden}
+.pkgBan::after{content:"";position:absolute;inset-inline-end:-30px;top:-30px;width:120px;height:120px;border-radius:50%;border:14px solid rgb(200 150 62/.35)}
+.pkgBan b{font-family:"Reem Kufi";font-size:24px;line-height:1.2}.pkgBan .pb1{font-size:12px;color:#f0c779;font-weight:600}.pkgBan .pb2{font-size:13px;opacity:.9;line-height:1.5}.pkgBan .pb3{font-size:13px;font-weight:600;color:#f0c779;margin-top:4px}
+.gem{border-radius:16px;background:var(--card);border:1px solid var(--line);padding:12px;text-align:start;display:grid;gap:4px;flex-basis:200px!important}
+.gem b{font-size:15px;line-height:1.3}.gem span{font-size:13px;color:var(--mut);line-height:1.45}.gem .k{color:var(--aut);font-weight:600;font-size:12px}
+.clbar{flex:none;margin:0 16px 6px;background:var(--soft);color:var(--gt);border-radius:12px;padding:6px 12px;font-size:12px;font-weight:600;line-height:1.4}
+#app.senior .scr{zoom:1.14}#app.senior .adv{display:none!important}#app.senior .nav span{font-size:13px}#app.senior .tile>span:not(.ic){display:none}#app.senior .tile{min-height:96px}
+#app.hc{--ink:#000;--mut:#1d1d1d;--line:#3a3a3a;--card:#fff;--ap:#fff;--soft:#dfeee6;--gt:#003b2c;--gf:#003b2c;--aut:#5c3d00}
+#app.hc .tile,#app.hc .card,#app.hc .chip,#app.hc .ex,#app.hc .lc{border-width:2px}
+</style>
+<section class="scr" id="s-home">
+ <div class="greet"><h2 data-en="You're in Madinah… where shall we start?">أنت في المدينة… من أين نبدأ؟</h2></div>
+ <div class="hero">
+  <svg viewBox="0 0 360 170" preserveAspectRatio="xMidYMax slice" aria-label="رسم للمدينة المنورة وجبل أحد">
+   <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--s1)"/><stop offset="1" style="stop-color:var(--s2)"/></linearGradient></defs>
+   <rect width="360" height="170" fill="url(#sky)"/>
+   <circle cx="286" cy="50" r="20" fill="#f2b84b" opacity=".9"/>
+   <path d="M0 112 40 86l30 10 40-34 40 18 40-22 40 18 40-10 40 22 50-14v96H0z" fill="var(--m1)"/>
+   <path d="M0 130q60-18 120-6t120-4 120-2v52H0z" fill="var(--m2)"/>
+   <g fill="var(--bld)"><rect x="60" y="118" width="40" height="30"/><rect x="96" y="124" width="30" height="24"/><rect x="236" y="120" width="44" height="28"/><rect x="276" y="126" width="34" height="22"/><rect x="132" y="112" width="104" height="36"/></g>
+   <g fill="#8d6b49" opacity=".55"><rect x="140" y="124" width="8" height="12" rx="4"/><rect x="156" y="124" width="8" height="12" rx="4"/><rect x="204" y="124" width="8" height="12" rx="4"/><rect x="220" y="124" width="8" height="12" rx="4"/></g>
+   <rect x="168" y="100" width="34" height="14" fill="var(--bld)"/>
+   <path d="M166 102q19-34 38 0z" fill="#1f7a55"/><path d="M185 70v-8" stroke="#c8963e" stroke-width="2"/>
+   <g fill="var(--bld)"><rect x="144" y="70" width="7" height="44"/><rect x="219" y="70" width="7" height="44"/></g>
+   <g fill="#c8963e"><path d="M144 70l3.5-12 3.5 12z"/><path d="M219 70l3.5-12 3.5 12z"/></g>
+   <rect y="146" width="360" height="24" fill="var(--grd)"/>
+   <g fill="var(--palm)"><use href="#i-palm" x="10" y="98" width="36" height="54"/><use href="#i-palm" x="40" y="108" width="28" height="42"/><use href="#i-palm" x="306" y="96" width="38" height="56"/></g>
+  </svg>
+ </div>
+ <div class="tags"><span id="prayTag"><svg class="ico"><use href="#i-moon"/></svg>…</span><span><svg class="ico"><use href="#i-sun"/></svg><span data-en="24° sunny (sample)">24° مشمس (تجريبي)</span></span></div>
+ <button class="todayCard" data-go="today"><span class="tci"><svg class="ico"><use href="#i-spark"/></svg></span><span><b data-en="What suits you today?">وش يناسبك اليوم؟</b><span data-en="AI picks for your time, budget, weather and interests">اقتراحات ذكية حسب وقتك وميزانيتك والطقس واهتماماتك</span></span></button>
+ <div class="grid6" id="tiles"></div>
+ <button class="pkgBan adv" data-go="pkg"><span class="pb1" data-en="Ready-made local experience">تجربة جاهزة من أهل المدينة</span><b data-en="An authentic Madinah day">يوم مديني أصيل</b><span class="pb2" data-en="Morning guide → local breakfast → craft workshop → host family coffee">مرشد صباحي ← فطور يرشحه أهلها ← ورشة حرفية ← ضيافة مع عائلة</span><span class="pb3" data-en="Book it all, or pick your stops">احجزه كاملًا أو اختر محطاتك</span></button>
+ <h3 class="h2 adv" style="font-size:19px;margin-top:20px" data-en="Live Madinah with its people">عِش المدينة مع أهلها</h3>
+ <p class="sub adv" data-en="Local picks, host families, food and hands-on workshops">ترشيحات أهلها، وضيافة عائلاتها، وأكلها، وورشها</p>
+ <div class="grid6 adv" id="tiles2"></div>
+ <button class="ask" data-go="book" style="background:var(--gf);color:#fff;border-color:transparent"><svg class="ico"><use href="#i-ticket"/></svg><span data-en="Book anything: tours, hosts, workshops, tickets, tables">احجز أي شيء: جولات، ضيافة، ورش، تذاكر، ومطاعم</span></button>
+ <button class="ask" data-go="chat"><svg class="ico"><use href="#i-chat"/></svg><span data-en="Ask the AI guide: “I have two hours, what should I visit?”">اسأل المرشد الذكي: «عندي ساعتين، وش تنصحني أزور؟»</span></button>
+ <h3 class="h2 adv" style="font-size:19px" data-en="Only locals know these">ما يعرفه إلا أهل المدينة</h3>
+ <p class="sub adv" data-en="Places many visitors miss, with their stories">أماكن يفوتها كثير من الزوار، مع قصصها</p>
+ <div class="hs adv" id="gemList"></div>
+ <h3 class="h2" style="font-size:19px;margin-top:14px" data-en="Near you">قريب منك</h3>
+ <p class="sub" data-en="Sample location: near the Prophet's Mosque">موقعك التجريبي: قرب المسجد النبوي</p>
+ <div class="hs" id="nearList"></div>
+ <div class="grid6 adv" style="margin-top:16px">
+  <button class="tile" data-go="myday"><span class="ic" style="background:#6b3b22"><svg class="ico"><use href="#i-users"/></svg></span><b data-en="Family & friends plan">جدولنا مع العائلة والأصدقاء</b><span data-en="One shared day plan for everyone">جدول سياحي واحد يشاركه الجميع</span></button>
+  <button class="tile" data-go="partners"><span class="ic" style="background:#21295c"><svg class="ico"><use href="#i-biz"/></svg></span><b data-en="For partners">للشركاء</b><span data-en="Guides, hosts, hotels, Umrah companies">المرشدون، المضيفون، الفنادق، وشركات العمرة</span></button>
+ </div>
+</section>
+
+<style>
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.range{width:100%;accent-color:var(--au);height:32px}
+.hrsOut{font-family:"Reem Kufi";font-size:30px;color:var(--gt);line-height:1}
+select{font:inherit;font-size:16px;width:100%;min-height:46px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 10px}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--soft);border-radius:14px;padding:4px;gap:4px}
+.seg button{border:0;background:none;border-radius:10px;min-height:40px;font-size:14px;font-weight:600;color:var(--gt)}
+.seg button[aria-pressed=true]{background:var(--card);box-shadow:0 1px 3px rgb(0 0 0/.15)}
+.opts{display:grid;gap:6px}.opts label{display:flex;gap:10px;align-items:center;font-size:14px;min-height:36px}
+.opts input{width:20px;height:20px;accent-color:var(--gf)}
+.res{margin-top:18px}
+.sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.sum div{background:var(--soft);border-radius:14px;padding:10px;text-align:center}
+.sum b{display:block;font-family:"Reem Kufi";font-size:24px;color:var(--gt);line-height:1.1;white-space:nowrap}.sum span{font-size:13px;color:var(--mut)}
+.mini{border-radius:18px;overflow:hidden;border:1px solid var(--line);margin-bottom:14px}
+.mini svg{display:block;width:100%;height:auto}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:72px minmax(0,1fr);gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.tl .t{font-weight:700;font-size:15px;white-space:nowrap;color:var(--gt)}
+.tl b{display:block;font-size:16px}.tl span{font-size:13px;color:var(--mut);display:block}
+.tl .mv{padding:4px 0;border:0}.tl .mv span{display:flex;gap:6px;align-items:center}
+.tl .nt{color:var(--aut);font-weight:500}
+.num{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;color:#fff;font-size:12px;font-weight:700;margin-inline-end:6px;vertical-align:1px}
+</style>
+<section class="scr" id="s-plan" hidden>
+ <h2 class="h2" data-en="Plan your trip with AI">خطط رحلتك بالذكاء الاصطناعي</h2>
+ <p class="sub" data-en="Tell us your time and interests; we build the route around distance, crowds and prayer times.">أخبرنا بوقتك واهتماماتك، ونرتّب لك مسارًا يراعي المسافة والازدحام وأوقات الصلاة.</p>
+ <div class="card">
+  <div class="row2">
+   <div><span class="lbl" style="margin-top:0" data-en="Time available">الوقت المتاح</span><div class="hrsOut"><output id="hrsOut">5</output> <small style="font-size:16px" data-en="hours">ساعات</small></div><input class="range" type="range" id="hrs" min="2" max="10" value="5" aria-label="hours"></div>
+   <div><label class="lbl" style="margin-top:0" for="st" data-en="Start at">نبدأ الساعة</label><select id="st"></select></div>
+  </div>
+  <span class="lbl" data-en="Interests">اهتماماتك</span>
+  <div class="chips" id="ints"></div>
+  <span class="lbl" data-en="Who's coming?">من معك؟</span>
+  <div class="seg" id="grp"><button data-v="solo" data-en="Solo">فرد</button><button data-v="family" aria-pressed="true" data-en="Family">عائلة</button><button data-v="group" data-en="Group">مجموعة</button></div>
+  <span class="lbl" data-en="Take into account">يراعي النظام</span>
+  <div class="opts">
+   <label><input type="checkbox" id="oPray" checked><span data-en="Prayer times">أوقات الصلاة</span></label>
+   <label><input type="checkbox" id="oCrowd" checked><span data-en="Avoid peak crowds">تجنّب أوقات الذروة</span></label>
+   <label><input type="checkbox" id="oFood" checked><span data-en="A rest and food stop">استراحة وطعام في الطريق</span></label>
+   <label><input type="checkbox" id="oWheel"><span data-en="Wheelchair-friendly route (elderly & disabled)">مسار ميسّر للكراسي المتحركة (كبار السن وذوي الإعاقة)</span></label>
+  </div>
+  <button class="btn w" id="mk" style="margin-top:14px"><svg class="ico"><use href="#i-plan"/></svg><span data-en="Build my route">أنشئ مساري</span></button>
+ </div>
+ <div class="res" id="planRes"></div>
+</section>
+
+<style>
+.mapbox{border-radius:20px;overflow:hidden;border:1px solid var(--line);background:var(--card)}
+.mapbox svg{display:block;width:100%;height:auto}
+.pin{cursor:pointer}
+.lst{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:6px}
+.lst button{width:100%;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;text-align:start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;min-height:52px}
+.lst small{color:var(--mut);font-size:13px;white-space:nowrap}
+.lst span span{display:block;font-size:13px;color:var(--mut)}
+</style>
+<section class="scr" id="s-map" hidden>
+ <h2 class="h2" data-en="Discover the sites">اكتشف المواقع</h2>
+ <p class="sub" data-en="Tap a pin for its story, AR, VR or a passport stamp. Locations are approximate.">اضغط على أي موقع لقصته وتجربة AR أو VR وختم الجواز. المواقع تقريبية.</p>
+ <div class="chips" id="mapF" style="margin-bottom:10px"></div>
+ <div class="mapbox" id="mapBox"></div>
+ <ul class="lst" id="mapList"></ul>
+</section>
+
+<style>
+.arv{position:relative;aspect-ratio:360/440;border-radius:22px;overflow:hidden;background:#222}
+.arv svg,.arv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.arv .corner{position:absolute;inset:12px;pointer-events:none;background:linear-gradient(#fff,#fff) 0 0/22px 3px,linear-gradient(#fff,#fff) 0 0/3px 22px,linear-gradient(#fff,#fff) 100% 0/22px 3px,linear-gradient(#fff,#fff) 100% 0/3px 22px,linear-gradient(#fff,#fff) 0 100%/22px 3px,linear-gradient(#fff,#fff) 0 100%/3px 22px,linear-gradient(#fff,#fff) 100% 100%/22px 3px,linear-gradient(#fff,#fff) 100% 100%/3px 22px;background-repeat:no-repeat;opacity:.9}
+.arv .det{position:absolute;top:14px;inset-inline:14px;margin:auto;width:max-content;max-width:calc(100% - 28px);background:rgb(11 15 13/.72);color:#fff;font-size:13px;font-weight:600;border-radius:999px;padding:6px 12px}
+.hot{position:absolute;width:30px;height:30px;margin:-15px;border-radius:50%;border:2px solid #fff;background:rgb(200 150 62/.9);box-shadow:0 0 0 0 rgb(200 150 62/.6);animation:pulse 2s infinite}
+@keyframes pulse{to{box-shadow:0 0 0 14px rgb(200 150 62/0)}}
+.train{transform:translateX(420px);transition:transform 2.6s cubic-bezier(.2,.7,.2,1)}
+.past .train{transform:none}
+.sepia{opacity:0;transition:opacity 1s}.past .sepia{opacity:1}
+.arv .cap{position:absolute;inset-inline:12px;bottom:12px;background:rgb(11 15 13/.8);color:#fff;border-radius:16px;padding:12px 14px;font-size:15px}
+.arv .cap b{display:block;color:#f0c779;font-size:14px}
+.bar{height:4px;background:rgb(255 255 255/.25);border-radius:4px;margin-top:8px;overflow:hidden}.bar i{display:block;height:100%;background:#f0c779;width:0}
+.tog{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}
+.chap{display:grid;gap:8px;margin-top:10px}
+.chap details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+.chap summary{font-weight:600;cursor:pointer;min-height:32px;display:flex;align-items:center}
+.chap p{margin:6px 0 2px;font-size:15px}
+.file{display:flex;align-items:center;justify-content:center;gap:8px;border:1px dashed var(--line);border-radius:14px;min-height:48px;font-size:14px;font-weight:600;color:var(--gt);cursor:pointer}
+.file input{position:absolute;opacity:0;width:1px;height:1px}
+</style>
+<section class="scr" id="s-ar" hidden>
+ <h2 class="h2" data-en="Live history with AR">عِش التاريخ بالـ AR</h2>
+ <p class="sub" data-en="Point the camera at the Hejaz Railway station and switch to 1908.">وجّه الكاميرا إلى محطة سكة حديد الحجاز، ثم انتقل إلى عام 1908م.</p>
+ <div class="arv" id="arv">
+  <img id="arImg" alt="" hidden>
+  <svg viewBox="0 0 360 440" preserveAspectRatio="xMidYMid slice" aria-label="مشهد محطة سكة حديد الحجاز">
+   <defs><linearGradient id="arSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fc3dc"/><stop offset="1" stop-color="#eaf3f2"/></linearGradient></defs>
+   <g id="arNow">
+    <rect width="360" height="440" fill="url(#arSky)"/>
+    <rect y="276" width="360" height="164" fill="#cdbb9b"/>
+    <rect x="30" y="150" width="300" height="128" fill="#d6c19c"/>
+    <rect x="30" y="150" width="300" height="8" fill="#b9a27c"/>
+    <rect x="130" y="104" width="100" height="50" fill="#d6c19c"/><rect x="130" y="104" width="100" height="6" fill="#b9a27c"/>
+    <g fill="#5b4632"><rect x="146" y="120" width="14" height="22" rx="7"/><rect x="173" y="120" width="14" height="22" rx="7"/><rect x="200" y="120" width="14" height="22" rx="7"/></g>
+    <g fill="#5b4632" id="arches"></g>
+    <rect x="0" y="276" width="360" height="14" fill="#b4a283"/>
+    <path d="M140 440 172 300M220 440 188 300" stroke="#6d675e" stroke-width="5"/>
+    <path d="M60 440 150 300M300 440 210 300" stroke="#8b857a" stroke-width="3" opacity=".6"/>
+    <g stroke="#7c6a52" stroke-width="4" opacity=".5"><path d="M150 420h60M157 390h46M163 362h34M167 338h26M170 318h20"/></g>
+   </g>
+   <rect class="sepia" width="360" height="440" fill="#a0703a" opacity=".2" style="mix-blend-mode:multiply"/>
+   <g class="train"><g transform="translate(18 238)">
+    <g fill="#e9e4da" opacity=".85"><circle cx="24" cy="-34" r="9"/><circle cx="34" cy="-48" r="12"/><circle cx="50" cy="-62" r="15"/></g>
+    <rect x="0" y="0" width="112" height="36" rx="9" fill="#1f1f1f"/>
+    <rect x="16" y="-20" width="12" height="22" fill="#2a2a2a"/><rect x="13" y="-24" width="18" height="6" fill="#3a3a3a"/>
+    <path d="M52 0q8-14 16 0z" fill="#3a3a3a"/>
+    <rect x="104" y="-22" width="44" height="58" rx="3" fill="#262626"/><rect x="114" y="-14" width="24" height="16" fill="#e8c77a"/>
+    <rect x="0" y="22" width="148" height="5" fill="#8b1e1e"/>
+    <g fill="#333" stroke="#8a8a8a" stroke-width="3"><circle cx="22" cy="44" r="12"/><circle cx="52" cy="44" r="12"/><circle cx="82" cy="44" r="12"/><circle cx="128" cy="46" r="9"/></g>
+    <rect x="156" y="-10" width="130" height="48" rx="4" fill="#6b3b22"/><rect x="156" y="-14" width="130" height="6" rx="3" fill="#4d2a18"/>
+    <g fill="#f0dca8"><rect x="166" y="0" width="18" height="16" rx="2"/><rect x="192" y="0" width="18" height="16" rx="2"/><rect x="218" y="0" width="18" height="16" rx="2"/><rect x="244" y="0" width="18" height="16" rx="2"/></g>
+    <g fill="#333"><circle cx="176" cy="44" r="8"/><circle cx="266" cy="44" r="8"/></g>
+   </g></g>
+  </svg>
+  <div class="corner"></div>
+  <div class="det" id="arDet"></div>
+  <div id="arHots"></div>
+  <div class="cap" id="arCap" hidden></div>
+ </div>
+ <div class="tog">
+  <button class="btn" id="arToggle"></button>
+  <label class="file"><svg class="ico"><use href="#i-cam"/></svg><span data-en="Use your camera">استخدم كاميرتك</span><input type="file" id="arFile" accept="image/*" capture="environment"></label>
+ </div>
+ <div class="tog" style="margin-top:0">
+  <button class="btn alt" id="ar60"><span data-en="60-second story">تجربة 60 ثانية</span></button>
+  <button class="btn alt" id="arFull"><span data-en="Full experience">التجربة الكاملة</span></button>
+ </div>
+ <div class="chap" id="arChap" hidden></div>
+</section>
+
+<style>
+.vrw{position:relative;border-radius:22px;overflow:hidden;background:#9cc9df}
+.vrs{overflow-x:auto;scrollbar-width:none;cursor:grab;touch-action:pan-x}
+.vrs::-webkit-scrollbar{display:none}
+.vrin{position:relative;width:1440px;height:300px}
+.vrin svg{display:block}
+.vrin .hot{top:var(--y);left:var(--x);margin:-15px}
+.cmp{position:absolute;top:12px;inset-inline-end:12px;width:52px;height:52px;border-radius:50%;background:rgb(11 15 13/.7);display:grid;place-items:center;pointer-events:none}
+.cmp i{width:4px;height:34px;background:linear-gradient(#e0574a 50%,#fff 50%);border-radius:2px;display:block}
+.vrhint{position:absolute;bottom:12px;inset-inline:0;margin:auto;width:max-content;background:rgb(11 15 13/.7);color:#fff;border-radius:999px;padding:5px 12px;font-size:13px;pointer-events:none}
+.info{margin-top:12px}
+.info h3{font-size:20px;margin-bottom:4px}.info p{margin:0 0 10px;font-size:15px}
+.soon{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}.soon span{font-size:13px;border:1px dashed var(--line);border-radius:999px;padding:4px 10px;color:var(--mut)}
+</style>
+<section class="scr" id="s-vr" hidden>
+ <h2 class="h2" data-en="Explore virtually">استكشف افتراضيًا</h2>
+ <p class="sub" data-en="Mount Uhud in 360°: drag to look around and tap the golden points.">جبل أحد بزاوية 360°: اسحب لتنظر حولك، واضغط النقاط الذهبية.</p>
+ <div class="vrw">
+  <div class="vrs" id="vrs" dir="ltr"><div class="vrin" id="vrin"></div></div>
+  <div class="cmp"><i id="needle"></i></div>
+  <div class="vrhint" data-en="← drag →">← اسحب →</div>
+ </div>
+ <div class="card info" id="vrInfo"></div>
+ <span class="lbl" data-en="From the virtual tour to the real visit">من الجولة الافتراضية إلى الزيارة الفعلية</span>
+ <div class="acts"><button class="btn" data-it="t3" data-en="Premium VR: Battle of Uhud">VR مميز: غزوة أحد</button><button class="btn alt" data-it="g0-1" data-en="Book a guide for Uhud">احجز مرشدًا لأحد</button></div>
+ <button class="btn alt w" style="margin-top:8px" data-add="site|uhud" data-en="+ Add Uhud to my day">+ أضف جبل أحد ليومي</button>
+ <p class="sub" style="margin:14px 0 4px" data-en="Coming next in VR">جولات قادمة</p>
+ <div class="soon"><span data-en="Qasr Urwa ibn al-Zubayr">قصر عروة بن الزبير</span><span data-en="Battle of the Trench site">موقع غزوة الخندق</span><span data-en="Hejaz Railway Museum">متحف سكة الحجاز</span></div>
+</section>
+
+<style>
+.gl{display:grid;gap:10px;margin-top:12px}
+.g{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;text-align:start;width:100%}
+.av{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;color:#fff;font-family:"Reem Kufi";font-size:22px}
+.g b{font-size:16px;display:block}.g .m{font-size:13px;color:var(--mut);display:block}
+.g .r{display:flex;justify-content:space-between;align-items:center;margin-top:6px;font-size:14px;gap:8px;flex-wrap:wrap}
+.g .r b{font-size:15px;white-space:nowrap;color:var(--gt)}
+.lg{display:flex;gap:4px;flex-wrap:wrap;margin-top:4px}.lg span{font-size:12px;background:var(--soft);color:var(--gt);border-radius:6px;padding:1px 7px;font-weight:600}
+.badge{font-size:12px;color:var(--aut);font-weight:600}
+</style>
+<section class="scr" id="s-guides" hidden>
+ <h2 class="h2" data-en="Book a certified guide">احجز مرشدك</h2>
+ <p class="sub" data-en="The app connects you with Madinah's certified guides, it doesn't replace them. Sample data.">المنصة تصلك بالمرشدين المعتمدين في المدينة ولا تحل محلهم. بيانات تجريبية.</p>
+ <div class="chips" id="gF"></div>
+ <div class="gl" id="gList"></div>
+</section>
+
+<style>
+.chat{display:flex;flex-direction:column;gap:10px;min-height:340px}
+.msg{max-width:86%;padding:10px 14px;border-radius:18px;font-size:15px;line-height:1.55}
+.msg.u{align-self:flex-start;background:var(--gf);color:#fff;border-end-start-radius:6px}
+.msg.b{align-self:flex-end;background:var(--card);border:1px solid var(--line);border-end-end-radius:6px}
+.msg .ref{display:block;margin-top:6px;font-size:13px;color:var(--aut)}
+.msg ol{margin:6px 0 0;padding-inline-start:20px}
+.cin{position:sticky;bottom:0;background:var(--ap);padding:10px 0 4px;display:flex;gap:8px}
+.cin input{flex:1;font:inherit;font-size:16px;min-height:48px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 14px}
+.cin button{width:48px;height:48px;border-radius:14px;border:0;background:var(--gf);color:#fff;display:grid;place-items:center}
+#app[dir=rtl] .cin svg{transform:scaleX(-1)}#app[dir=ltr] #back svg{transform:scaleX(-1)}
+.qk{display:flex;gap:6px;overflow-x:auto;padding:6px 0}.qk .chip{flex:none;font-size:13px;min-height:36px}
+</style>
+<section class="scr" id="s-chat" hidden>
+ <h2 class="h2" data-en="AI tour guide">المرشد السياحي الذكي</h2>
+ <p class="sub" id="chatAI"></p>
+ <div class="chat" id="chat"></div>
+ <div class="qk" id="qk"></div>
+ <form class="cin" id="cform"><input id="cq" autocomplete="off" placeholder="اكتب سؤالك…" data-enph="Type your question…"><button aria-label="إرسال"><svg class="ico"><use href="#i-send"/></svg></button></form>
+</section>
+
+<style>
+.tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;background:var(--soft);border-radius:14px;padding:4px;margin-bottom:14px}
+.tabs button{border:0;background:none;border-radius:10px;min-height:42px;font-weight:600;color:var(--gt)}
+.tabs button[aria-pressed=true]{background:var(--card);box-shadow:0 1px 3px rgb(0 0 0/.15)}
+.vis{display:grid;gap:10px}
+.v{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.v .ph{height:120px;position:relative;display:grid;place-items:center;color:#fff}
+.v .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.v .ph b{font-family:"Reem Kufi";font-size:34px;opacity:.35}
+.v .bd{padding:12px 14px}.v .bd b{font-size:16px}.v .bd p{margin:4px 0 8px;font-size:14px;color:var(--mut)}
+.v .ft{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--mut);gap:8px}
+.v .ft label{color:var(--gt);font-weight:600;cursor:pointer;display:flex;align-items:center;gap:4px;min-height:36px}
+.v .ft input{position:absolute;opacity:0;width:1px}
+.pp{display:grid;gap:14px}
+.trk{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px}
+.trk h3{font-size:18px;display:flex;justify-content:space-between;align-items:baseline}
+.trk h3 small{font-family:"IBM Plex Sans Arabic";font-size:13px;color:var(--mut);font-weight:500}
+.stamps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
+.stamp{aspect-ratio:1;border-radius:50%;border:2px dashed var(--line);display:grid;place-items:center;text-align:center;font-size:11px;line-height:1.25;padding:6px;color:var(--mut)}
+.stamp.on{border:3px double currentColor;font-weight:700;transform:rotate(-8deg)}
+.cover{border-radius:20px;padding:20px;color:#fff;background:var(--gf);margin-bottom:12px;position:relative;overflow:hidden}
+.cover h3{font-size:26px}.cover p{margin:6px 0 0;opacity:.85;font-size:14px}
+.bk{display:grid;gap:8px;margin-top:14px}
+.empty{color:var(--mut);font-size:14px;text-align:center;padding:16px}
+</style>
+<section class="scr" id="s-trip" hidden>
+ <h2 class="h2" data-en="My trip">رحلتي</h2>
+ <p class="sub" id="tripSub"></p>
+ <div class="tabs" id="tTabs"><button data-v="album" aria-pressed="true" data-en="Album">الألبوم</button><button data-v="pass" data-en="Madinah passport">جواز المدينة</button></div>
+ <div id="tripBody"></div>
+</section>
+
+<style>
+.fx{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:12px}.fx .chip{flex:none}
+.lcl{display:grid;gap:10px}
+.lc{width:100%;text-align:start;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;display:grid;gap:6px}
+.lc .top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;color:var(--mut)}
+.lc b{font-size:17px;line-height:1.3}.lc p{margin:0;font-size:14px}
+.lc .who{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mut)}
+.ini{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:13px;font-weight:700;flex:none}
+.likes{display:inline-flex;align-items:center;gap:4px;color:#b4532a;font-weight:600}.likes .ico{width:16px;height:16px}
+.pend{font-size:12px;background:#fff3d6;color:#8a5f17;border-radius:6px;padding:1px 7px;font-weight:600}
+.share{display:flex;gap:12px;align-items:center;background:var(--soft);border-radius:18px;padding:14px;margin-bottom:14px}
+.share p{margin:0;font-size:14px;flex:1}
+.rv{border-top:1px solid var(--line);padding:10px 0;font-size:14px}.rv b{font-size:14px}.rv .st{color:#c8963e;letter-spacing:1px}
+.stars{display:flex;gap:6px;margin:6px 0 8px}.stars button{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-size:18px;color:var(--mut)}
+.stars button[aria-pressed=true]{color:#c8963e;border-color:#c8963e}
+.fld{display:grid;gap:6px;margin-bottom:10px}.fld span{font-size:14px;font-weight:600}
+.fld input,.fld textarea{font:inherit;font-size:16px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:10px 12px;width:100%}
+.fld textarea{min-height:84px;resize:vertical}
+.exl{display:grid;gap:10px}
+.ex{width:100%;text-align:start;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;display:grid;grid-template-columns:48px minmax(0,1fr);gap:12px}
+.exi{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;color:#fff}
+.exb{display:grid;gap:3px}.exb b{font-size:16px;line-height:1.35}.exb .m{font-size:13px;color:var(--mut)}.exb p{margin:4px 0 0;font-size:14px}
+.exm{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;color:var(--mut);margin-top:6px;align-items:center}.exm b{font-size:15px;color:var(--gt);white-space:nowrap;margin-inline-start:auto}
+.vf{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600;color:#14735a;background:#e3f2ea;border-radius:6px;padding:1px 7px}
+.rc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;display:grid;gap:4px}
+.rc .hd{display:flex;justify-content:space-between;gap:8px;align-items:baseline}.rc b{font-size:16px}
+.rc .m{font-size:13px;color:var(--mut)}.rc p{margin:2px 0 8px;font-size:14px}
+.bud{color:var(--gt);font-weight:600;font-size:13px;white-space:nowrap}.bud i{color:var(--line);font-style:normal}
+.tags2{display:flex;gap:4px;flex-wrap:wrap}.tags2 span{font-size:12px;background:var(--soft);color:var(--gt);border-radius:6px;padding:1px 7px;font-weight:600}
+.acts a{text-decoration:none}
+.bkc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;display:grid;gap:4px}
+.bkc .cd{font-family:"Reem Kufi";color:var(--gt);direction:ltr;text-align:end}
+.bkc .row{display:flex;gap:8px;margin-top:8px}.bkc .row button{flex:1;min-height:42px;border-radius:12px;font-weight:600;border:1px solid var(--line);background:var(--ap)}
+.bkc .row .warn{color:#b3261e;border-color:#e8b4ae}
+.note2{font-size:13px;color:var(--mut);margin:10px 0 0}
+</style>
+<section class="scr" id="s-locals" hidden>
+ <h2 class="h2" data-en="Madinah through its people's eyes">اكتشف المدينة بعيون أهلها</h2>
+ <p class="sub" data-en="Cafés, local food, quiet corners and experiences recommended by people who live here.">كافيهات وأكل محلي وأماكن هادئة وتجارب، يرشحها من يعيش في المدينة.</p>
+ <div class="share"><span class="ini" style="background:#7a4e2d;width:42px;height:42px;flex:none"><svg class="ico"><use href="#i-users"/></svg></span><p data-en="From Madinah? Share a place visitors should know.">من أهل المدينة؟ شارك مكانًا يستحق أن يعرفه الزوار.</p><button class="btn" id="shareRec" style="min-height:42px;padding:0 14px"><span data-en="Recommend">رشّح</span></button></div>
+ <form class="askL" id="lcAsk"><input id="lcQ" autocomplete="off" placeholder="اطلب من أهلها: «أبغى مكان هادئ للقهوة بعيد عن الزحمة»" data-enph="Ask locals: “a quiet coffee spot away from crowds”"><button data-en="Ask">اطلب</button></form>
+ <div id="lcAns"></div>
+ <div class="fx" id="lcF"></div>
+ <div class="lcl" id="lcList"></div>
+ <p class="note2" data-en="Real Madinah places. Likes and reviews start empty in the demo.">أماكن حقيقية في المدينة، والإعجابات والتقييمات تبدأ فارغة في النموذج.</p>
+</section>
+<section class="scr" id="s-hosts" hidden>
+ <h2 class="h2" data-en="Live an experience with Madinah's people">عِش تجربة مع أهل المدينة</h2>
+ <p class="sub" data-en="Book a visit with a registered, verified host family: coffee, home cooking and local customs.">احجز لقاءً مع عائلة مضيفة مسجلة وموثّقة: قهوة وطبخ بيتي وعادات أهل المدينة.</p>
+ <div class="exl" id="hostList"></div>
+ <p class="note2" data-en="Hosts are verified (ID and permit) before listing; sample hosts and prices.">يُوثَّق المضيف (الهوية والتصريح) قبل ظهوره في المنصة. المضيفون والأسعار تجريبية.</p>
+</section>
+<section class="scr" id="s-taste" hidden>
+ <h2 class="h2" data-en="Taste of Madinah">ذوق المدينة</h2>
+ <p class="sub" data-en="Choose by taste, budget and distance, then book or get directions.">اختر حسب ذوقك وميزانيتك وقربك، ثم احجز أو اطلب الاتجاهات.</p>
+ <div class="fx" id="tF"></div>
+ <div class="seg" id="tB" style="grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:12px"></div>
+ <div class="lcl" id="tList"></div>
+ <p class="note2" data-en="Real Madinah venues; table booking is a demo of the proposed integration, and distances are approximate.">أماكن حقيقية في المدينة. حجز الطاولة تجربة لربط مقترح، والمسافات تقريبية.</p>
+</section>
+<section class="scr" id="s-try" hidden>
+ <h2 class="h2" data-en="Try it yourself">جرّب بنفسك</h2>
+ <p class="sub" data-en="Don't just watch Madinah's culture: take part in it.">لا تكتفِ بمشاهدة ثقافة المدينة، شارك فيها بنفسك.</p>
+ <div class="exl" id="tryList"></div>
+ <p class="note2" data-en="Sample workshops, prices and times.">ورش وأسعار ومواعيد تجريبية.</p>
+</section>
+<section class="scr" id="s-book" hidden>
+ <h2 class="h2" data-en="Book your experience">احجز تجربتك</h2>
+ <p class="sub" data-en="One page for every booking: guided tours, local hosts, workshops and tickets.">صفحة واحدة لكل حجوزاتك: جولات المرشدين، والمضيفين، والورش، والتذاكر.</p>
+ <div class="fx" id="bkF"></div>
+ <div class="exl" id="bkList"></div>
+ <p class="note2" id="bkNote" data-en="Museums and venues are real; guides, hosts, prices and times are samples, and payment is a demo.">المتاحف والأماكن حقيقية، أما المرشدون والمضيفون والأسعار والمواعيد فتجريبية، والدفع تجريبي.</p>
+</section>
+
+<style>
+.lensv{position:relative;aspect-ratio:4/3.4;border-radius:22px;overflow:hidden;background:#1b2420;display:grid;place-items:center;color:#cfe0d8;text-align:center}
+.lensv img,.lensv svg.ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.lensv .corner{position:absolute;inset:12px;pointer-events:none;background:linear-gradient(#fff,#fff) 0 0/22px 3px,linear-gradient(#fff,#fff) 0 0/3px 22px,linear-gradient(#fff,#fff) 100% 0/22px 3px,linear-gradient(#fff,#fff) 100% 0/3px 22px,linear-gradient(#fff,#fff) 0 100%/22px 3px,linear-gradient(#fff,#fff) 0 100%/3px 22px,linear-gradient(#fff,#fff) 100% 100%/22px 3px,linear-gradient(#fff,#fff) 100% 100%/3px 22px;background-repeat:no-repeat;opacity:.9}
+.lensv .scan{position:absolute;inset-inline:12px;height:3px;background:#f0c779;box-shadow:0 0 14px #f0c779;top:12px;animation:scan 1.4s ease-in-out infinite alternate}
+@keyframes scan{to{top:calc(100% - 15px)}}
+.lensv .tagL{position:absolute;top:14px;inset-inline:0;margin:auto;width:max-content;max-width:calc(100% - 28px);background:rgb(11 15 13/.72);color:#fff;font-size:13px;font-weight:600;border-radius:999px;padding:6px 12px}
+.quota{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--soft);color:var(--gt);border-radius:14px;padding:10px 12px;font-size:14px;font-weight:600;margin-bottom:12px}
+.quota .dots{display:flex;gap:4px}.quota .dots i{width:12px;height:12px;border-radius:50%;background:var(--gf);display:block}.quota .dots i.off{background:var(--line)}
+.plusB{background:linear-gradient(120deg,#c8963e,#a8742a);color:#fff;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700}
+.res2{display:grid;gap:10px;margin-top:14px}
+.res2 h3{font-size:22px}
+.fact{display:grid;gap:6px;margin:0;padding:0;list-style:none}.fact li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;font-size:15px}.fact li i{width:22px;height:22px;border-radius:50%;background:var(--soft);color:var(--gt);display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:700}
+.nb{display:grid;gap:8px}
+.nbi{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;text-align:start;width:100%}
+.nbi .exi{width:40px;height:40px;border-radius:12px}.nbi b{font-size:15px;line-height:1.3;display:block}.nbi span{font-size:13px;color:var(--mut)}
+.mini-add{border:1px solid var(--line);background:var(--soft);color:var(--gt);border-radius:10px;min-height:36px;padding:0 10px;font-size:13px;font-weight:600;white-space:nowrap}
+.sug{display:grid;gap:10px}
+.sg{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;display:grid;gap:6px}
+.sg .hd{display:flex;align-items:center;gap:10px}.sg .hd b{font-size:16px;line-height:1.3;flex:1}
+.why{display:flex;flex-wrap:wrap;gap:4px}.why span{font-size:12px;background:#fff3d6;color:#7a5410;border-radius:6px;padding:2px 7px;font-weight:600}
+.dayh{display:flex;gap:8px;align-items:center;justify-content:space-between;margin-bottom:10px}
+.dtl{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.dtl li{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);align-items:center}
+.dtl .t{font-weight:700;font-size:14px;color:var(--gt);white-space:nowrap}
+.dtl b{font-size:15px;display:block;line-height:1.3}.dtl span{font-size:13px;color:var(--mut)}
+.dtl .ops{display:flex;gap:4px}.dtl .ops button{width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;padding:0}
+.dtl .ops .ico{width:16px;height:16px}
+.dtl .pr{font-size:12px;color:var(--aut);font-weight:600}
+.dtl li>span:nth-child(2)>span{display:block}
+#app.hasPill .toast{bottom:136px}
+.mem{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.mem span{display:inline-flex;gap:6px;align-items:center;background:var(--soft);color:var(--gt);border-radius:999px;padding:4px 10px 4px 4px;font-size:13px;font-weight:600}
+.mem i{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;color:#fff;font-style:normal;font-size:12px}
+.sumbar{position:sticky;bottom:0;background:var(--ap);padding:10px 0 4px;display:grid;gap:8px;border-top:1px solid var(--line);margin-top:12px}
+.sumbar .tot{margin:0}
+.st2{display:grid;gap:0;margin:10px 0}
+.stn{display:grid;grid-template-columns:28px 60px minmax(0,1fr);gap:10px;padding:10px 0;border-bottom:1px solid var(--line);align-items:start;text-align:start;background:none;border-inline:0;border-top:0;width:100%}
+.stn .cb{width:24px;height:24px;border-radius:7px;border:2px solid var(--gf);display:grid;place-items:center;color:#fff;margin-top:2px}
+.stn[aria-pressed=true] .cb{background:var(--gf)}
+.stn .t{font-weight:700;font-size:14px;color:var(--gt)}
+.stn b{font-size:15px;display:block;line-height:1.35}.stn span{font-size:13px;color:var(--mut);display:block}
+.pk{width:100%;text-align:start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;display:grid;gap:2px}
+.pk[aria-pressed=true]{border:2px solid var(--gf);padding:11px 13px}.pk b{font-size:15px}.pk span{font-size:13px;color:var(--mut)}
+.disc{font-size:13px;color:#14735a;font-weight:600}
+.kpi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
+.kpi div{background:var(--soft);border-radius:14px;padding:10px;text-align:center}.kpi b{display:block;font-family:"Reem Kufi";font-size:20px;color:var(--gt);white-space:nowrap}.kpi span{font-size:12px;color:var(--mut)}
+.calc{display:grid;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin:10px 0}
+.calc .rw{display:flex;justify-content:space-between;gap:8px;font-size:14px}.calc .rw b{white-space:nowrap}
+.calc .rw.big{font-size:16px;border-top:1px dashed var(--line);padding-top:6px}.calc .rw.big b{color:var(--gt);font-size:20px}
+.calc input[type=number]{font:inherit;font-size:16px;width:110px;min-height:40px;border-radius:10px;border:1px solid var(--line);background:var(--ap);color:var(--ink);padding:0 10px}
+.ul2{margin:6px 0 0;padding-inline-start:20px;font-size:14px;display:grid;gap:4px}
+.sw{display:grid;grid-template-columns:40px minmax(0,1fr) 52px;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);width:100%;text-align:start;background:none;border-inline:0;border-top:0}
+.sw .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--soft);color:var(--gt)}
+.sw b{font-size:15px;display:block}.sw span{font-size:13px;color:var(--mut);line-height:1.4;display:block}
+.tg{width:48px;height:28px;border-radius:999px;background:var(--line);position:relative;transition:.2s}.tg::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 1px 3px rgb(0 0 0/.3)}
+.sw[aria-pressed=true] .tg{background:var(--gf)}.sw[aria-pressed=true] .tg::after{inset-inline-start:23px}
+.lgl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.lgb{border:1px solid var(--line);background:var(--card);border-radius:14px;min-height:52px;padding:8px 12px;text-align:start;display:grid;gap:0}
+.lgb[aria-pressed=true]{border:2px solid var(--gf);padding:7px 11px}.lgb b{font-size:15px}.lgb span{font-size:12px;color:var(--mut)}
+.plans{display:grid;gap:8px;margin:10px 0}
+#app.hasPill .scr{padding-bottom:84px}
+.dayPill{position:absolute;bottom:78px;inset-inline:16px;z-index:15;display:flex;align-items:center;gap:10px;background:#0b0f0d;color:#fff;border:0;border-radius:16px;min-height:48px;padding:0 14px;font-weight:600;font-size:14px;box-shadow:0 8px 20px rgb(0 0 0/.25)}
+.dayPill .ico{color:#f0c779}.dayPill b{margin-inline-start:auto;color:#f0c779;white-space:nowrap}
+.aiB{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600;color:#7a5410;background:#fff3d6;border-radius:6px;padding:1px 7px}
+.askL{display:flex;gap:8px;margin-bottom:12px}.askL input{flex:1;font:inherit;font-size:15px;min-height:46px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 12px}
+.askL button{min-height:46px;border-radius:14px;border:0;background:var(--gf);color:#fff;padding:0 14px;font-weight:600}
+.acc{display:inline-flex;align-items:center;gap:3px;font-size:12px;font-weight:600;color:#1d4f91;background:#e4eefb;border-radius:6px;padding:1px 7px}
+</style>
+<section class="scr" id="s-lens" hidden>
+ <h2 class="h2" data-en="ATHAR Lens">عدسة أثر</h2>
+ <p class="sub" data-en="Photograph any landmark: the AI guide recognises it and tells its story in your language, then shows what's around you.">صوّر أي معلم، والمرشد الذكي يتعرّف عليه ويحكي قصته بلغتك، ثم يعرض لك ما حوله.</p>
+ <div class="quota" id="quota"></div>
+ <div class="lensv" id="lensV"></div>
+ <div class="tog" style="margin:12px 0 0">
+  <label class="btn" style="cursor:pointer"><svg class="ico"><use href="#i-cam"/></svg><span data-en="Take / upload photo">صوّر أو ارفع صورة</span><input type="file" id="lensFile" accept="image/*" capture="environment" style="position:absolute;opacity:0;width:1px;height:1px"></label>
+  <button class="btn alt" id="lensGo"><svg class="ico"><use href="#i-spark"/></svg><span data-en="Tell me its story">احكِ لي قصته</span></button>
+ </div>
+ <span class="lbl" data-en="Or try with a sample photo">أو جرّب بصورة نموذجية</span>
+ <div class="chips" id="lensSamples"></div>
+ <div class="res2" id="lensRes"></div>
+</section>
+<section class="scr" id="s-today" hidden>
+ <h2 class="h2" data-en="What suits you today?">وش يناسبك اليوم؟</h2>
+ <p class="sub" data-en="AI suggestions mixing sites, food and experiences, weighed by your time, budget, the weather and distance.">اقتراحات ذكية تمزج المواقع والأكل والتجارب، حسب وقتك وميزانيتك والطقس والمسافة بين الأماكن.</p>
+ <div class="card">
+  <span class="lbl" style="margin-top:0" data-en="Time you have">وقتك المتاح</span><div class="seg" id="tdTime"></div>
+  <span class="lbl" data-en="Budget">الميزانية</span><div class="seg" id="tdBud"></div>
+  <span class="lbl" data-en="You like">تحب</span><div class="chips" id="tdInt"></div>
+  <span class="lbl" data-en="Weather now">الطقس الآن</span><div class="seg" id="tdW"></div>
+ </div>
+ <div class="res2" id="tdRes"></div>
+</section>
+<section class="scr" id="s-myday" hidden>
+ <h2 class="h2" data-en="Book your day">احجز يومك</h2>
+ <p class="sub" data-en="Put sites, food, tours and experiences in one day plan, share it with family or friends, and book it all at once.">اجمع المواقع والأكل والجولات والتجارب في جدول يوم واحد، وشاركه مع عائلتك أو أصدقائك، واحجز الكل مرة وحدة.</p>
+ <div id="dayBody"></div>
+</section>
+<section class="scr" id="s-pkg" hidden>
+ <h2 class="h2" data-en="Live your day like a local">عيش يومك كأنك من أهل المدينة</h2>
+ <p class="sub" data-en="Ready-made days designed with Madinah's people, run by verified partners and hosts. Book it whole or pick stops.">أيام جاهزة صمّمها أهل المدينة، ينفذها شركاء ومضيفون موثّقون. احجز اليوم كاملًا أو اختر محطاتك.</p>
+ <div class="plans" id="pkgPick"></div>
+ <div id="pkgBody"></div>
+</section>
+<section class="scr" id="s-partners" hidden>
+ <h2 class="h2" data-en="ATHAR for partners">أثر للشركاء</h2>
+ <p class="sub" data-en="One platform for guides, hosts, venues, hotels and Umrah companies. Sample figures.">منصة واحدة للمرشدين والمضيفين والأماكن والفنادق وشركات العمرة. الأرقام تجريبية.</p>
+ <div class="fx" id="ptF"></div>
+ <div id="ptBody"></div>
+</section>
+
+<style>
+.shade{position:absolute;inset:0;background:rgb(0 0 0/.4);z-index:20}
+.sheet{position:absolute;inset-inline:0;bottom:0;max-height:86%;overflow-y:auto;background:var(--ap);border-radius:24px 24px 0 0;padding:10px 18px 22px;z-index:21;box-shadow:0 -10px 30px rgb(0 0 0/.25)}
+.sheet .grab{width:44px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 12px}
+.sheet h3{font-size:22px;margin-bottom:4px}
+.sheet p{margin:6px 0 12px;font-size:15px}
+.acts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.meta{display:flex;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--mut)}
+.slots{display:flex;flex-wrap:wrap;gap:8px}
+.step{display:flex;align-items:center;gap:12px}.step button{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-size:20px}
+.step b{font-size:20px;min-width:24px;text-align:center}
+.tot{display:flex;justify-content:space-between;align-items:center;margin:16px 0 10px;font-size:15px}.tot b{font-size:22px;color:var(--gt);white-space:nowrap}
+.ok{text-align:center;padding:10px 0}.ok .cd{font-family:"Reem Kufi";font-size:30px;color:var(--gt);direction:ltr}
+.tours{display:grid;gap:8px}
+.tour{display:grid;gap:2px;text-align:start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;width:100%}
+.tour[aria-pressed=true]{border:2px solid var(--gf);padding:9px 11px}
+.tour span{font-size:13px;color:var(--mut)}
+</style>
+ </div>
+ <div class="shade" id="shade" hidden></div>
+ <div class="sheet" id="sheet" hidden role="dialog" aria-modal="true"></div>
+ <div class="toast" id="toast"></div>
+ <button class="dayPill" id="dayPill" data-go="myday" hidden><svg class="ico"><use href="#i-cal"/></svg><span id="dayPillT"></span><b id="dayPillP"></b></button>
+ <nav class="nav" id="nav">
+  <button data-go="home"><svg class="ico"><use href="#i-home"/></svg><span data-en="Home">الرئيسية</span></button>
+  <button data-go="plan"><svg class="ico"><use href="#i-plan"/></svg><span data-en="Plan">خطط</span></button>
+  <button data-go="lens"><svg class="ico"><use href="#i-lens"/></svg><span data-en="Lens">العدسة</span></button>
+  <button data-go="book"><svg class="ico"><use href="#i-ticket"/></svg><span data-en="Book">احجز</span></button>
+  <button data-go="trip"><svg class="ico"><use href="#i-trip"/></svg><span data-en="My trip">رحلتي</span></button>
+ </nav>
+</div>
+</main>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let lang='ar';
+const T=(a,e)=>lang==='en'?e:a;
+const L=o=>o?(o[lang]||o.ar):'';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const TR={
+ rel:{n:{ar:'المواقع التاريخية',en:'Historic sites'},c:'#14735a'},
+ hist:{n:{ar:'التاريخ',en:'History'},c:'#b4532a'},
+ her:{n:{ar:'التراث',en:'Heritage'},c:'#9a7420'},
+ cul:{n:{ar:'الثقافة',en:'Culture'},c:'#3d5a99'},
+ fam:{n:{ar:'ترفيه وعائلة',en:'Family & fun'},c:'#b0306a'}};
+const S=[
+ {id:'nabawi',tr:'rel',lat:24.4672,lon:39.6112,d:60,fam:1,n:{ar:'المسجد النبوي',en:"The Prophet's Mosque"},s:{ar:'أسسه النبي ﷺ في السنة الأولى للهجرة عند وصوله إلى المدينة، وهو أحد المساجد الثلاثة التي تُشد إليها الرحال.',en:"Founded by the Prophet ﷺ in 1 AH on his arrival in Madinah; one of the three mosques Muslims travel to visit."},ref:{ar:'السيرة النبوية لابن هشام',en:'Ibn Hisham, al-Sira'}},
+ {id:'quba',tr:'rel',lat:24.4393,lon:39.6173,d:40,fam:1,n:{ar:'مسجد قباء',en:'Quba Mosque'},s:{ar:'أول مسجد بُني في الإسلام، أسسه النبي ﷺ عند وصوله مهاجرًا، والصلاة فيه كأجر عمرة.',en:'The first mosque built in Islam, founded by the Prophet ﷺ on his arrival; a prayer here carries the reward of an Umrah.'},ref:{ar:'سنن الترمذي، السيرة لابن هشام',en:'Sunan al-Tirmidhi; Ibn Hisham'},peak:[[900,1080]],pk:{ar:'يزدحم عادة بعد العصر',en:'Usually busy after Asr'}},
+ {id:'qiblatain',tr:'rel',lat:24.4842,lon:39.5790,d:30,fam:1,n:{ar:'مسجد القبلتين',en:'Masjid al-Qiblatain'},s:{ar:'شهد تحويل القبلة من بيت المقدس إلى الكعبة في السنة الثانية للهجرة، أثناء الصلاة.',en:'Where the qibla changed from Jerusalem to the Kaaba in 2 AH, during a prayer.'},ref:{ar:'سورة البقرة: 144، السيرة لابن هشام',en:'Quran 2:144; Ibn Hisham'}},
+ {id:'ghamama',tr:'rel',lat:24.4660,lon:39.6087,d:15,fam:1,dx:-16,dy:-6,n:{ar:'مسجد الغمامة',en:'Al-Ghamama Mosque'},s:{ar:'المصلى الذي صلى فيه النبي ﷺ صلاة العيد والاستسقاء، على بعد دقائق من المسجد النبوي.',en:"The prayer ground where the Prophet ﷺ prayed Eid and the rain prayer, minutes from the Prophet's Mosque."},ref:{ar:'كتب تاريخ المدينة',en:'Histories of Madinah'}},
+ {id:'uhud',tr:'hist',lat:24.5036,lon:39.6117,d:50,fam:1,vr:1,n:{ar:'جبل أحد وشهداء أحد',en:'Mount Uhud & martyrs'},s:{ar:'ميدان غزوة أحد (3هـ)، وفيه جبل الرماة ومقبرة شهداء أحد، وعلى رأسهم حمزة بن عبدالمطلب رضي الله عنه.',en:"Battlefield of Uhud (3 AH), with the Archers' Hill and the martyrs' cemetery, including Hamza ibn Abd al-Muttalib."},ref:{ar:'صحيح البخاري، السيرة لابن هشام',en:'Sahih al-Bukhari; Ibn Hisham'},peak:[[480,660]],pk:{ar:'تصل الحافلات صباحًا بكثافة',en:'Tour buses crowd it in the morning'}},
+ {id:'khandaq',tr:'hist',lat:24.4787,lon:39.5963,d:40,fam:1,n:{ar:'المساجد السبعة (موقع الخندق)',en:'Seven Mosques (the Trench)'},s:{ar:'موقع غزوة الخندق (5هـ)، حين حفر المسلمون خندقًا شمال المدينة بمشورة سلمان الفارسي رضي الله عنه.',en:"Site of the Battle of the Trench (5 AH), when Muslims dug a trench north of the city on Salman al-Farisi's advice."},ref:{ar:'السيرة النبوية لابن هشام',en:'Ibn Hisham, al-Sira'}},
+ {id:'hejaz',tr:'her',lat:24.4637,lon:39.6018,d:50,fam:1,ar:1,dy:10,n:{ar:'محطة سكة حديد الحجاز',en:'Hejaz Railway Station'},s:{ar:'محطة القطار التي افتُتحت عام 1908م لتربط دمشق بالمدينة، وهي اليوم متحف.',en:'The railway terminus opened in 1908 to link Damascus with Madinah; now a museum.'},ref:{ar:'متحف سكة حديد الحجاز',en:'Hejaz Railway Museum'}},
+ {id:'rumah',tr:'her',lat:24.4985,lon:39.5800,d:30,fam:1,n:{ar:'بئر رومة (بئر عثمان)',en:'Bir Rumah (Uthman\'s well)'},s:{ar:'بئر اشتراها عثمان بن عفان رضي الله عنه وأوقفها للمسلمين، وما زال وقفها قائمًا.',en:'A well bought by Uthman ibn Affan and endowed to all Muslims; the endowment still stands.'},ref:{ar:'صحيح البخاري',en:'Sahih al-Bukhari'}},
+ {id:'urwa',tr:'her',lat:24.4925,lon:39.5650,d:35,fam:0,n:{ar:'قصر عروة بن الزبير',en:'Qasr Urwa ibn al-Zubayr'},s:{ar:'أطلال قصر بناه التابعي عروة بن الزبير في القرن الأول الهجري على ضفة وادي العقيق.',en:'Ruins of a palace built by Urwa ibn al-Zubayr in the 1st century AH on the bank of Wadi al-Aqiq.'},ref:{ar:'هيئة التراث',en:'Heritage Commission'}},
+ {id:'seerah',tr:'cul',lat:24.4690,lon:39.6115,d:60,fam:1,dx:14,dy:-12,n:{ar:'متحف السيرة النبوية',en:'Museum of the Prophet\'s Biography'},s:{ar:'متحف تفاعلي يعرض السيرة النبوية والحضارة الإسلامية بالوسائط الحديثة، بجوار المسجد النبوي.',en:"An interactive museum of the Prophet's biography and Islamic civilisation, beside the Prophet's Mosque."},ref:{ar:'المعرض والمتحف الدولي للسيرة النبوية',en:'International Museum of the Prophet\'s Biography'}},
+ {id:'saqifa',tr:'hist',lat:24.4697,lon:39.6083,d:20,fam:1,dx:-10,dy:-14,gem:1,n:{ar:'سقيفة بني ساعدة',en:'Saqifat Bani Sa\'ida'},s:{ar:'المكان الذي اجتمع فيه المهاجرون والأنصار بعد وفاة النبي ﷺ، وبويع فيه أبو بكر الصديق رضي الله عنه بالخلافة. هو اليوم حديقة صغيرة على بعد دقائق من المسجد النبوي يمر بها كثيرون دون أن يعرفوها.',en:'Where the Muhajirun and Ansar met after the Prophet ﷺ passed away and pledged allegiance to Abu Bakr as caliph. Today a small garden minutes from the Prophet\'s Mosque that many pass without knowing.'},ref:{ar:'صحيح البخاري (حديث السقيفة)',en:'Sahih al-Bukhari'}},
+ {id:'ijabah',tr:'rel',lat:24.4716,lon:39.6178,d:15,fam:1,dx:6,dy:-6,gem:1,n:{ar:'مسجد الإجابة',en:'Masjid al-Ijabah'},s:{ar:'صلى فيه النبي ﷺ ودعا ربه طويلًا، وسأله ثلاثًا فأعطاه اثنتين. يقع شمال البقيع ولا يعرفه كثير من الزوار.',en:'The Prophet ﷺ prayed here and made a long supplication, asking for three things and being granted two. North of al-Baqi, unknown to many visitors.'},ref:{ar:'صحيح مسلم',en:'Sahih Muslim'}},
+ {id:'mughaysila',tr:'cul',lat:24.4712,lon:39.6036,d:60,fam:1,gem:1,n:{ar:'حي المغيسلة التراثي',en:'Al-Mughaysilah heritage quarter'},s:{ar:'من أقدم الأحياء الشعبية المجاورة للمنطقة المركزية، أُعيد تأهيل بيوته القديمة فصار وجهة تراثية فيها مقاهٍ ومطاعم ومحلات وأنشطة تراثية، مثل «البلد» في جدة.',en:'One of the oldest neighbourhoods beside the central area; its old houses were restored into a heritage destination of cafés, restaurants, shops and cultural activities, much like Jeddah\'s al-Balad.'},ref:{ar:'أمانة منطقة المدينة المنورة وهيئة تطوير المدينة',en:'Madinah Municipality & Development Authority'}},
+ {id:'darmadina',tr:'cul',lat:24.4625,lon:39.6010,d:60,fam:1,dx:8,dy:10,gem:1,n:{ar:'متحف دار المدينة',en:'Dar Al Madinah Museum'},s:{ar:'متحف لتاريخ المدينة وتراثها العمراني، فيه مجسمات للمدينة القديمة والمسجد النبوي عبر العصور ومقتنيات من الحياة اليومية.',en:'A museum of Madinah\'s history and architecture, with models of the old city and the Prophet\'s Mosque through the ages and everyday objects.'},ref:{ar:'متحف دار المدينة',en:'Dar Al Madinah Museum'}},
+ {id:'jumuah',tr:'rel',lat:24.4455,lon:39.6153,d:20,fam:1,dx:-12,dy:4,gem:1,n:{ar:'مسجد الجمعة',en:'Masjid al-Jumuah'},s:{ar:'صلى فيه النبي ﷺ أول صلاة جمعة بعد الهجرة، في 16 ربيع الأول من السنة الأولى، ببطن وادي رانوناء شمال مسجد قباء بنحو 900 متر.',en:'Where the Prophet ﷺ led the first Friday prayer after the Hijrah (16 Rabi al-Awwal, 1 AH), in Wadi Ranuna about 900 m north of Quba Mosque.'},ref:{ar:'واس، سعوديبيديا',en:'SPA; Saudipedia'}},
+ {id:'ghars',tr:'her',lat:24.4462,lon:39.6262,d:25,fam:1,gem:1,n:{ar:'بئر غرس',en:'Bir Ghars'},s:{ar:'من آبار النبي ﷺ، تقع على بعد نحو 1500 متر شمال شرق مسجد قباء. أعادت هيئة تطوير المدينة تأهيلها بمسارات مشاة ولوحات بعدة لغات وسقيا للزوار.',en:'One of the Prophet\'s ﷺ wells, about 1.5 km north-east of Quba Mosque, restored with walkways, multilingual signs and drinking water for visitors.'},ref:{ar:'هيئة تطوير منطقة المدينة المنورة، صحيفة عكاظ',en:'Madinah Development Authority; Okaz'}},
+ {id:'mustathil',tr:'her',lat:24.4402,lon:39.6188,d:25,fam:1,dx:8,dy:6,gem:1,n:{ar:'بستان المستظل وبئر عذق',en:'Bustan al-Mustathil & Bir Adhq'},s:{ar:'بستان بجوار مسجد قباء يستحضر وصول النبي ﷺ مهاجرًا واستقبال الأنصار له، وفيه بئر عذق التاريخية بين النخيل.',en:'A palm garden beside Quba Mosque recalling the Prophet\'s ﷺ arrival and the Ansar\'s welcome, with the historic Bir Adhq.'},ref:{ar:'هيئة تطوير منطقة المدينة المنورة، صحيفة سبق',en:'Madinah Development Authority; Sabq'}},
+ {id:'jadda',tr:'cul',lat:24.4560,lon:39.6120,d:45,fam:1,dx:-10,n:{ar:'جادة قباء',en:'Quba Avenue (Jadat Quba)'},s:{ar:'ممشى بطول 3 كم يربط المسجد النبوي بمسجد قباء، فيه مساحات خضراء ومسار للدراجات ومقاهٍ ومطاعم ومحلات، ومهيأ لذوي الإعاقة.',en:'A 3 km avenue linking the Prophet\'s Mosque with Quba Mosque: greenery, a cycle path, cafés, restaurants and shops, accessible for people with disabilities.'},ref:{ar:'هيئة تطوير منطقة المدينة المنورة، واس',en:'Madinah Development Authority; SPA'}},
+ {id:'tabbakha',tr:'cul',lat:24.4618,lon:39.6138,d:60,fam:1,dx:10,dy:6,n:{ar:'سوق الطبّاخة الشعبي',en:'Al-Tabbakha food market'},s:{ar:'سوق شعبي عمره أكثر من 40 سنة (سوق الخان قديمًا) في حي المغاربة على بعد نحو كيلومتر من المسجد النبوي، فيه أكثر من 40 محلًا للأكلات المدينية: شوربة الحب والهريسة والمقادم والكبدة والمنتو.',en:'A 40-year-old food market (once Souq al-Khan) about 1 km from the Prophet\'s Mosque, with 40+ stalls of Madinah dishes: grain soup, harees, maqadim, liver and mantu.'},ref:{ar:'واس، صحيفة المدينة',en:'SPA; Al-Madina'}},
+ {id:'datesouq',tr:'her',lat:24.4485,lon:39.6440,d:50,fam:1,n:{ar:'سوق المدينة المركزي للتمور',en:'Madinah Central Dates Market'},s:{ar:'سوق التمور في مدينة الغذاء على طريق علي بن أبي طالب، فيه مزادات يومية ومنافذ بيع للعجوة والصفاوي والعنبرة والصقعي.',en:'The dates market in Food City on Ali ibn Abi Talib Road, with daily auctions and stalls for Ajwa, Safawi, Anbara and Sukkari.'},ref:{ar:'وزارة البيئة والمياه والزراعة، صحيفة الوطن',en:'Ministry of Environment, Water & Agriculture; Al-Watan'}},
+ {id:'marbad',tr:'fam',lat:24.4418,lon:39.6285,d:90,fam:1,gem:1,n:{ar:'مزرعة المربد',en:'Al-Marbad Farm'},s:{ar:'مزرعة تمور عائلية على طريق علي بن أبي طالب، فيها بيت للطيور وحديقة حيوانات تفاعلية وأماكن لعب ومقاهٍ. تفتح من السبت إلى الخميس 4:30 م حتى 11 م، وتغلق الجمعة.',en:'A family date farm on Ali ibn Abi Talib Road with a bird house, an interactive petting zoo, play areas and cafés. Open Sat–Thu 4:30–11 pm, closed Friday.'},ref:{ar:'دليل ZiyaraGo',en:'ZiyaraGo guide'},open:[990,1380]}
+];
+S.forEach(s=>{s.acc=['rumah','urwa'].includes(s.id)?0:1});
+if(byIdRaw('rumah'))byIdRaw('rumah').gem=1;if(byIdRaw('urwa'))byIdRaw('urwa').gem=1;if(byIdRaw('darmadina'))byIdRaw('darmadina').gem=0;
+function byIdRaw(id){return S.find(s=>s.id===id)}
+const HOME={lat:24.4672,lon:39.6112};
+const PR=[[334,{ar:'الفجر',en:'Fajr'}],[733,{ar:'الظهر',en:'Dhuhr'}],[913,{ar:'العصر',en:'Asr'}],[1055,{ar:'المغرب',en:'Maghrib'}],[1145,{ar:'العشاء',en:'Isha'}]];
+const px=s=>20+(s.lon-39.555)/0.095*320+(s.dx||0), py=s=>380-(s.lat-24.430)/0.082*360+(s.dy||0);
+const byId=id=>S.find(s=>s.id===id);
+const km=(a,b)=>{const R=6371,r=Math.PI/180,dl=(b.lat-a.lat)*r,dn=(b.lon-a.lon)*r,x=Math.sin(dl/2)**2+Math.cos(a.lat*r)*Math.cos(b.lat*r)*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(x))*1.35};
+const walk=(a,b)=>km(a,b)<1;
+const mins=(a,b)=>walk(a,b)?Math.max(3,Math.round(km(a,b)/4.5*60)):Math.round(km(a,b)/25*60+6);
+const fmt=m=>{m=Math.round(m);const h=Math.floor(m/60)%24,mm=String(m%60).padStart(2,'0'),h12=(h%12)||12;return lang==='en'?`${h12}:${mm} ${h<12?'AM':'PM'}`:`${h12}:${mm} ${h<12?'ص':'م'}`};
+const dur=m=>{const h=Math.floor(m/60),r=m%60;return lang==='en'?(h?h+'h ':'')+(r?r+'m':''):(h?h+' س ':'')+(r?r+' د':'')};
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const DAYS={ar:['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'],en:['Sun','Mon','Tue','Wed','Thu','Fri','Sat']};
+
+let st;
+try{st=JSON.parse(localStorage.getItem('athar-v2')||'null')}catch(e){st=null}
+if(!st){const y=new Date();y.setDate(y.getDate()-1);const yd=y.getFullYear()+'-'+String(y.getMonth()+1).padStart(2,'0')+'-'+String(y.getDate()).padStart(2,'0');st={visits:[{id:'quba',date:yd},{id:'hejaz',date:yd}],photos:{},bookings:[],plan:null,sample:true}}
+st.recs=st.recs||[];st.reviews=st.reviews||{};st.likes=st.likes||{};
+st.day=st.day||[];st.a11y=st.a11y||{senior:false,hc:false,voice:false,wheel:false};st.lensLeft=st.lensLeft??3;st.plus=st.plus||false;st.cl=st.cl||'';st.members=st.members||[];st.dayPeople=st.dayPeople||2;st.dayStart=st.dayStart||480;
+const save=()=>{try{localStorage.setItem('athar-v2',JSON.stringify(st))}catch(e){}};
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2600)};
+
+/* navigation */
+let cur='home',hist=[];
+const R={};
+function go(n,push=true){
+ if(!$('#s-'+n))n='home';
+ if(push&&n!==cur)hist.push(cur);
+ cur=n;closeSheet();
+ $$('.scr').forEach(s=>s.hidden=s.id!=='s-'+n);
+ $$('#nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.go===n));
+ $('#back').hidden=['home','plan','lens','book','trip'].includes(n);
+ $('#view').scrollTop=0;
+ if(R[n])R[n]();
+ if(location.hash!=='#'+n){try{history.replaceState(null,'','#'+n)}catch(e){}}
+ dayPill();
+ if(st.a11y.voice)setTimeout(readScreen,120);
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){e.preventDefault();go(b.dataset.go);if(window.innerWidth<=980&&b.closest('.story'))$('#app').scrollIntoView({behavior:'smooth'})}});
+$('#back').onclick=()=>go(hist.pop()||'home',false);
+window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h&&h!==cur)go(h)});
+
+/* sheet */
+function openSheet(html){$('#sheet').innerHTML='<div class="grab"></div>'+html;$('#sheet').hidden=false;$('#shade').hidden=false;$('#sheet').scrollTop=0;if(st.a11y.voice){const h=$('#sheet h3'),p=$('#sheet p');speakText(((h?h.textContent+'. ':'')+(p?p.textContent:'')).slice(0,600))}}
+function closeSheet(){$('#sheet').hidden=true;$('#shade').hidden=true}
+$('#shade').onclick=closeSheet;
+
+/* language */
+function applyLang(){
+ $('#app').lang=lang;$('#app').dir=lang==='en'?'ltr':'rtl';
+ $$('[data-en]').forEach(el=>{if(el.dataset.ar===undefined)el.dataset.ar=el.textContent;el.textContent=lang==='en'?el.dataset.en:el.dataset.ar});
+ $$('[data-enph]').forEach(el=>{if(el.dataset.arph===undefined)el.dataset.arph=el.placeholder;el.placeholder=lang==='en'?el.dataset.enph:el.dataset.arph});
+ const lc=LANGS.find(x=>x.c===(st.cl||lang));
+ $('#langLbl').textContent=lc?lc.s:(lang==='en'?'EN':'ع');
+ const cb=$('#clBar');if(st.cl&&!['ar','en'].includes(st.cl)){cb.hidden=false;cb.textContent=T(`لغة المرشد الذكي والقصص والصوت: ${lc.n} · الواجهة في هذا النموذج بالإنجليزية`,`AI guide, stories & audio: ${lc.n} · this demo's interface is in English`)}else cb.hidden=true;
+ renderStatic();if(R[cur])R[cur]();dayPill();
+}
+$('#langBtn').onclick=()=>langSheet();
+
+/* home */
+const TILES=[
+ ['plan','#i-plan','#0f4a3c',{ar:'خطط رحلتي',en:'Plan my trip'},{ar:'مسار مخصص بالذكاء الاصطناعي',en:'A personal AI route'}],
+ ['lens','#i-lens','#a8742a',{ar:'عدسة أثر',en:'ATHAR Lens'},{ar:'صوّر المعلم واسمع قصته بلغتك',en:'Snap a landmark, hear its story'}],
+ ['ar','#i-ar','#c8963e',{ar:'اكتشف بالـ AR',en:'Discover in AR'},{ar:'وجّه الكاميرا واكتشف قصة المكان',en:'Point the camera, see the story'}],
+ ['vr','#i-vr','#3d5a99',{ar:'استكشف افتراضيًا',en:'Explore in VR'},{ar:'جولات 360° للمواقع',en:'360° site tours'}],
+ ['guides','#i-guide','#b4532a',{ar:'احجز مرشدًا',en:'Book a guide'},{ar:'مرشدون معتمدون بلغتك',en:'Certified guides in your language'}],
+ ['map','#i-map','#14735a',{ar:'اكتشف المواقع',en:'Discover sites'},{ar:'خريطة تفاعلية للمعالم',en:'Interactive landmark map'}],
+ ['myday','#i-cal','#7a4e2d',{ar:'احجز يومك',en:'Book your day'},{ar:'جدول واحد وحجز كل شيء',en:'One plan, book everything'}],
+ ['trip','#i-trip','#6b3b22',{ar:'رحلتي',en:'My trip'},{ar:'صورك ومواقعك وأختامك',en:'Your photos, sites and stamps'}]];
+const TILES2=[
+ ['locals','#i-users','#7a4e2d',{ar:'بعيون أهلها',en:'Through locals\' eyes'},{ar:'ترشيحات من أهل المدينة',en:'Picks from Madinah locals'}],
+ ['hosts','#i-host','#14735a',{ar:'عِش تجربة مع أهلها',en:'Stay with a host'},{ar:'ضيافة مع عائلات موثّقة',en:'Hospitality with verified families'}],
+ ['taste','#i-cup','#b4532a',{ar:'ذوق المدينة',en:'Taste of Madinah'},{ar:'مطاعم وقهوة حسب ذوقك',en:'Food and coffee to your taste'}],
+ ['try','#i-hand','#3d5a99',{ar:'جرّب بنفسك',en:'Try it yourself'},{ar:'ورش وتجارب تشارك فيها',en:'Hands-on workshops'}]];
+function nextPrayer(){const d=new Date(),m=d.getHours()*60+d.getMinutes();const p=PR.find(p=>p[0]>m)||PR[0];return T('الصلاة القادمة: ','Next prayer: ')+L(p[1])+' '+fmt(p[0])}
+function renderStatic(){
+ $('#prayTag').innerHTML='<svg class="ico"><use href="#i-moon"/></svg>'+esc(nextPrayer());
+ $('#tiles').innerHTML=TILES.map(t=>`<button class="tile" data-go="${t[0]}"><span class="ic" style="background:${t[2]}"><svg class="ico"><use href="${t[1]}"/></svg></span><b>${esc(L(t[3]))}</b><span>${esc(L(t[4]))}</span></button>`).join('');
+ $('#tiles2').innerHTML=TILES2.map(t=>`<button class="tile" data-go="${t[0]}"><span class="ic" style="background:${t[2]}"><svg class="ico"><use href="${t[1]}"/></svg></span><b>${esc(L(t[3]))}</b><span>${esc(L(t[4]))}</span></button>`).join('');
+ $('#gemList').innerHTML=S.filter(s=>s.gem).sort((a,b)=>km(HOME,a)-km(HOME,b)).map(s=>`<button class="gem" data-site="${s.id}"><span class="k">${esc(L(TR[s.tr].n))} · ${km(HOME,s).toFixed(1)} ${T('كم','km')}</span><b>${esc(L(s.n))}</b><span>${esc(L(s.s).replace(/ﷺ/g,T('صلى الله عليه وسلم','')).split(/[.،,]/)[0])}…</span></button>`).join('');
+ $('#nearList').innerHTML=[...S].sort((a,b)=>km(HOME,a)-km(HOME,b)).slice(1,7).map(s=>`<button class="near" data-site="${s.id}"><span><i class="dot" style="background:${TR[s.tr].c}"></i>${esc(L(TR[s.tr].n))}</span><b>${esc(L(s.n))}</b><span>${km(HOME,s).toFixed(1)} ${T('كم','km')} · ${mins(HOME,s)} ${walk(HOME,s)?T('د مشيًا','min walk'):T('د بالسيارة','min drive')}</span></button>`).join('');
+ const sel=$('#st'),v=sel.value||'960';sel.innerHTML=Array.from({length:13},(_,i)=>480+i*60).map(m=>`<option value="${m}">${fmt(m)}</option>`).join('');sel.value=v;
+ $('#ints').innerHTML=Object.entries(TR).map(([k,t])=>`<button class="chip" data-i="${k}" aria-pressed="${planIn.ints.includes(k)}">${esc(L(t.n))}</button>`).join('');
+ $('#mapF').innerHTML=`<button class="chip" data-f="" aria-pressed="${!mapF}">${T('الكل','All')}</button>`+Object.entries(TR).map(([k,t])=>`<button class="chip" data-f="${k}" aria-pressed="${mapF===k}">${esc(L(t.n))}</button>`).join('');
+ $('#arToggle').textContent=past?T('عُد إلى اليوم','Back to today'):T('انتقل إلى 1908م','Travel to 1908');
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-site]');if(b)siteSheet(b.dataset.site)});
+
+/* planner */
+const planIn={hours:5,start:960,ints:['rel','hist','her'],grp:'family',pray:true,crowd:true,food:true};
+function plan(o){
+ let pos=HOME,t=o.start;const end=o.start+o.hours*60,out=[];const wh=o.wheel??st.a11y.wheel;let cands=S.filter(s=>o.ints.includes(s.tr)&&!(o.grp==='family'&&!s.fam)&&!(wh&&!s.acc)),ate=false,kmT=0;
+ while(cands.length){
+  if(o.food&&!ate&&t-o.start>=150&&out.some(x=>x.k==='v')){if(t+40>end)break;out.push({k:'f',t,d:40,near:pos.n});t+=40;ate=true}
+  cands.sort((a,b)=>km(pos,a)-km(pos,b));
+  let pick=null,note=null;
+  for(const c of cands){
+   const tr=mins(pos,c);let d=c.d+(wh?10:0),pr=null;
+   if(o.pray){pr=PR.find(p=>p[0]>=t+tr&&p[0]<t+tr+d);if(pr)d+=20}
+   const busy=o.crowd&&c.peak&&c.peak.some(([a,b])=>t+tr<b&&t+tr+d>a);
+   if(busy&&cands.length>1&&c!==cands[cands.length-1])continue;
+   if(t+tr+d<=end){pick=c;note={tr,d,pr,busy};break}
+  }
+  if(!pick)break;
+  const k=km(pos,pick);kmT+=k;
+  out.push({k:'m',t,d:note.tr,km:k,w:k<1});t+=note.tr;
+  out.push({k:'v',t,d:note.d,s:pick,pr:note.pr,busy:note.busy});t+=note.d;
+  pos=pick;cands=cands.filter(c=>c!==pick);
+ }
+ return{items:out,end:t,km:kmT,used:t-o.start};
+}
+function mapSVG(sel,route,filter){
+ const pts=route?[HOME,...route.map(byId)]:null;
+ const pins=S.map((s,i)=>({s,i})).filter(({s})=>!filter||s.tr===filter);
+ return `<svg viewBox="0 0 360 400" role="img" aria-label="${T('خريطة المواقع','Sites map')}">
+ <rect width="360" height="400" fill="light-dark(#efe6d3,#1a2420)" style="fill:var(--grd)"/>
+ <path d="M300 120q40 40 60 30v250h-70q-20-70 10-120 20-60 0-160z" fill="#8d7b63" opacity=".25"/>
+ <path d="M0 150q30 50 20 110-10 60 20 140H0z" fill="#8d7b63" opacity=".25"/>
+ <path d="M150 40 175 16l20 14 20-18 25 16 22-12 28 18 25-8 15 18q-90 8-180-4z" fill="#b98763"/>
+ <path d="M40 400q20-70 10-140-10-70 20-130 20-50 50-100" stroke="#6fae98" stroke-width="7" fill="none" opacity=".8"/>
+ <g fill="none" stroke="var(--card)" stroke-width="5"><circle cx="209" cy="217" r="44"/><circle cx="209" cy="217" r="112"/><path d="M209 217V20M209 217 40 330M209 217 340 300M209 217 60 90"/></g>
+ <circle cx="209" cy="217" r="20" fill="#14735a" opacity=".18"/>
+ <text x="285" y="68" text-anchor="middle" font-size="13" fill="#7a5a3d" font-weight="600">${T('جبل أحد','Mt Uhud')}</text>
+ <text x="26" y="230" text-anchor="middle" font-size="12" fill="#3f7f6b" font-weight="600" transform="rotate(-78 26 230)">${T('وادي العقيق','Wadi al-Aqiq')}</text>
+ <text x="322" y="262" text-anchor="middle" font-size="12" fill="#7a6a55">${T('الحرة الشرقية','East harra')}</text>
+ ${pts?`<polyline points="${pts.map(p=>(p===HOME?209:px(p))+','+(p===HOME?217:py(p))).join(' ')}" fill="none" stroke="#c8963e" stroke-width="3.5" stroke-dasharray="7 5" stroke-linecap="round"/>`:''}
+ <rect x="203" y="211" width="12" height="12" rx="3" fill="#0b0f0d" transform="rotate(45 209 217)"/>
+ ${pins.map(({s,i})=>{const on=sel===s.id,ri=route?route.indexOf(s.id):-1,dim=route&&ri<0;return `<g class="pin" data-site="${s.id}" opacity="${dim?.35:1}"><circle cx="${px(s)}" cy="${py(s)}" r="${on?14:11}" fill="${TR[s.tr].c}" stroke="#fff" stroke-width="2.5"/><text x="${px(s)}" y="${py(s)+4}" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">${route?(ri>=0?ri+1:''):i+1}</text></g>`}).join('')}
+ </svg>`;
+}
+R.plan=()=>{$('#oWheel').checked=!!st.a11y.wheel;$('#hrs').value=planIn.hours;$('#hrsOut').textContent=planIn.hours;$('#st').value=planIn.start;$$('#grp button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===planIn.grp));renderPlan()};
+function renderPlan(){
+ const r=plan(planIn),v=r.items.filter(x=>x.k==='v');
+ if(!v.length){$('#planRes').innerHTML=`<p class="empty">${T('لا يكفي الوقت أو لم تختر اهتمامًا. زد الساعات أو اختر اهتمامًا آخر.','Not enough time, or no interest picked. Add hours or pick another interest.')}</p>`;return}
+ const route=v.map(x=>x.s.id);
+ $('#planRes').innerHTML=`<h3 class="h2" style="font-size:20px">${T('مسارك المقترح','Your suggested route')}</h3>
+ <div class="sum"><div><b>${v.length}</b><span>${T('مواقع','sites')}</span></div><div><b>${dur(r.used)}</b><span>${T('من وقتك','of your time')}</span></div><div><b>${r.km.toFixed(1)}</b><span>${T('كم بالسيارة','km by car')}</span></div></div>
+ <div class="mini">${mapSVG(null,route)}</div>
+ <ol class="tl">${r.items.map(x=>{
+  if(x.k==='m')return `<li class="mv"><span></span><span>${x.w?T('مشيًا','Walk'):T('بالسيارة','Drive')} ${x.d} ${T('د','min')} · ${x.km.toFixed(1)} ${T('كم','km')}</span></li>`;
+  if(x.k==='f')return `<li><span class="t">${fmt(x.t)}</span><span><b>${T('استراحة وطعام','Rest & food')}</b><span>${T('مطاعم ومقاهٍ قريبة من آخر موقع · 40 د','Restaurants near your last stop · 40 min')}</span></span></li>`;
+  const i=route.indexOf(x.s.id);
+  return `<li><span class="t">${fmt(x.t)}</span><span><b><i class="num" style="background:${TR[x.s.tr].c}">${i+1}</i>${esc(L(x.s.n))}</b><span>${T('مدة الزيارة','Visit')} ${dur(x.d)} · ${esc(L(TR[x.s.tr].n))}</span>${x.pr?`<span class="nt">${T('تتخللها صلاة','Includes')} ${esc(L(x.pr[1]))} ${fmt(x.pr[0])}${x.s.tr==='rel'?T(' في المسجد نفسه',' at this mosque'):T(' في أقرب مسجد',' at the nearest mosque')}</span>`:''}${x.busy?`<span class="nt">${esc(L(x.s.pk))}</span>`:''}</span></li>`}).join('')}
+  <li><span class="t">${fmt(r.end)}</span><span><b>${T('نهاية الجولة','End of tour')}</b></span></li></ol>
+ <p class="sub" style="margin-top:10px">${T('أوقات الصلاة تقريبية لشهر ديسمبر، وتتحدث في النسخة الفعلية حسب التاريخ والطقس والازدحام الفعلي.','Prayer times are approximate for December; the live version updates for date, weather and real crowds.')}</p>
+ ${st.a11y.wheel?`<p class="sub"><span class="acc">♿ ${T('مسار ميسّر','Accessible route')}</span> ${T('اخترنا مواقع مناسبة للكراسي المتحركة وأضفنا وقتًا للتنقل.','Wheelchair-friendly sites with extra time between stops.')}</p>`:''}
+ <div class="acts"><button class="btn" id="planToDay">${T('أضف المسار ليومي','Add route to my day')}</button><button class="btn alt" id="savePlan">${T('احفظ في رحلتي','Save to my trip')}</button></div><button class="btn alt w" data-go="guides" style="margin-top:8px">${T('أضف مرشدًا معتمدًا للجولة','Add a certified guide')}</button>`;
+ $('#planToDay').onclick=()=>{r.items.filter(x=>x.k==='v').forEach(x=>addDay({type:'site',ref:x.s.id},true));toast(T('أُضيف المسار إلى يومك','Route added to your day'));go('myday')};
+ $('#savePlan').onclick=()=>{st.plan={route,start:planIn.start,date:today()};save();toast(T('حُفظ المسار في رحلتي','Route saved to My trip'))};
+}
+$('#hrs').oninput=e=>{planIn.hours=+e.target.value;$('#hrsOut').textContent=planIn.hours};
+$('#hrs').onchange=renderPlan;
+$('#st').onchange=e=>{planIn.start=+e.target.value;renderPlan()};
+$('#ints').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;const k=b.dataset.i;planIn.ints=planIn.ints.includes(k)?planIn.ints.filter(x=>x!==k):[...planIn.ints,k];b.setAttribute('aria-pressed',planIn.ints.includes(k))};
+$('#grp').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;planIn.grp=b.dataset.v;$$('#grp button').forEach(x=>x.setAttribute('aria-pressed',x===b))};
+['oPray','oCrowd','oFood'].forEach((id,i)=>$('#'+id).onchange=e=>{planIn[['pray','crowd','food'][i]]=e.target.checked});
+$('#mk').onclick=()=>{renderPlan();$('#planRes').scrollIntoView({behavior:'smooth'})};
+
+/* map */
+let mapF='',mapSel=null;
+R.map=()=>{
+ $('#mapBox').innerHTML=mapSVG(mapSel,null,mapF);
+ $('#mapList').innerHTML=S.map((s,i)=>({s,i})).filter(({s})=>!mapF||s.tr===mapF).map(({s,i})=>`<li><button data-site="${s.id}"><i class="num" style="background:${TR[s.tr].c}">${i+1}</i><span>${esc(L(s.n))}<span>${esc(L(TR[s.tr].n))}${s.ar?' · AR':''}${s.vr?' · VR':''}</span></span><small>${km(HOME,s).toFixed(1)} ${T('كم','km')}</small></button></li>`).join('');
+};
+$('#mapF').onclick=e=>{const b=e.target.closest('[data-f]');if(!b)return;mapF=b.dataset.f;$$('#mapF .chip').forEach(x=>x.setAttribute('aria-pressed',x===b));R.map()};
+function siteSheet(id){
+ mode='site';
+ const s=byId(id),done=st.visits.some(v=>v.id===id);mapSel=id;if(cur==='map')R.map();
+ openSheet(`<span class="badge" style="color:${TR[s.tr].c}">${esc(L(TR[s.tr].n))}</span><h3>${esc(L(s.n))}</h3>
+ <div class="meta"><span>${km(HOME,s).toFixed(1)} ${T('كم','km')} · ${mins(HOME,s)} ${T('د','min')}</span><span>${T('مدة الزيارة','Visit')} ${dur(s.d)}</span>${s.acc?`<span class="acc">♿ ${T('ميسّر','Accessible')}</span>`:`<span class="acc" style="background:#fbe9e7;color:#9a2b1f">${T('صعب للكراسي المتحركة','Hard for wheelchairs')}</span>`}</div>
+ <p>${esc(L(s.s))}</p><p class="sub">${T('المرجع: ','Source: ')}${esc(L(s.ref))}</p>
+ <div class="acts">
+  ${s.ar?`<button class="btn" data-go="ar">${T('تجربة AR','AR experience')}</button>`:''}
+  ${s.vr?`<button class="btn" data-go="vr">${T('جولة 360°','360° tour')}</button>`:''}
+  <button class="btn ${s.ar||s.vr?'alt':''}" id="ask1">${T('اسأل المرشد','Ask the guide')}</button>
+  <button class="btn alt" id="sDay">${T('أضف ليومي','Add to my day')}</button>
+  <button class="btn alt" id="chk" ${done?'disabled':''}>${done?T('مختوم في جوازك ✓','Stamped ✓'):T('سجّل زيارتي واختم','Check in & stamp')}</button>
+  ${TICKET_FOR[id]?`<button class="btn" data-it="${TICKET_FOR[id]}">${T('احجز التذكرة','Book ticket')}</button>`:''}
+ </div>
+ <span class="lbl">${T('رحلة متكاملة من هنا','A full visit from here')}</span>
+ <div class="nb">${nearbyOf(s).map(nbRow).join('')}</div>
+ <button class="btn w" id="fullV" style="margin-top:10px">${T('رتّب لي زيارة متكاملة في يومي','Arrange a full visit in my day')}</button>`);
+ $('#ask1').onclick=()=>{go('chat');ask(T('وش قصة ','Story of ')+L(s.n))};
+ $('#sDay').onclick=()=>{addDay({type:'site',ref:id});closeSheet()};
+ $('#fullV').onclick=()=>{addDay({type:'site',ref:id},true);nearbyOf(s).filter(x=>x.type!=='site').slice(0,2).forEach(x=>addDay(x,true));toast(T('رتّبنا زيارتك في يومك','Your visit is arranged in your day'));go('myday')};
+ $('#chk').onclick=()=>{st.visits.push({id,date:today()});save();toast(T('ختم جديد في جواز المدينة: ','New passport stamp: ')+L(s.n));siteSheet(id)};
+}
+
+/* AR */
+let past=false,arTimer=null;
+const ARH=[
+ {x:22,y:58,now:1,t:{ar:'الأقواس الحجرية',en:'Stone arches'},d:{ar:'بُنيت المحطة بالحجر المحلي وأقواس على الطراز العثماني، وما زال المبنى قائمًا.',en:'The station was built of local stone with Ottoman-style arches; the building still stands.'}},
+ {x:78,y:66,now:1,t:{ar:'الرصيف',en:'Platform'},d:{ar:'هنا نزل الحجاج والزوار والتجار القادمون من الشام.',en:'Here pilgrims, visitors and traders from the Levant stepped off the train.'}},
+ {x:30,y:60,now:0,t:{ar:'القاطرة البخارية',en:'Steam locomotive'},d:{ar:'كانت القاطرات تعمل بالبخار، وتتزود بالماء في محطات على طول الطريق من دمشق.',en:'Steam locomotives took on water at stations all along the line from Damascus.'}}];
+const STORY=[
+ {ar:'1908م: هنا كانت نهاية رحلة طويلة بدأت من دمشق.',en:'1908: this is where a long journey from Damascus ended.'},
+ {ar:'قبل القطار كان الطريق يستغرق أسابيع على ظهور الإبل.',en:'Before the railway the trip took weeks by camel.'},
+ {ar:'مع القطار صارت الرحلة أيامًا معدودة.',en:'By train it shrank to a few days.'},
+ {ar:'لاحظ الأقواس الحجرية: طراز عثماني ما زال قائمًا حتى اليوم.',en:'Look at the stone arches: Ottoman style, still standing today.'},
+ {ar:'اليوم المحطة متحف يحفظ قصة الخط. اضغط النقطة الذهبية لتعرف أكثر.',en:'Today the station is a museum. Tap a golden point to learn more.'}];
+const CHAP=[
+ [{ar:'لماذا بُني خط الحجاز؟',en:'Why build the Hejaz line?'},{ar:'بدأ العمل في الخط عام 1900م بأمر السلطان العثماني عبدالحميد الثاني، لتقصير رحلة الحجاج من الشام إلى المدينة من أسابيع إلى أيام.',en:'Work began in 1900 on the order of Ottoman Sultan Abdulhamid II, to cut the pilgrims\' journey from the Levant to Madinah from weeks to days.'}],
+ [{ar:'وصول القطار إلى المدينة',en:'The train reaches Madinah'},{ar:'وصل الخط إلى المدينة المنورة وافتُتحت المحطة عام 1908م، وبُني بجوارها مسجد العنبرية.',en:'The line reached Madinah and the station opened in 1908; the Anbariya Mosque was built beside it.'}],
+ [{ar:'حياة المحطة',en:'Life at the station'},{ar:'ضمّت المحطة مبنى للركاب ورصيفًا ومستودعات وورشًا لصيانة القاطرات.',en:'The station had a passenger hall, a platform, stores and locomotive workshops.'}],
+ [{ar:'توقف الخط ومتحف اليوم',en:'The end of the line, the museum today'},{ar:'تضرر الخط خلال الحرب العالمية الأولى وتوقف، وتحولت المحطة إلى متحف يعرض قاطرات وعربات وصورًا من تلك الحقبة.',en:'The line was damaged in the First World War and stopped; the station became a museum of locomotives, carriages and photographs.'}]];
+R.ar=()=>{
+ $('#arches').innerHTML=Array.from({length:6},(_,i)=>`<path d="M${46+i*46} 274v-46a14 14 0 0 1 28 0v46z"/>`).join('');
+ $('#arv').classList.toggle('past',past);
+ $('#arDet').textContent=past?T('عرض تاريخي · 1908م','Historic view · 1908'):T('تم التعرّف: محطة سكة حديد الحجاز','Recognised: Hejaz Railway Station');
+ $('#arHots').innerHTML=ARH.map((h,i)=>(past?i!==0:h.now)?`<button class="hot" style="left:${h.x}%;top:${h.y}%" data-h="${i}" aria-label="${esc(L(h.t))}"></button>`:'').join('');
+ $('#arChap').innerHTML=CHAP.map((c,i)=>`<details ${i===0?'open':''}><summary>${i+1}. ${esc(L(c[0]))}</summary><p>${esc(L(c[1]))}</p></details>`).join('');
+ renderStatic();
+};
+$('#arToggle').onclick=()=>{past=!past;R.ar()};
+$('#arHots').onclick=e=>{const b=e.target.closest('[data-h]');if(!b)return;const h=ARH[b.dataset.h];stopStory();const c=$('#arCap');c.hidden=false;c.innerHTML=`<b>${esc(L(h.t))}</b>${esc(L(h.d))}`};
+function stopStory(){clearInterval(arTimer);arTimer=null}
+$('#ar60').onclick=()=>{
+ stopStory();past=true;R.ar();const c=$('#arCap');c.hidden=false;const t0=Date.now();
+ const tick=()=>{const el=(Date.now()-t0)/1000;if(el>=60){stopStory();c.innerHTML=`<b>${T('انتهت التجربة','Story complete')}</b>${T('أُضيفت المحطة إلى رحلتي.','The station was added to My trip.')}`;if(!st.visits.some(v=>v.id==='hejaz')){st.visits.push({id:'hejaz',date:today()});save()}return}
+  const i=Math.min(4,Math.floor(el/12));if(st.a11y.voice&&tick.last!==i){tick.last=i;speakText(L(STORY[i]),lang)}c.innerHTML=`<b>${T('تجربة 60 ثانية','60-second story')} · ${Math.ceil(60-el)} ${T('ث','s')}</b>${esc(L(STORY[i]))}<div class="bar"><i style="width:${el/60*100}%"></i></div>`};
+ tick();arTimer=setInterval(tick,500);
+};
+$('#arFull').onclick=()=>{const c=$('#arChap');c.hidden=!c.hidden;if(!c.hidden)c.scrollIntoView({behavior:'smooth'})};
+$('#arFile').onchange=e=>{const f=e.target.files[0];if(!f)return;const im=$('#arImg');im.src=URL.createObjectURL(f);im.hidden=false;$('#arNow').style.display='none';past=true;R.ar();toast(T('تم وضع المشهد التاريخي فوق صورتك','Historic layer placed over your photo'))};
+
+/* VR */
+const VRH=[
+ {x:470,y:120,t:{ar:'جبل أحد',en:'Mount Uhud'},d:{ar:'جبل يمتد نحو 7 كم شمال المدينة، قال عنه النبي ﷺ: «أُحُدٌ جبلٌ يُحبّنا ونُحبّه».',en:'A ridge about 7 km long north of the city. The Prophet ﷺ said: "Uhud is a mountain that loves us and we love it."'},ref:{ar:'صحيح البخاري',en:'Sahih al-Bukhari'}},
+ {x:780,y:205,t:{ar:'جبل الرماة',en:"Archers' Hill"},d:{ar:'تلّ صغير وضع عليه النبي ﷺ خمسين من الرماة يوم أحد، وأمرهم ألّا يغادروا مواقعهم.',en:'A small hill where the Prophet ﷺ posted fifty archers at Uhud, ordering them not to leave their positions.'},ref:{ar:'السيرة النبوية لابن هشام',en:'Ibn Hisham, al-Sira'}},
+ {x:1010,y:232,t:{ar:'مقبرة شهداء أحد',en:'Martyrs of Uhud'},d:{ar:'دُفن فيها سبعون من شهداء الغزوة، ومنهم حمزة بن عبدالمطلب رضي الله عنه.',en:'Seventy martyrs of the battle are buried here, among them Hamza ibn Abd al-Muttalib.'},ref:{ar:'السيرة النبوية لابن هشام',en:'Ibn Hisham, al-Sira'}},
+ {x:1240,y:180,t:{ar:'مسجد سيد الشهداء',en:'Sayyid al-Shuhada Mosque'},d:{ar:'مسجد حديث بجوار المقبرة سُمّي نسبة إلى حمزة رضي الله عنه، سيد الشهداء.',en:'A modern mosque beside the cemetery, named after Hamza, "master of the martyrs".'},ref:{ar:'وكالة شؤون المسجد النبوي',en:"Prophet's Mosque affairs"}}];
+let vrSel=0;
+function vrScene(){
+ let s=7;const rnd=()=>(s=s*16807%2147483647)/2147483647;
+ const rocks=Array.from({length:60},()=>{const x=rnd()*1440,y=150+rnd()*40;return `<path d="M${x} ${y}l${6+rnd()*8} -${4+rnd()*6} ${8+rnd()*8} ${4+rnd()*6}z"/>`}).join('');
+ const palms=[60,110,160,1330,1380,1100,1150].map((x,i)=>`<use href="#i-palm" x="${x}" y="${190-(i%2)*10}" width="${50+(i%3)*8}" height="${75+(i%3)*12}"/>`).join('');
+ return `<svg width="1440" height="300" viewBox="0 0 1440 300"><defs><linearGradient id="vsk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fb8d6"/><stop offset="1" stop-color="#f1e7d3"/></linearGradient></defs>
+ <rect width="1440" height="300" fill="url(#vsk)"/>
+ <path d="M0 175 120 150 220 165 300 120 380 135 470 70 540 100 610 80 700 120 780 110 880 140 980 125 1080 150 1200 140 1300 160 1440 150V300H0z" fill="#b97a55"/>
+ <path d="M300 300 380 170 470 120 540 150 620 130 720 175 800 190V300z" fill="#9a5f40"/>
+ <path d="M470 70 540 100 500 170 440 150z" fill="#c98e66" opacity=".7"/>
+ <g fill="#8a5a3e" opacity=".5">${rocks}</g>
+ <rect y="225" width="1440" height="75" fill="#e2cfa8"/>
+ <path d="M720 228q60-40 120 0z" fill="#c9a77d"/>
+ <rect x="960" y="226" width="120" height="16" fill="#d8c8a6" stroke="#b8a37e"/>
+ <g fill="#f7f2e6"><rect x="1190" y="185" width="110" height="44"/><path d="M1215 188q30-40 60 0z" fill="#e9e3d4"/><rect x="1180" y="140" width="10" height="89"/><rect x="1300" y="140" width="10" height="89"/></g>
+ <g fill="#c8963e"><path d="M1180 140l5-14 5 14z"/><path d="M1300 140l5-14 5 14z"/></g>
+ <g fill="#2f6b4f">${palms}</g></svg>`+VRH.map((h,i)=>`<button class="hot" style="--x:${h.x}px;--y:${h.y}px;position:absolute" data-v="${i}" aria-label="${esc(L(h.t))}"></button>`).join('');
+}
+function vrInfo(){const h=VRH[vrSel];$('#vrInfo').innerHTML=`<h3>${esc(L(h.t))}</h3><p>${esc(L(h.d))}</p><p class="sub" style="margin:0 0 10px">${T('المرجع: ','Source: ')}${esc(L(h.ref))}</p><button class="btn alt" id="say"><svg class="ico"><use href="#i-sound"/></svg>${T('استمع للشرح','Listen')}</button>`;
+ $('#say').onclick=()=>speakText(L(h.t)+'. '+L(h.d),lang)}
+R.vr=()=>{$('#vrin').innerHTML=vrScene();vrInfo();const v=$('#vrs');requestAnimationFrame(()=>{v.scrollLeft=VRH[vrSel].x-v.clientWidth/2;needle()})};
+function needle(){const v=$('#vrs'),max=v.scrollWidth-v.clientWidth;$('#needle').style.transform=`rotate(${max>0?v.scrollLeft/max*360:0}deg)`}
+$('#vrs').addEventListener('scroll',needle,{passive:true});
+$('#vrin').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;vrSel=+b.dataset.v;vrInfo()};
+{let dn=null;const v=$('#vrs');v.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;dn={x:e.clientX,l:v.scrollLeft}});window.addEventListener('pointermove',e=>{if(dn)v.scrollLeft=dn.l-(e.clientX-dn.x)});window.addEventListener('pointerup',()=>dn=null)}
+
+/* guides */
+const G=[
+ {n:{ar:'أحمد الحربي',en:'Ahmed Alharbi'},c:'#0f4a3c',l:['عربي','English'],sp:{ar:'السيرة والغزوات',en:'Seerah & battles'},r:4.9,k:126,t:[[{ar:'جولة السيرة في المدينة',en:'Seerah tour of Madinah'},2,6,180],[{ar:'أحد والخندق: يوم في الميدان',en:'Uhud & the Trench'},3,8,240]]},
+ {n:{ar:'نورة الجهني',en:'Noura Aljohani'},c:'#b4532a',l:['عربي','English'],sp:{ar:'جولات عائلية ونسائية',en:'Family & women-only tours'},r:4.8,k:94,t:[[{ar:'المدينة للعائلة',en:'Madinah for families'},2,8,150],[{ar:'متاحف المدينة',en:'Museums of Madinah'},3,6,200]]},
+ {n:{ar:'خالد الرحيلي',en:'Khalid Alruhaili'},c:'#3d5a99',l:['عربي','اردو'],sp:{ar:'المساجد التاريخية',en:'Historic mosques'},r:4.7,k:71,t:[[{ar:'مساجد المدينة الأولى',en:'The first mosques'},2,10,140]]},
+ {n:{ar:'سارة المطيري',en:'Sarah Almutairi'},c:'#9a7420',l:['English','Bahasa Melayu'],sp:{ar:'زوار جنوب شرق آسيا',en:'South-East Asian visitors'},r:4.9,k:58,t:[[{ar:'Madinah heritage walk',en:'Madinah heritage walk'},2,6,200]]},
+ {n:{ar:'يوسف السناني',en:'Yousef Alsinani'},c:'#6b3b22',l:['عربي','Türkçe'],sp:{ar:'سكة الحجاز والتراث العثماني',en:'Hejaz Railway & Ottoman heritage'},r:4.8,k:63,t:[[{ar:'على خط الحجاز',en:'Along the Hejaz line'},2,6,170]]},
+ {n:{ar:'ريم العوفي',en:'Reem Alaufi'},c:'#1d4f91',l:['لغة الإشارة','عربي'],acc:1,sp:{ar:'جولات ميسّرة لكبار السن وذوي الإعاقة والصم',en:'Accessible tours for elderly, disabled & deaf visitors'},r:4.9,k:38,t:[[{ar:'جولة ميسّرة حول المسجد النبوي',en:"Accessible tour around the Prophet's Mosque"},2,6,160]]},
+ {n:{ar:'عبدالرحمن الصاعدي',en:'Abdulrahman Alsaedi'},c:'#14735a',l:['Bahasa Indonesia','Français','عربي'],sp:{ar:'زوار إندونيسيا وأفريقيا الفرنكوفونية',en:'Indonesian & francophone African visitors'},r:4.8,k:49,t:[[{ar:'Ziarah Madinah: Quba & Qiblatain',en:'Ziarah Madinah: Quba & Qiblatain'},2,8,160]]}];
+let gF='';
+R.guides=()=>{
+ const langs=[...new Set(G.flatMap(g=>g.l))];
+ $('#gF').innerHTML=`<button class="chip" data-l="" aria-pressed="${!gF}">${T('كل اللغات','All languages')}</button>`+langs.map(l=>`<button class="chip" data-l="${esc(l)}" aria-pressed="${gF===l}">${esc(l)}</button>`).join('');
+ $('#gList').innerHTML=G.map((g,i)=>({g,i})).filter(({g})=>!gF||g.l.includes(gF)).map(({g,i})=>`<button class="g" data-g="${i}"><span class="av" style="background:${g.c}">${esc(L(g.n)[0])}</span><span><b>${esc(L(g.n))}</b><span class="m">${esc(L(g.sp))}</span><span class="lg">${g.l.map(x=>`<span>${esc(x)}</span>`).join('')}</span><span class="r"><span>★ ${g.r} <span class="m" style="display:inline">(${g.k})</span></span><b>${T('من','from')} ${Math.min(...g.t.map(t=>t[3]))} ${T('ر.س','SAR')}</b></span><span class="badge">${T('مرشد معتمد · متاح ','Certified · next: ')}${slots()[0].lbl}</span></span></button>`).join('');
+};
+$('#gF').onclick=e=>{const b=e.target.closest('[data-l]');if(!b)return;gF=b.dataset.l;R.guides()};
+function slots(){const out=[];for(let d=1;d<=3;d++){const x=new Date();x.setDate(x.getDate()+d);[600,1020].forEach(m=>out.push({d:x.getDay(),m,lbl:DAYS[lang][x.getDay()]+' '+fmt(m)}))}return out}
+const slotLbl=b=>DAYS[lang][b.d]+' '+fmt(b.m);
+let bk={},bi=null,mode='',rsCode='';
+$('#gList').onclick=e=>{const b=e.target.closest('[data-g]');if(!b)return;bk={g:+b.dataset.g,t:0,s:0,p:2};bookSheet()};
+function bookSheet(){
+ mode='guide';
+ const g=G[bk.g],t=g.t[bk.t],sl=slots();bk.p=Math.min(bk.p,t[2]);
+ openSheet(`<h3>${esc(L(g.n))}</h3><div class="meta"><span>★ ${g.r} (${g.k})</span><span>${g.l.map(esc).join(' · ')}</span></div>
+ <span class="lbl">${T('اختر الجولة','Choose a tour')}</span><div class="tours">${g.t.map((x,i)=>`<button class="tour" data-t="${i}" aria-pressed="${i===bk.t}"><b>${esc(L(x[0]))}</b><span>${x[1]} ${T('ساعة','h')} · ${T('حتى','up to')} ${x[2]} ${T('أشخاص','people')} · ${x[3]} ${T('ر.س','SAR')}</span></button>`).join('')}</div>
+ <span class="lbl">${T('اختر الموعد','Choose a time')}</span><div class="slots">${sl.map((s,i)=>`<button class="chip" data-s="${i}" aria-pressed="${i===bk.s}">${esc(s.lbl)}</button>`).join('')}</div>
+ <span class="lbl">${T('عدد الأشخاص','People')}</span><div class="step"><button data-p="-1" aria-label="-">−</button><b>${bk.p}</b><button data-p="1" aria-label="+">+</button></div>
+ <div class="tot"><span>${T('الإجمالي (سعر الجولة)','Total (tour price)')}</span><b>${t[3]} ${T('ر.س','SAR')}</b></div>
+ <div class="acts"><button class="btn" id="pay">${T('تأكيد والدفع (تجريبي)','Confirm & pay (demo)')}</button><button class="btn alt" id="gDay">${T('أضف ليومي','Add to my day')}</button></div>`);
+ $('#gDay').onclick=()=>{addDay({type:'exp',ref:'g'+bk.g+'-'+bk.t});closeSheet()};
+}
+$('#sheet').onclick=e=>{
+ const q=x=>e.target.closest(x);
+ if(mode==='guide'){
+  const t=q('[data-t]'),sl=q('[data-s]'),p=q('[data-p]');
+  if(t){bk.t=+t.dataset.t;bookSheet()}else if(sl){bk.s=+sl.dataset.s;bookSheet()}else if(p){const max=G[bk.g].t[bk.t][2];bk.p=Math.max(1,Math.min(max,bk.p+ +p.dataset.p));bookSheet()}
+  else if(q('#pay')){const g=G[bk.g],t=g.t[bk.t],x=slots()[bk.s];confirmBk({kind:'tour',title:t[0],by:g.n,d:x.d,m:x.m,p:bk.p,total:t[3]})}
+ }else if(mode==='item'){
+  const sl=q('[data-s]'),p=q('[data-p]');
+  if(sl){bi.s=+sl.dataset.s;itemSheet(bi.it)}else if(p){bi.p=Math.max(1,Math.min(bi.it.max,bi.p+ +p.dataset.p));itemSheet(bi.it)}
+  else if(q('#pay')){const it=bi.it,x=slots()[bi.s];confirmBk({kind:it.kind,title:it.n,by:it.by||{ar:'',en:''},d:x.d,m:x.m,p:bi.p,total:itTotal(it,bi.p)})}
+ }else if(mode==='resched'){const sl=q('[data-s]');if(sl){const bb=st.bookings.find(x=>x.code===rsCode),x=slots()[+sl.dataset.s];if(bb){bb.d=x.d;bb.m=x.m;save()}closeSheet();toast(T('تم تغيير الموعد','Time changed'));if(R[cur])R[cur]()}}
+ else if(mode==='local'){
+  const id=lcCur,stb=q('[data-star]');
+  if(stb){lcDraft=$('#rvT').value;lcStar=+stb.dataset.star;localSheet(id)}
+  else if(q('#like')){st.likes[id]=!st.likes[id];save();lcDraft=$('#rvT').value;localSheet(id);if(cur==='locals')R.locals()}
+  else if(q('#addRv')){const t=$('#rvT').value.trim();if(!t){toast(T('اكتب تجربتك أولًا','Write your review first'));return}(st.reviews[id]=st.reviews[id]||[]).push({s:lcStar,t,date:today()});save();lcDraft='';localSheet(id);toast(T('شكرًا، أُضيف تقييمك','Thanks, your review was added'))}
+ }else if(mode==='share'&&q('#fSave')){
+  const n=$('#fN').value.trim(),w=$('#fW').value.trim(),c=$('#fC').value,ar=$('#fA').value.trim(),by=$('#fB').value.trim();
+  if(!n||!w){toast(T('اكتب اسم المكان وسبب ترشيحه','Add the place name and why you recommend it'));return}
+  const o=v=>({ar:v,en:v});st.recs.push({id:'u'+Date.now(),cat:c,n:o(n),area:o(ar||T('المدينة المنورة','Madinah')),by:o(by||T('من أهل المدينة','A Madinah local')),why:o(w),likes:0,pend:1});save();closeSheet();lcF=c;R.locals();toast(T('شكرًا! يظهر ترشيحك للجميع بعد مراجعة سريعة','Thanks! Your pick goes live after a quick review'))
+ }
+};
+
+/* chat */
+const QK=[{ar:'وش قصة مسجد القبلتين؟',en:'What is the story of Masjid al-Qiblatain?'},{ar:'وش أقرب موقع تاريخي لي؟',en:'What is the nearest historic site?'},{ar:'عندي ساعتين، وش تنصحني أزور؟',en:'I have two hours, what should I visit?'},{ar:'أبغى أماكن مناسبة للعائلة',en:'Family-friendly places'}];
+const KW=[['seerah',['السيرة','متحف','seerah','biography']],['nabawi',['النبوي','prophet']],['quba',['قباء','quba']],['qiblatain',['القبلتين','qiblatain']],['ghamama',['الغمامة','ghamama']],['uhud',['أحد','احد','uhud']],['khandaq',['الخندق','trench','khandaq']],['hejaz',['الحجاز','سكة','القطار','hejaz','railway','train']],['rumah',['رومة','عثمان','rumah','uthman']],['urwa',['عروة','urwa']],['jumuah',['الجمعة','jumu']],['ghars',['غرس','ghars']],['mustathil',['المستظل','عذق','mustathil']],['jadda',['جادة','jadda','avenue']],['tabbakha',['الطباخة','الطبّاخة','tabbakha']],['datesouq',['التمور','تمر','dates']],['marbad',['المربد','مزرعة','حيوانات','farm','zoo']],['saqifa',['السقيفة','ساعدة','saqifa']],['ijabah',['الإجابة','الاجابة','ijabah']],['mughaysila',['المغيسلة','mughaysil']],['darmadina',['دار المدينة','dar al madinah']]];
+function addMsg(who,html){const c=$('#chat');c.insertAdjacentHTML('beforeend',`<div class="msg ${who}">${html}</div>`);$('#view').scrollTop=$('#view').scrollHeight}
+function reply(q){
+ const n=q.toLowerCase().replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+ const hit=KW.map(([id])=>byId(id)).find(s=>KW.find(k=>k[0]===s.id)[1].some(k=>n.includes(k)));
+ if(hit)return `<b>${esc(L(hit.n))}</b><br>${esc(L(hit.s))}<span class="ref">${T('المرجع: ','Source: ')}${esc(L(hit.ref))}</span>`;
+ if(/أقرب|قريب|near/.test(n)){const l=[...S].filter(s=>s.id!=='nabawi').sort((a,b)=>km(HOME,a)-km(HOME,b)).slice(0,3);return T('الأقرب إليك الآن:','Closest to you now:')+`<ol>${l.map(s=>`<li>${esc(L(s.n))}: ${km(HOME,s).toFixed(1)} ${T('كم','km')}</li>`).join('')}</ol>`}
+ const hm=n.match(/(\d+)/),h=hm?+hm[1]:/ساعتين|two/.test(n)?2:/ساعة|hour/.test(n)?1:/ساعات|hours/.test(n)?3:0;
+ if(h){const now=new Date(),st0=Math.ceil((now.getHours()*60+now.getMinutes())/30)*30;const r=plan({...planIn,hours:Math.max(1,Math.min(10,h)),start:Math.min(st0,1260)});const v=r.items.filter(x=>x.k==='v');
+  if(!v.length)return T('الوقت قصير، أنصحك بمسجد الغمامة لأنه على بعد دقائق.','Short on time: Al-Ghamama Mosque is minutes away.');
+  return T(`في ${h} ساعة أقترح:`,`In ${h} hours I suggest:`)+`<ol>${v.map(x=>`<li>${fmt(x.t)}: ${esc(L(x.s.n))}</li>`).join('')}</ol><button class="chip" data-go="plan" style="margin-top:6px">${T('افتح المخطط','Open planner')}</button>`}
+ if(/عائل|أطفال|اطفال|family|kids/.test(n))return T('أماكن مناسبة للعائلة مع ظل وخدمات:','Family-friendly with shade and services:')+`<ol><li>${esc(L(byId('seerah').n))}</li><li>${esc(L(byId('hejaz').n))}</li><li>${esc(L(byId('quba').n))}</li><li>${esc(L(byId('uhud').n))}</li></ol>`;
+ if(/مرشد|guide/.test(n))return T('عندنا مرشدون معتمدون بعدة لغات.','We have certified guides in several languages.')+` <button class="chip" data-go="guides">${T('تصفح المرشدين','Browse guides')}</button>`;
+ return T('جرّب تسألني عن موقع (مثل: قباء، أحد، الخندق، سكة الحجاز)، أو قل «عندي 3 ساعات».','Ask me about a site (Quba, Uhud, the Trench, Hejaz Railway) or say "I have 3 hours".');
+}
+const chatHist=[];
+function ask(q){
+ addMsg('u',esc(q));const prev=chatHist.slice(-6);chatHist.push({role:'user',content:q});
+ if(!AI.s){setTimeout(()=>{const r=reply(q);addMsg('b',r);chatHist.push({role:'assistant',content:r.replace(/<[^>]+>/g,' ')})},350);return}
+ const c=$('#chat');c.insertAdjacentHTML('beforeend',`<div class="msg b"><span class="aiB">✦ ${T('ذكاء اصطناعي','AI')}</span><div class="aiT">…</div></div>`);const el=c.lastElementChild.querySelector('.aiT');$('#view').scrollTop=$('#view').scrollHeight;
+ aiGuide(q,prev,t=>{el.textContent=t;$('#view').scrollTop=$('#view').scrollHeight}).then(t=>{el.textContent=t;chatHist.push({role:'assistant',content:t});if(st.a11y.voice)speakText(t,st.cl||lang)}).catch(()=>{el.parentElement.innerHTML=reply(q)});
+}
+R.chat=()=>{if(!$('#chat').children.length)addMsg('b',esc(WELCOME[st.cl]||T('أهلًا بك في المدينة! أنا مرشدك الذكي. اسألني عن أي مكان، أو عن وقتك المتاح، وأجيبك بلغتك.','Welcome to Madinah! I am your AI guide. Ask about any place or how much time you have, in your language.')));$('#qk').innerHTML=QK.map((q,i)=>`<button class="chip" data-q="${i}">${esc(L(q))}</button>`).join('')};
+$('#qk').onclick=e=>{const b=e.target.closest('[data-q]');if(b)ask(L(QK[b.dataset.q]))};
+$('#cform').onsubmit=e=>{e.preventDefault();const q=$('#cq').value.trim();if(q){ask(q);$('#cq').value=''}};
+
+/* trip */
+let tTab='album',albumOn=false;
+R.trip=()=>{
+ const vs=st.visits;
+ $('#tripSub').textContent=T(`${vs.length} مواقع · ${vs.length} أختام من ${S.length}`,`${vs.length} sites · ${vs.length} of ${S.length} stamps`)+(st.sample?T(' · تبدأ بزيارتين تجريبيتين',' · starts with two sample visits'):'');
+ $$('#tTabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===tTab));
+ if(tTab==='pass'){
+  $('#tripBody').innerHTML=`<div class="pp">${Object.entries(TR).map(([k,t])=>{const ss=S.filter(s=>s.tr===k),n=ss.filter(s=>vs.some(v=>v.id===s.id)).length;return `<div class="trk"><h3>${esc(L(t.n))}<small>${n} / ${ss.length}${n===ss.length?T(' · أكملت المسار',' · complete'):''}</small></h3><div class="stamps">${ss.map(s=>{const on=vs.find(v=>v.id===s.id);return `<button class="stamp ${on?'on':''}" style="${on?'color:'+t.c:''}" data-site="${s.id}">${esc(L(s.n))}${on?'<br>'+esc(on.date.slice(5)):''}</button>`}).join('')}</div></div>`}).join('')}</div>`;return}
+ const card=v=>{const s=byId(v.id);if(!s)return '';const ph=st.photos[v.id];return `<div class="v"><div class="ph" style="background:${TR[s.tr].c}">${ph?`<img src="${ph}" alt="">`:`<b>${esc(L(s.n).split(' ')[0])}</b>`}</div><div class="bd"><b>${esc(L(s.n))}</b><p>${esc(L(s.s))}</p><div class="ft"><span>${esc(v.date)}</span><label><svg class="ico" style="width:18px;height:18px"><use href="#i-cam"/></svg>${ph?T('غيّر الصورة','Change photo'):T('أضف صورتك','Add your photo')}<input type="file" accept="image/*" capture="environment" data-ph="${v.id}"></label></div></div></div>`};
+ const pl=st.plan?`<div class="card" style="margin-bottom:12px"><b>${T('مسارك المحفوظ','Saved route')}</b><p class="sub" style="margin:4px 0 0">${st.plan.route.map(id=>esc(L(byId(id).n))).join(' ← ')}</p></div>`:'';
+ const bks=st.bookings.length?`<div class="bk"><b>${T('حجوزاتي','My bookings')}</b>${st.bookings.map(b=>`<div class="card"><b>${esc(L(b.title))}</b><p class="sub" style="margin:2px 0 0">${esc(L(b.by))} · ${esc(slotLbl(b))} · ${b.p} ${T('أشخاص','people')} · ${esc(b.code)}</p></div>`).join('')}<button class="btn alt w" id="toMine2">${T('إدارة حجوزاتي','Manage my bookings')}</button></div>`:'';
+ $('#tripBody').innerHTML=(albumOn?`<div class="cover"><h3>${T('رحلتي في المدينة المنورة','My trip to Madinah')}</h3><p>${vs.length} ${T('مواقع','sites')} · ${Object.keys(st.photos).length} ${T('صور','photos')} · ${vs.length} ${T('أختام','stamps')}</p></div>`:'')+pl+`<div class="vis">${vs.length?[...vs].reverse().map(card).join(''):`<p class="empty">${T('ستظهر هنا المواقع التي تزورها تلقائيًا.','Sites you visit will appear here automatically.')}</p>`}</div>`+bks+
+ `<div class="acts" style="margin-top:14px"><button class="btn" id="mkAlbum">${albumOn?T('انسخ ملخص الرحلة','Copy trip summary'):T('أنشئ ألبوم رحلتي','Create my album')}</button><button class="btn alt" id="rst">${T('ابدأ من جديد','Start over')}</button></div>`;
+ if($('#toMine2'))$('#toMine2').onclick=()=>{bkF='mine';go('book')};
+ $('#mkAlbum').onclick=()=>{if(!albumOn){albumOn=true;R.trip();$('#view').scrollTop=0;return}const txt=T('رحلتي في المدينة المنورة مع أثر:\n','My Madinah trip with ATHAR:\n')+vs.map(v=>'• '+L(byId(v.id).n)+' ('+v.date+')').join('\n');navigator.clipboard.writeText(txt).then(()=>toast(T('نُسخ الملخص، شاركه مع أهلك','Summary copied, share it')),()=>toast(T('تعذّر النسخ هنا','Copy not available here')))};
+ $('#rst').onclick=()=>{st={visits:[],photos:{},bookings:[],plan:null,sample:false,recs:[],reviews:{},likes:{}};albumOn=false;save();R.trip()};
+};
+$('#tTabs').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;tTab=b.dataset.v;R.trip()};
+$('#tripBody').addEventListener('change',e=>{const id=e.target.dataset.ph;const f=e.target.files&&e.target.files[0];if(!id||!f)return;const img=new Image();img.onload=()=>{const c=document.createElement('canvas'),k=Math.min(1,480/img.width);c.width=img.width*k;c.height=img.height*k;c.getContext('2d').drawImage(img,0,0,c.width,c.height);st.photos[id]=c.toDataURL('image/jpeg',.75);save();R.trip();URL.revokeObjectURL(img.src)};img.src=URL.createObjectURL(f)});
+
+/* experiences catalog */
+const KC={tour:'#0f4a3c',host:'#14735a',work:'#3d5a99',ticket:'#9a7420',table:'#b4532a'};
+const KI={tour:'#i-guide',host:'#i-host',work:'#i-hand',ticket:'#i-ticket',table:'#i-cup'};
+const CATK={tour:{ar:'جولة مع مرشد',en:'Guided tour'},host:{ar:'مع مضيف محلي',en:'Local host'},work:{ar:'ورشة وتجربة',en:'Workshop'},ticket:{ar:'تذكرة',en:'Ticket'},table:{ar:'حجز طاولة',en:'Table booking'}};
+const HOSTS=[
+ {id:'h1',kind:'host',v:1,n:{ar:'جلسة ضيافة وقهوة سعودية',en:'Saudi coffee & hospitality'},by:{ar:'عائلة أبو عبدالله · حي قباء',en:'Abu Abdullah family · Quba'},d:90,price:60,max:8,r:4.9,k:87,desc:{ar:'تجلس مع العائلة في مجلسها، وتتعلم إعداد القهوة السعودية بالهيل وتقديمها مع التمر، وتسمع عن ضيافة أهل المدينة.',en:'Sit with the family in their majlis, learn to brew cardamom Saudi coffee and serve it with dates, and hear about Madinah hospitality.'},inc:{ar:'قهوة، تمور مدينية، بخور',en:'Coffee, Madinah dates, incense'}},
+ {id:'h2',kind:'host',v:1,n:{ar:'إعداد أطباق مدينية تقليدية',en:'Cooking traditional Madinah dishes'},by:{ar:'أم سلمان · العوالي (للعائلات والنساء)',en:'Umm Salman · Al-Awali (families & women)'},d:150,price:120,max:6,r:4.8,k:54,desc:{ar:'تطبخ مع أم سلمان طبقين من المطبخ المديني مثل الكبيبة والسليق، ثم تتغدى مع العائلة.',en:'Cook two Madinah dishes such as kubaybah and saleeg with Umm Salman, then share lunch with the family.'},inc:{ar:'المكونات، الغداء، وصفات مطبوعة',en:'Ingredients, lunch, printed recipes'}},
+ {id:'h3',kind:'host',v:1,n:{ar:'عادات أهل المدينة وحكاياتهم',en:'Customs and stories of Madinah'},by:{ar:'العم صالح · العنابس',en:'Uncle Saleh · Al-Anabis'},d:75,price:50,max:10,r:4.9,k:41,desc:{ar:'جلسة حكايات عن أحياء المدينة القديمة وعادات رمضان والأعياد والزواج، مع صور قديمة من أرشيف العائلة.',en:'Stories of old Madinah neighbourhoods and Ramadan, Eid and wedding customs, with old photos from the family archive.'},inc:{ar:'شاي وقهوة، صور أرشيفية',en:'Tea and coffee, archive photos'}},
+ {id:'h4',kind:'host',v:1,n:{ar:'عصرية في مزرعة نخيل',en:'Afternoon on a palm farm'},by:{ar:'عائلة الحربي · العوالي',en:'Alharbi family · Al-Awali'},d:120,price:80,max:12,r:4.7,k:36,desc:{ar:'جلسة عصر بين النخيل، تتعرف فيها على أصناف تمور المدينة وتجرب جني الرطب في موسمه.',en:'An afternoon among the palms: meet Madinah\'s date varieties and pick fresh dates in season.'},inc:{ar:'قهوة وتمر، جولة في المزرعة',en:'Coffee and dates, farm walk'}}];
+const WORK=[
+ {id:'w1',kind:'work',n:{ar:'سفّ الخوص',en:'Palm-leaf weaving'},by:{ar:'ورشة الحرف اليدوية',en:'Handicrafts studio'},d:90,price:75,max:10,r:4.8,k:62,desc:{ar:'تتعلم حرفة سفّ خوص النخيل وتصنع قطعة صغيرة تأخذها معك.',en:'Learn to weave palm leaves and make a small piece to take home.'},inc:{ar:'الأدوات، قطعتك الخاصة',en:'Tools, your own piece'}},
+ {id:'w2',kind:'work',n:{ar:'الخط العربي للمبتدئين',en:'Arabic calligraphy for beginners'},by:{ar:'مرسم الحرف',en:'Al-Harf studio'},d:120,price:90,max:12,r:4.9,k:77,desc:{ar:'أساسيات خط النسخ بالقصبة والحبر، وتكتب اسمك بخط عربي.',en:'Naskh basics with reed pen and ink; write your name in Arabic script.'},inc:{ar:'قصبة، حبر، ورق مقهّر',en:'Reed pen, ink, burnished paper'}},
+ {id:'w3',kind:'work',n:{ar:'ورشة طبخ المطبق واللقيمات',en:'Mutabbaq & luqaimat cooking class'},by:{ar:'مطبخ الحارة',en:'Al-Hara kitchen'},d:120,price:110,max:8,r:4.7,k:45,desc:{ar:'تحضّر بيدك المطبق واللقيمات مع طاهٍ محلي، وتأكل ما طبخته.',en:'Make mutabbaq and luqaimat by hand with a local cook, then eat what you made.'},inc:{ar:'المكونات، المريلة، الوصفات',en:'Ingredients, apron, recipes'}},
+ {id:'w4',kind:'work',n:{ar:'جولة تصوير في الأحياء والمزارع',en:'Photo walk: old quarters and farms'},by:{ar:'مصوّر محلي',en:'Local photographer'},d:150,price:95,max:8,r:4.8,k:39,desc:{ar:'جولة مع مصوّر محلي وقت الضوء الذهبي، مع نصائح تصوير بالجوال.',en:'A golden-hour walk with a local photographer and phone photography tips.'},inc:{ar:'مرشد تصوير، تعديل 3 صور',en:'Photo guide, 3 edited photos'}},
+ {id:'w5',kind:'work',n:{ar:'تجربة مزرعة التمور',en:'Date farm experience'},by:{ar:'مزرعة في العوالي',en:'A farm in Al-Awali'},d:90,price:70,max:15,r:4.8,k:58,desc:{ar:'تتعرف على أصناف العجوة والصفاوي والعنبرة، وتغلّف علبة تمر بنفسك.',en:'Meet Ajwa, Safawi and Anbara dates, and pack your own box.'},inc:{ar:'تذوق، علبة تمر',en:'Tasting, a box of dates'}}];
+const TICKETS=[
+ {id:'t1',kind:'ticket',n:{ar:'متحف سكة حديد الحجاز',en:'Hejaz Railway Museum'},by:{ar:'تذكرة دخول',en:'Entry ticket'},d:60,price:20,max:10},
+ {id:'t2',kind:'ticket',n:{ar:'متحف السيرة النبوية',en:'Museum of the Prophet\'s Biography'},by:{ar:'تذكرة دخول',en:'Entry ticket'},d:60,price:30,max:10},
+ {id:'t3',kind:'ticket',n:{ar:'تجربة VR مميزة: غزوة أحد',en:'Premium VR: the Battle of Uhud'},by:{ar:'داخل التطبيق',en:'In the app'},d:20,price:15,max:6,desc:{ar:'نسخة موسّعة من جولة أحد الافتراضية بسرد صوتي كامل.',en:'An extended Uhud VR tour with full narration.'}},
+ {id:'t4',kind:'ticket',n:{ar:'متحف دار المدينة',en:'Dar Al Madinah Museum'},by:{ar:'تذكرة دخول · حجز مباشر من نظام المتحف',en:'Entry ticket · issued by the museum system'},d:60,price:30,max:10}];
+function catalog(){return [...G.flatMap((g,gi)=>g.t.map((t,ti)=>({kind:'tour',id:'g'+gi+'-'+ti,gi,ti,n:t[0],by:g.n,d:t[1]*60,price:t[3],per:'g',max:t[2],r:g.r,k:g.k}))),...HOSTS,...WORK,...TICKETS,...RESTS.filter(r=>r.bk).map(r=>({kind:'table',id:'tb-'+r.id,n:r.n,by:r.area,d:0,price:0,max:12}))]}
+const itTotal=(it,p)=>!it.price?0:it.per==='g'?it.price:it.price*p;
+const priceLbl=v=>v?v+' '+T('ر.س','SAR'):T('مجاني','Free');
+function exCard(it,full){
+ return `<button class="ex" data-it="${it.id}"><span class="exi" style="background:${KC[it.kind]}"><svg class="ico"><use href="${KI[it.kind]}"/></svg></span><span class="exb"><span class="badge" style="color:${KC[it.kind]}">${esc(L(CATK[it.kind]))}${it.v?` <span class="vf">${T('مضيف موثّق','Verified host')}</span>`:''}</span><b>${esc(L(it.n))}</b><span class="m">${esc(L(it.by))}</span>${full&&it.desc?`<p>${esc(L(it.desc))}</p>`:''}${full&&it.inc?`<span class="m">${T('يشمل: ','Includes: ')}${esc(L(it.inc))}</span>`:''}<span class="exm"><span>${dur(it.d)}</span><span>${T('حتى','up to')} ${it.max}</span>${it.r?`<span>★ ${it.r} (${it.k})</span>`:''}<b>${it.price?it.price+(it.per==='g'?' '+T('ر.س للجولة','SAR/tour'):' '+T('ر.س للشخص','SAR/person')):T('حجز مجاني','Free booking')}</b></span></span></button>`}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-it]');if(!b)return;const it=catalog().find(x=>x.id===b.dataset.it);if(!it)return;if(it.kind==='tour'){bk={g:it.gi,t:it.ti,s:0,p:2};bookSheet()}else{bi=null;itemSheet(it)}});
+function itemSheet(it){
+ mode='item';if(!bi||bi.it!==it)bi={it,s:0,p:Math.min(2,it.max)};
+ const sl=slots();
+ openSheet(`<span class="badge" style="color:${KC[it.kind]}">${esc(L(CATK[it.kind]))}</span><h3>${esc(L(it.n))}</h3><div class="meta">${it.by?`<span>${esc(L(it.by))}</span>`:''}${it.r?`<span>★ ${it.r} (${it.k})</span>`:''}${it.d?`<span>${dur(it.d)}</span>`:''}${it.v?`<span class="vf">${T('مضيف موثّق','Verified host')}</span>`:''}</div>${it.desc?`<p>${esc(L(it.desc))}</p>`:''}${it.inc?`<p class="sub">${T('يشمل: ','Includes: ')}${esc(L(it.inc))}</p>`:''}
+ <span class="lbl">${T('اختر الموعد','Choose a time')}</span><div class="slots">${sl.map((x,i)=>`<button class="chip" data-s="${i}" aria-pressed="${i===bi.s}">${esc(x.lbl)}</button>`).join('')}</div>
+ <span class="lbl">${T('عدد الأشخاص','People')}</span><div class="step"><button data-p="-1" aria-label="-">−</button><b>${bi.p}</b><button data-p="1" aria-label="+">+</button></div>
+ <div class="tot"><span>${T('الإجمالي','Total')}${it.price&&it.per!=='g'?` (${it.price} ${T('ر.س للشخص','SAR each')})`:''}</span><b>${priceLbl(itTotal(it,bi.p))}</b></div>
+ <div class="acts"><button class="btn" id="pay">${it.price?T('تأكيد والدفع (تجريبي)','Confirm & pay (demo)'):T('تأكيد الحجز','Confirm booking')}</button><button class="btn alt" id="itDay">${T('أضف ليومي','Add to my day')}</button></div>`);
+ $('#itDay').onclick=()=>{addDay({type:'exp',ref:it.id});closeSheet()};
+}
+function confirmBk(b){
+ b.code='ATH-'+String(Math.floor(1000+Math.random()*9000));st.bookings.push(b);save();mode='done';
+ openSheet(`<div class="ok"><svg class="ico" style="width:56px;height:56px;color:var(--gt)" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m7 12 3.5 3.5L17 9"/></svg><h3>${T('تم الحجز','Booked')}</h3><div class="cd">${b.code}</div><p>${esc(L(b.title))}${L(b.by)?' · '+esc(L(b.by)):''}<br>${esc(slotLbl(b))} · ${b.p} ${T('أشخاص','people')} · ${priceLbl(b.total)}</p><p class="sub">${T('ستصلك التفاصيل ونقطة اللقاء، ويمكنك تغيير الموعد أو الإلغاء من «حجوزاتي».','You will receive the details and meeting point; change or cancel from My bookings.')}</p><button class="btn w" id="toMine">${T('حجوزاتي','My bookings')}</button></div>`);
+ $('#toMine').onclick=()=>{bkF='mine';go('book')};
+}
+R.hosts=()=>{$('#hostList').innerHTML=HOSTS.map(h=>exCard(h,1)).join('')};
+R.try=()=>{$('#tryList').innerHTML=WORK.map(h=>exCard(h,1)).join('')};
+
+/* booking hub */
+let bkF='';
+R.book=()=>{
+ const tabs=[['',{ar:'الكل',en:'All'}],['tour',{ar:'جولات مع مرشد',en:'Guided tours'}],['host',{ar:'مع مضيف',en:'Hosts'}],['work',{ar:'ورش وتجارب',en:'Workshops'}],['ticket',{ar:'تذاكر',en:'Tickets'}],['table',{ar:'مطاعم',en:'Restaurants'}],['mine',{ar:`حجوزاتي (${st.bookings.length})`,en:`My bookings (${st.bookings.length})`}]];
+ $('#bkF').innerHTML=tabs.map(([k,l])=>`<button class="chip" data-bf="${k}" aria-pressed="${bkF===k}">${esc(L(l))}</button>`).join('');
+ $('#bkNote').hidden=bkF==='mine';
+ if(bkF==='mine'){
+  $('#bkList').innerHTML=st.bookings.length?[...st.bookings].reverse().map(b=>`<div class="bkc"><span class="badge" style="color:${KC[b.kind]||'#0f4a3c'}">${esc(L(CATK[b.kind]||CATK.tour))} · ${T('مؤكد','Confirmed')}</span><b>${esc(L(b.title))}</b><span class="sub" style="margin:0">${L(b.by)?esc(L(b.by))+' · ':''}${esc(slotLbl(b))} · ${b.p} ${T('أشخاص','people')} · ${priceLbl(b.total)}</span><span class="cd">${esc(b.code)}</span><div class="row"><button data-rs="${esc(b.code)}">${T('غيّر الموعد','Change time')}</button><button class="warn" data-cancel="${esc(b.code)}">${T('إلغاء','Cancel')}</button></div></div>`).join(''):`<p class="empty">${T('لا توجد حجوزات بعد. اختر تجربة من التبويبات.','No bookings yet. Pick an experience from the tabs.')}</p>`;
+  return}
+ const list=catalog().filter(x=>!bkF||x.kind===bkF);
+ $('#bkList').innerHTML=(bkF==='tour'||!bkF?`<button class="btn alt w" data-go="guides">${T('تصفح المرشدين حسب اللغة','Browse guides by language')}</button>`:'')+list.map(x=>exCard(x,0)).join('');
+};
+$('#bkF').onclick=e=>{const b=e.target.closest('[data-bf]');if(!b)return;bkF=b.dataset.bf;R.book()};
+$('#bkList').addEventListener('click',e=>{
+ const rs=e.target.closest('[data-rs]'),cn=e.target.closest('[data-cancel]');
+ if(rs){rsCode=rs.dataset.rs;mode='resched';openSheet(`<h3>${T('اختر موعدًا جديدًا','Pick a new time')}</h3><div class="slots" style="margin-top:12px">${slots().map((x,i)=>`<button class="chip" data-s="${i}">${esc(x.lbl)}</button>`).join('')}</div>`)}
+ if(cn){if(cn.dataset.sure){st.bookings=st.bookings.filter(x=>x.code!==cn.dataset.cancel);save();R.book();toast(T('أُلغي الحجز','Booking cancelled'))}else{cn.dataset.sure=1;cn.textContent=T('اضغط مرة أخرى للتأكيد','Tap again to confirm')}}
+});
+
+/* locals */
+const LC={love:{ar:'أماكن يحبها أهل المدينة',en:'Places locals love'},hidden:{ar:'لا يعرفها كثير من الزوار',en:'Hidden gems'},cafe:{ar:'قهوة وكافيهات',en:'Coffee & cafés'},food:{ar:'أكل وحلويات',en:'Food & sweets'},family:{ar:'للعائلة والأطفال',en:'For families'},quiet:{ar:'أماكن هادئة',en:'Quiet spots'}};
+const LCC={love:'#b4532a',hidden:'#7a4e2d',cafe:'#9a7420',food:'#14735a',family:'#b0306a',quiet:'#3d5a99'};
+const o2=(a,e)=>({ar:a,en:e});
+const LOCS=[
+ {id:'l1',cat:'love',n:o2('مزرعة المربد','Al-Marbad Farm'),area:o2('طريق علي بن أبي طالب','Ali ibn Abi Talib Rd'),why:o2('مزرعة تمور فيها بيت طيور وحديقة حيوانات تفاعلية وأماكن لعب ومقاهٍ، ويمدح زوارها آيس كريم العجوة. من 4:30 م، والجمعة مغلق.','A date farm with a bird house, petting zoo, play areas and cafés; visitors praise the Ajwa ice cream. From 4:30 pm, closed Friday.'),likes:0,rv:[],site:'marbad'},
+ {id:'l2',cat:'cafe',n:o2('مقهى ومحمصة كفه','Kiffa Roasters'),area:o2('شارع الملك عبدالله، حي المبعوث','King Abdullah St, Al-Mabuth'),why:o2('محمصة ومقهى قهوة مختصة من أعلى مقاهي المدينة تقييمًا.','A specialty coffee roaster and café, among the city\'s highest-rated.'),likes:0,rv:[]},
+ {id:'l3',cat:'quiet',n:o2('جادة قباء وقت المغرب','Quba Avenue at Maghrib'),area:o2('من المسجد النبوي إلى قباء','Prophet\'s Mosque to Quba'),why:o2('ممشى 3 كم بين المسجدين فيه مساحات خضراء ومسار دراجات ومقاهٍ، ومهيأ لذوي الإعاقة.','A 3 km walk between the two mosques with greenery, a cycle path and cafés; step-free.'),likes:0,rv:[],site:'jadda'},
+ {id:'l4',cat:'love',n:o2('سوق المدينة المركزي للتمور','Madinah Central Dates Market'),area:o2('مدينة الغذاء، طريق علي بن أبي طالب','Food City, Ali ibn Abi Talib Rd'),why:o2('العجوة والصفاوي والعنبرة والصقعي مباشرة من المزارع، ومزادات يومية.','Ajwa, Safawi, Anbara and Sukkari straight from the farms, with daily auctions.'),likes:0,rv:[],site:'datesouq'},
+ {id:'l5',cat:'food',n:o2('سوق الطبّاخة','Al-Tabbakha market'),area:o2('حي المغاربة، طريق قربان','Al-Maghariba, Qurban Rd'),why:o2('شوربة الحب والهريسة والمقادم والكبدة والمنتو واليغمش، على بعد كيلو من الحرم.','Grain soup, harees, maqadim, liver, mantu and yaghmish, 1 km from the Haram.'),likes:0,rv:[],site:'tabbakha'},
+ {id:'l6',cat:'hidden',n:o2('بئر غرس','Bir Ghars'),area:o2('العوالي، قرب قباء','Al-Awali, near Quba'),why:o2('بئر نبوية أُعيد تأهيلها، فيها سقيا للزوار ولوحات تحكي قصتها بعدة لغات.','A Prophetic well, restored with drinking water and multilingual signs.'),likes:0,rv:[],site:'ghars'},
+ {id:'l7',cat:'food',n:o2('آيس كريم ورد المدينة','Ward Al Madinah Ice Cream'),area:o2('فندق جراند بلازا، المنطقة المركزية','Grand Plaza hotel, central area'),why:o2('آيس كريم بنكهة الورد المديني يُزيَّن ببتلات الورد، ومفتوح 24 ساعة.','Ice cream flavoured with Madinah rose and topped with petals; open 24 hours.'),likes:0,rv:[]},
+ {id:'l8',cat:'family',n:o2('حديقة الحمراء للحيوانات','Al-Hamra Zoo Park'),area:o2('طريق ينبع القديم','Old Yanbu Rd'),why:o2('حديقة حيوانات ومساحات خضراء وألعاب أطفال للعائلات.','A zoo with green spaces and a children\'s play area.'),likes:0,rv:[]},
+ {id:'l9',cat:'cafe',n:o2('44X Specialty Coffee','44X Specialty Coffee'),area:o2('طريق الملك عبدالله','King Abdullah Rd'),why:o2('قهوة مختصة وفطور وحلويات، وجلسات خارجية جميلة الصبح والمساء.','Specialty coffee, breakfast and desserts, with a lovely outdoor area.'),likes:0,rv:[]},
+ {id:'l10',cat:'hidden',n:o2('حي المغيسلة التراثي','Al-Mughaysilah quarter'),area:o2('قرب المنطقة المركزية','Near the central area'),why:o2('من أقدم الأحياء الشعبية، صار وجهة تراثية فيها مقاهٍ ومحلات، مثل «البلد» في جدة.','One of the oldest quarters, now a heritage spot with cafés and shops, like Jeddah\'s al-Balad.'),likes:0,rv:[],site:'mughaysila'},
+ {id:'l11',cat:'cafe',n:o2('Bloom Roastery','Bloom Roastery'),area:o2('حي القبلتين، شارع سلطانة','Al-Qiblatain, Sultanah St'),why:o2('محمصة ومقهى قهوة مختصة على شارع سلطانة.','A specialty roaster and café on Sultanah Street.'),likes:0,rv:[]},
+ {id:'l12',cat:'family',n:o2('آيس كريم عجوتك','Ajwatek Ice Cream'),area:o2('مقصد قباء، طريق قباء','Maqsad Quba, Quba Rd'),why:o2('آيس كريم العجوة من منتجات التمور، محطة لذيذة بعد زيارة قباء.','Ajwa date ice cream, a sweet stop after visiting Quba.'),likes:0,rv:[]}];
+let lcF='love',lcCur='',lcStar=5,lcDraft='';
+const allLocs=()=>[...LOCS,...st.recs];
+const likesOf=x=>x.likes+(st.likes[x.id]?1:0);
+R.locals=()=>{
+ $('#lcF').innerHTML=Object.entries(LC).map(([k,l])=>`<button class="chip" data-lf="${k}" aria-pressed="${lcF===k}">${esc(L(l))}</button>`).join('');
+ const list=lcF==='love'?[...allLocs()].sort((a,b)=>likesOf(b)-likesOf(a)):allLocs().filter(x=>x.cat===lcF);
+ $('#lcList').innerHTML=list.map(x=>`<button class="lc" data-lc="${esc(x.id)}"><span class="top"><span style="color:${LCC[x.cat]};font-weight:600">${esc(L(LC[x.cat]))} · ${esc(L(x.area))}</span><span class="likes"><svg class="ico"><use href="#i-heart"/></svg>${likesOf(x)}</span></span><b>${esc(L(x.n))} ${x.pend?`<span class="pend">${T('بانتظار المراجعة','Pending review')}</span>`:''}</b><p>${esc(L(x.why))}</p><span class="who"><span class="ini" style="background:${LCC[x.cat]}"><svg class="ico" style="width:16px;height:16px"><use href="#i-users"/></svg></span>${x.by?T('رشّحه: ','Picked by: ')+esc(L(x.by)):T('من ترشيحات أهل المدينة','A Madinah locals\' pick')}</span></button>`).join('')||`<p class="empty">${T('لا توجد ترشيحات هنا بعد.','No picks here yet.')}</p>`;
+};
+$('#lcF').onclick=e=>{const b=e.target.closest('[data-lf]');if(!b)return;lcF=b.dataset.lf;R.locals()};
+$('#lcList').onclick=e=>{const b=e.target.closest('[data-lc]');if(b){lcStar=5;lcDraft='';localSheet(b.dataset.lc)}};
+function localSheet(id){
+ mode='local';lcCur=id;const x=allLocs().find(y=>y.id===id);if(!x)return;
+ const rv=[...(x.rv||[]).map(r=>({w:L(r.w),s:r.s,t:L(r.t)})),...(st.reviews[id]||[]).map(r=>({w:T('أنت','You')+' · '+r.date,s:r.s,t:r.t}))];
+ const avg=rv.length?(rv.reduce((a,r)=>a+r.s,0)/rv.length).toFixed(1):'';
+ openSheet(`<span class="badge" style="color:${LCC[x.cat]}">${esc(L(LC[x.cat]))} · ${esc(L(x.area))}</span><h3>${esc(L(x.n))}</h3>
+ <p>${esc(L(x.why))}</p><p class="sub">${x.by?T('رشّحه: ','Picked by: ')+esc(L(x.by)):T('📍 ','📍 ')+esc(L(x.area))}</p>
+ <div class="acts"><button class="btn ${st.likes[id]?'':'alt'}" id="like"><svg class="ico"><use href="#i-heart"/></svg>${st.likes[id]?T('أعجبني','Liked'):T('أعجبني','Like')} (${likesOf(x)})</button><a class="btn alt" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(L(x.n)+' '+T('المدينة المنورة','Madinah'))}" target="_blank" rel="noopener">${T('الاتجاهات','Directions')}</a></div>
+ <span class="lbl">${T('تقييمات الزوار','Visitor reviews')}${avg?` · ★ ${avg}`:''}</span>
+ ${rv.map(r=>`<div class="rv"><b>${esc(r.w)}</b> <span class="st">${'★'.repeat(r.s)}</span><br>${esc(r.t)}</div>`).join('')||`<p class="sub">${T('كن أول من يقيّم.','Be the first to review.')}</p>`}
+ <span class="lbl">${T('أضف تجربتك','Add your review')}</span>
+ <div class="stars">${[1,2,3,4,5].map(n=>`<button data-star="${n}" aria-pressed="${n<=lcStar}" aria-label="${n}">★</button>`).join('')}</div>
+ <div class="fld"><textarea id="rvT" placeholder="${T('كيف كانت تجربتك؟','How was it?')}">${esc(lcDraft)}</textarea></div>
+ <button class="btn w" id="addRv">${T('انشر التقييم','Post review')}</button>`);
+}
+$('#shareRec').onclick=()=>{mode='share';openSheet(`<h3>${T('رشّح مكانًا','Recommend a place')}</h3><p class="sub">${T('ترشيحات أهل المدينة تُراجَع قبل نشرها.','Local picks are reviewed before going live.')}</p>
+ <label class="fld"><span>${T('اسم المكان','Place name')}</span><input id="fN" autocomplete="off"></label>
+ <label class="fld"><span>${T('التصنيف','Category')}</span><select id="fC">${Object.entries(LC).filter(([k])=>k!=='love').map(([k,l])=>`<option value="${k}">${esc(L(l))}</option>`).join('')}</select></label>
+ <label class="fld"><span>${T('الحي','Neighbourhood')}</span><input id="fA" autocomplete="off"></label>
+ <label class="fld"><span>${T('لماذا ترشحه؟','Why do you recommend it?')}</span><textarea id="fW"></textarea></label>
+ <label class="fld"><span>${T('اسمك (اختياري)','Your name (optional)')}</span><input id="fB" autocomplete="off"></label>
+ <button class="btn w" id="fSave">${T('أرسل الترشيح','Send recommendation')}</button>`)};
+
+/* taste */
+const TT={madani:o2('أكلات مدينية','Madinah dishes'),breakfast:o2('قهوة مختصة وفطور','Coffee & breakfast'),dessert:o2('حلويات وآيس كريم','Sweets & ice cream'),family:o2('مناسب للعائلات','Family friendly'),popular:o2('أكل شعبي وأسواق','Street food & markets')};
+const RESTS=[
+ {id:'r1',n:o2('44X Specialty Coffee','44X Specialty Coffee'),t:['breakfast','dessert'],b:2,lat:24.4925,lon:39.5795,area:o2('طريق الملك عبدالله','King Abdullah Rd'),dish:o2('قهوة مختصة وفطور وحلويات، وجلسات خارجية','Specialty coffee, breakfast, desserts, outdoor seating'),bk:1},
+ {id:'r2',n:o2('مقهى ومحمصة كفه','Kiffa Roasters'),t:['breakfast'],b:2,lat:24.4565,lon:39.6420,area:o2('شارع الملك عبدالله، حي المبعوث','King Abdullah St, Al-Mabuth'),dish:o2('محمصة وقهوة مختصة','Specialty coffee roaster'),bk:1},
+ {id:'r3',n:o2('Bloom Roastery','Bloom Roastery'),t:['breakfast'],b:2,lat:24.4762,lon:39.5905,area:o2('حي القبلتين، شارع سلطانة','Al-Qiblatain, Sultanah St'),dish:o2('محمصة وقهوة مختصة','Specialty coffee roaster')},
+ {id:'r4',n:o2('قلعة البن Castello Coffee','Castello Coffee'),t:['breakfast'],b:2,lat:24.4895,lon:39.5705,area:o2('طريق الملك عبدالله','King Abdullah Rd'),dish:o2('قهوة مختصة','Specialty coffee')},
+ {id:'r5',n:o2('آيس كريم ورد المدينة','Ward Al Madinah Ice Cream'),t:['dessert','family'],b:1,lat:24.4688,lon:39.6082,area:o2('فندق جراند بلازا، المنطقة المركزية','Grand Plaza hotel, central area'),dish:o2('آيس كريم بنكهة الورد المديني وبتلات الورد','Madinah rose ice cream with rose petals'),hrs:'24 ساعة'},
+ {id:'r6',n:o2('آيس كريم عجوتك','Ajwatek Ice Cream'),t:['dessert','family'],b:1,lat:24.4445,lon:39.6150,area:o2('مقصد قباء، طريق قباء','Maqsad Quba, Quba Rd'),dish:o2('آيس كريم العجوة ومنتجات التمور','Ajwa date ice cream and date products')},
+ {id:'r7',n:o2('حلويات طيبة برديسي','Taibah Bardisi Sweets'),t:['dessert'],b:1,lat:24.4705,lon:39.5945,area:o2('شارع سلطانة','Sultanah St'),dish:o2('حلويات شرقية وشعبية','Oriental and traditional sweets')},
+ {id:'r8',n:o2('حلويات أنا المدينة','Ana Al Madinah Sweets'),t:['dessert'],b:1,lat:24.4452,lon:39.6330,area:o2('حي العوالي','Al-Awali'),dish:o2('حلويات','Sweets')},
+ {id:'r9',n:o2('سوق الطبّاخة','Al-Tabbakha market'),t:['madani','popular','family'],b:1,lat:24.4618,lon:39.6138,area:o2('حي المغاربة، طريق قربان','Al-Maghariba, Qurban Rd'),dish:o2('شوربة الحب، الهريسة، المقادم، الكبدة، المنتو واليغمش','Grain soup, harees, maqadim, liver, mantu, yaghmish')},
+ {id:'r10',n:o2('سوق جادة قباء','Quba Walkway Souq'),t:['popular','family'],b:1,lat:24.4425,lon:39.6170,area:o2('طريق قباء','Quba Rd'),dish:o2('أكشاك أكل ومشروبات وتذكارات','Food and drink stalls, souvenirs'),hrs:'24 ساعة'}];
+let tF='',tBud=0;
+R.taste=()=>{
+ $('#tF').innerHTML=`<button class="chip" data-tf="" aria-pressed="${!tF}">${T('الكل','All')}</button>`+Object.entries(TT).map(([k,l])=>`<button class="chip" data-tf="${k}" aria-pressed="${tF===k}">${esc(L(l))}</button>`).join('');
+ $('#tB').innerHTML=[T('أي ميزانية','Any budget'),T('اقتصادي','Budget'),T('متوسط','Mid'),T('مرتفع','High')].map((l,i)=>`<button data-tb="${i}" aria-pressed="${tBud===i}">${l}</button>`).join('');
+ const list=RESTS.filter(r=>(!tF||r.t.includes(tF))&&(!tBud||r.b===tBud)).sort((a,b)=>km(HOME,a)-km(HOME,b));
+ $('#tList').innerHTML=list.map(r=>`<div class="rc"><div class="hd"><b>${esc(L(r.n))}</b><span class="bud" title="${[T('اقتصادي','Budget'),T('متوسط','Mid'),T('مرتفع','High')][r.b-1]}">${'●'.repeat(r.b)}<i>${'●'.repeat(3-r.b)}</i> ${[T('اقتصادي','Budget'),T('متوسط','Mid'),T('مرتفع','High')][r.b-1]}</span></div><span class="m">${esc(L(r.area))} · ${km(HOME,r).toFixed(1)} ${T('كم','km')}${r.hrs?' · '+r.hrs:''}</span><span class="tags2">${r.t.map(k=>`<span>${esc(L(TT[k]))}</span>`).join('')}</span><p>${esc(L(r.dish))}</p><div class="acts">${r.bk?`<button class="btn" data-table="${r.id}">${T('احجز طاولة','Book a table')}</button>`:`<button class="btn" data-add="rest|${r.id}">${T('+ أضف ليومي','+ Add to my day')}</button>`}<a class="btn alt" href="https://www.google.com/maps/search/?api=1&query=${r.lat},${r.lon}" target="_blank" rel="noopener">${T('الاتجاهات','Directions')}</a></div></div>`).join('')||`<p class="empty">${T('لا نتائج بهذه الفلاتر.','No results for these filters.')}</p>`;
+};
+$('#tF').onclick=e=>{const b=e.target.closest('[data-tf]');if(!b)return;tF=b.dataset.tf;R.taste()};
+$('#tB').onclick=e=>{const b=e.target.closest('[data-tb]');if(!b)return;tBud=+b.dataset.tb;R.taste()};
+$('#tList').onclick=e=>{const b=e.target.closest('[data-table]');if(!b)return;const r=RESTS.find(x=>x.id===b.dataset.table);bi=null;itemSheet({kind:'table',id:'tb-'+r.id,n:r.n,by:r.area,d:0,price:0,max:12})};
+
+/* ===== v3: lens, today, my day, packages, partners, accessibility, languages, AI ===== */
+const TICKET_FOR={hejaz:'t1',seerah:'t2',uhud:'t3',darmadina:'t4'};
+const OUTDOOR=['uhud','khandaq','rumah','urwa','saqifa','mughaysila','ghars','mustathil','jadda','marbad'];
+const LANGS=[{c:'ar',n:'العربية',s:'ع',e:'Arabic'},{c:'en',n:'English',s:'EN',e:'English'},{c:'ur',n:'اردو',s:'UR',e:'Urdu'},{c:'id',n:'Bahasa Indonesia',s:'ID',e:'Indonesian'},{c:'ms',n:'Bahasa Melayu',s:'MS',e:'Malay'},{c:'tr',n:'Türkçe',s:'TR',e:'Turkish'},{c:'fr',n:'Français',s:'FR',e:'French'},{c:'bn',n:'বাংলা',s:'BN',e:'Bengali'},{c:'fa',n:'فارسی',s:'FA',e:'Persian'},{c:'ru',n:'Русский',s:'RU',e:'Russian'}];
+const WELCOME={ur:'مدینہ منورہ میں خوش آمدید! میں آپ کا اسمارٹ گائیڈ ہوں۔ کسی بھی جگہ یا اپنے وقت کے بارے میں پوچھیں۔',id:'Selamat datang di Madinah! Saya pemandu pintar Anda. Tanyakan tentang tempat mana pun atau waktu yang Anda miliki.',ms:'Selamat datang ke Madinah! Saya pemandu pintar anda. Tanyalah tentang mana-mana tempat atau masa yang anda ada.',tr:"Medine'ye hoş geldiniz! Ben akıllı rehberinizim. Herhangi bir yer veya ne kadar vaktiniz olduğu hakkında sorun.",fr:'Bienvenue à Médine ! Je suis votre guide intelligent. Posez vos questions sur un lieu ou sur le temps dont vous disposez.',bn:'মদিনায় স্বাগতম! আমি আপনার স্মার্ট গাইড। যেকোনো স্থান বা আপনার হাতে থাকা সময় সম্পর্কে জিজ্ঞাসা করুন।',fa:'به مدینه خوش آمدید! من راهنمای هوشمند شما هستم. درباره هر مکان یا زمانی که دارید بپرسید.',ru:'Добро пожаловать в Медину! Я ваш умный гид. Спрашивайте о любом месте или о том, сколько у вас времени.'};
+const langName=()=>(LANGS.find(x=>x.c===(st.cl||lang))||LANGS[0]).e;
+
+/* AI (Claude) when the viewer can use it; the prototype falls back to prepared answers */
+const AI={s:null,img:false,tts:null};
+(async()=>{try{if(!window.claude||!claude.use)return;const s=await claude.use('sample');if(s){AI.s=s;try{const l=await s.limits();AI.img=!!(l&&l.images)}catch(e){}if(cur==='chat'||cur==='lens')R[cur]()}}catch(e){}})();
+(async()=>{try{if(!window.claude||!claude.use)return;AI.tts=await claude.use('tts')}catch(e){}})();
+async function aiGuide(q,prev,onText){
+ const sites=S.map(s=>`- ${s.n.en} (${s.n.ar}), ${km(HOME,s).toFixed(1)} km: ${s.s.en} [source: ${s.ref.en}]`).join('\n');
+ const now=new Date(),m=now.getHours()*60+now.getMinutes();
+ const sys=`You are the AI tour guide inside ATHAR, a tourism app for visitors to Madinah. Reply ONLY in ${langName()}, warmly and briefly (under 110 words, plain text, no markdown). The visitor is near the Prophet's Mosque; local time ${fmt(m)}. Approximate prayer times today: ${PR.map(p=>p[1].en+' '+fmt(p[0])).join(', ')}.
+For history and Seerah use only well-established facts and name the source (e.g. Sahih al-Bukhari, Ibn Hisham's Sira). If unsure, say so instead of guessing. Do not give religious rulings; suggest asking a qualified scholar. When useful, point to the app's features: trip planner, ATHAR Lens, AR, 360° tours, certified guides (incl. sign language), host families, workshops, restaurant booking, "Book your day".
+Sites in the app:
+${sites}`;
+ const msgs=[...prev.filter(x=>x.content).map(x=>({role:x.role,content:x.content})),{role:'user',content:sys+'\n\nVisitor asks: '+q}];
+ while(msgs.length&&msgs[0].role!=='user')msgs.shift();
+ const r=await AI.s(msgs,{onText:({text})=>onText&&onText(text),cache:false,modelTier:'default'});
+ return r.text;
+}
+async function aiLens(blob){
+ const ids=S.map(s=>`${s.id}: ${s.n.en}`).join('; ');
+ const prompt=`A visitor in Madinah took this photo with the ATHAR app lens. Identify the landmark if you can. Known sites (id: name): ${ids}.
+Reply with JSON only: {"id": a known id or null, "name": "landmark name in ${langName()}", "confidence": number 0-1, "story": "3-4 sentences in ${langName()} on its history and significance, naming a reliable source", "notice": "one sentence in ${langName()} on something to look at in this photo"}. If it is not a landmark or you are unsure, set id to null and say so kindly in story. Never invent history.`;
+ const r=await AI.s(prompt,{images:[blob],cache:false,modelTier:'default'});
+ const mm=(r.text||'').match(/\{[\s\S]*\}/);if(!mm)throw new Error('no json');return JSON.parse(mm[0]);
+}
+async function speakText(text,lc){
+ if(!text)return;lc=lc||st.cl||lang;
+ if(AI.tts){try{await AI.tts.speak(String(text).slice(0,1900),{language:lc});return}catch(e){if(e&&e.code==='not_granted')AI.tts=null;if(e&&e.code!=='not_granted'&&e.code!=='rate_limited')return}}
+ try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang={ar:'ar-SA',en:'en-US',ur:'ur-PK',id:'id-ID',ms:'ms-MY',tr:'tr-TR',fr:'fr-FR',bn:'bn-BD',fa:'fa-IR',ru:'ru-RU'}[lc]||'ar-SA';speechSynthesis.speak(u)}catch(e){toast(T('الصوت غير متاح في هذا المتصفح','Audio not available here'))}
+}
+function readScreen(){const sc=$('#s-'+cur);if(!sc)return;const h=sc.querySelector('h2,.greet h2'),p=sc.querySelector('.sub');speakText(((h?h.textContent+'. ':'')+(p?p.textContent:'')).slice(0,500),lang)}
+$('#readBtn').onclick=()=>{const sc=$('#s-'+cur);if(!sc)return;const parts=[...sc.querySelectorAll('h2,h3,.sub,.tile b,.ex b,.lc b,.sg b,.dtl b,.card p,.res2 p')].slice(0,14).map(x=>x.textContent.trim()).filter(Boolean);speakText(parts.join('. ').slice(0,1800),lang)};
+document.addEventListener('click',e=>{if(!st.a11y.voice)return;const b=e.target.closest('#app button:not([data-go]),#app a');if(!b||b.id==='readBtn')return;const t=(b.getAttribute('aria-label')||b.textContent||'').trim();if(t&&t.length<160)speakText(t,lang)},true);
+
+/* accessibility */
+function applyA11y(){const a=st.a11y,app=$('#app');app.classList.toggle('senior',!!a.senior);app.classList.toggle('hc',!!a.hc);$('#readBtn').hidden=!a.voice;$('#a11yBtn').style.background=(a.senior||a.hc||a.voice||a.wheel)?'var(--soft)':''}
+const A11Y=[['senior','#i-users',o2('وضع كبار السن','Senior mode'),o2('خط أكبر، أزرار أوضح، وشاشة رئيسية أبسط','Bigger text, clearer buttons, a simpler home')],['voice','#i-sound',o2('القارئ الصوتي','Voice reader'),o2('يقرأ لك كل شاشة وكل زر تضغطه، للمكفوفين وضعاف البصر','Reads every screen and button aloud, for blind and low-vision visitors')],['hc','#i-sun',o2('تباين عالٍ','High contrast'),o2('ألوان أوضح ونصوص أغمق لضعاف البصر','Stronger colours and darker text')],['wheel','#i-a11y',o2('مسارات ميسّرة','Accessible routes'),o2('المخطط يختار أماكن مناسبة للكراسي المتحركة ويضيف وقتًا للتنقل','The planner picks wheelchair-friendly places and adds travel time')]];
+function a11ySheet(){
+ mode='a11y';
+ openSheet(`<h3>${T('سهولة الوصول','Accessibility')}</h3><p class="sub">${T('أثر للجميع: كبار السن، والمكفوفين، والصم، وذوي الإعاقة الحركية.','ATHAR is for everyone: elderly, blind, deaf and mobility-impaired visitors.')}</p>
+ ${A11Y.map(([k,i,t,d])=>`<button class="sw" data-a="${k}" aria-pressed="${!!st.a11y[k]}"><span class="ic"><svg class="ico"><use href="${i}"/></svg></span><span><b>${esc(L(t))}</b><span>${esc(L(d))}</span></span><span class="tg"></span></button>`).join('')}
+ <div class="acts" style="margin-top:12px"><button class="btn alt" id="aSign">${T('مرشدون بلغة الإشارة','Sign-language guides')}</button><button class="btn alt" id="aDay">${T('يوم ميسّر جاهز','Ready accessible day')}</button></div>`);
+ $$('#sheet .sw').forEach(b=>b.onclick=()=>{const k=b.dataset.a;st.a11y[k]=!st.a11y[k];save();applyA11y();b.setAttribute('aria-pressed',st.a11y[k]);if(k==='voice'&&st.a11y.voice)speakText(T('القارئ الصوتي يعمل. سأقرأ لك كل شاشة تفتحها.','Voice reader on. I will read every screen you open.'),lang);if(R[cur])R[cur]()});
+ $('#aSign').onclick=()=>{gF='لغة الإشارة';go('guides')};
+ $('#aDay').onclick=()=>{pkgSel='acc';go('pkg')};
+}
+$('#a11yBtn').onclick=a11ySheet;
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act="a11y"]');if(b){a11ySheet();if(window.innerWidth<=980)$('#app').scrollIntoView({behavior:'smooth'})}});
+
+/* languages */
+function langSheet(){
+ mode='lang';const curc=st.cl||lang;
+ openSheet(`<h3>${T('اختر لغتك','Choose your language')}</h3><p class="sub">${T('المرشد الذكي والقصص والصوت يتكلمون بلغتك. واجهة هذا النموذج بالعربية والإنجليزية، وبقية اللغات تُضاف للواجهة في الإصدار التجريبي.','The AI guide, stories and audio speak your language. This demo\'s interface is Arabic and English; other interface languages come in the pilot.')}</p>
+ <div class="lgl">${LANGS.map(x=>`<button class="lgb" data-lg="${x.c}" aria-pressed="${x.c===curc}"><b>${esc(x.n)}</b><span>${['ar','en'].includes(x.c)?T('الواجهة كاملة','Full interface'):T('المرشد والقصص والصوت','Guide, stories, audio')}</span></button>`).join('')}</div>`);
+ $$('#sheet .lgb').forEach(b=>b.onclick=()=>{const c=b.dataset.lg;if(c==='ar'||c==='en'){lang=c;st.cl=''}else{lang='en';st.cl=c}save();closeSheet();$('#chat').innerHTML='';chatHist.length=0;applyLang();toast((LANGS.find(x=>x.c===c)||{}).n||'')});
+}
+
+/* my day */
+const KCOL=['#b4532a','#3d5a99','#9a7420','#14735a','#7a4e2d','#6b3b22'];
+function resolveDay(x){
+ if(x.type==='site'){const s=byId(x.ref);if(!s)return null;return{title:L(s.n),sub:L(TR[s.tr].n)+' · '+dur(s.d)+(s.acc?'':' · '+T('غير ميسّر للكراسي','not step-free')),d:s.d,price:0,per:'p',c:TR[s.tr].c,i:'#i-map',pos:s,book:null}}
+ if(x.type==='exp'){const it=catalog().find(c=>c.id===x.ref);if(!it)return null;return{title:L(it.n),sub:L(CATK[it.kind])+(L(it.by)?' · '+L(it.by):''),d:it.d||60,price:it.price||0,per:it.per||'p',c:KC[it.kind],i:KI[it.kind],pos:null,book:it.id,kind:it.kind}}
+ if(x.type==='rest'){const r=RESTS.find(y=>y.id===x.ref);if(!r)return null;const est=[0,25,60,120][r.b];return{title:L(r.n),sub:L(r.area)+' · '+T('تقديري','est.')+' '+est+' '+T('ر.س للشخص','SAR pp'),d:60,price:est,per:'p',est:1,c:'#b4532a',i:'#i-cup',pos:r,book:r.bk?'tb-'+r.id:null,kind:'table'}}
+ if(x.type==='loc'){const l=allLocs().find(y=>y.id===x.ref);if(!l)return null;return{title:L(l.n),sub:T('ترشيح من أهل المدينة','Local pick')+' · '+L(l.area),d:45,price:0,per:'p',c:LCC[l.cat],i:'#i-users',pos:null,book:null}}
+ return null;
+}
+function addDay(x,silent){if(st.day.some(y=>y.type===x.type&&y.ref===x.ref)){if(!silent)toast(T('موجود في يومك','Already in your day'));return}st.day.push({type:x.type,ref:x.ref});save();dayPill();if(!silent)toast(T('أُضيف إلى يومك','Added to your day'))}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-add]');if(!b)return;e.stopPropagation();const [type,ref]=b.dataset.add.split('|');addDay({type,ref});b.textContent=T('✓ في يومك','✓ Added');b.disabled=true},true);
+function daySched(){let t=st.dayStart,prev=null;return st.day.map((x,i)=>{const r=resolveDay(x);if(!r)return null;const gap=i?((prev&&prev.pos&&r.pos)?mins(prev.pos,r.pos):20):0;t+=gap;const pr=PR.find(p=>p[0]>=t&&p[0]<t+r.d);const d=r.d+(pr?20:0);const o={x,r,t,d,pr,i};t+=d;prev=r;return o}).filter(Boolean)}
+const costOf=(r,p)=>r.per==='g'?r.price:r.price*p;
+function dayPill(){const p=$('#dayPill');if(!p)return;const n=st.day.length;p.hidden=!n||cur==='myday';$('#app').classList.toggle('hasPill',!p.hidden);if(!n)return;const tot=daySched().reduce((a,o)=>a+costOf(o.r,st.dayPeople),0);$('#dayPillT').textContent=T(`يومي: ${n} محطات`,`My day: ${n} stops`);$('#dayPillP').textContent=tot+' '+T('ر.س','SAR')}
+R.myday=()=>{
+ const sc=daySched(),ppl=st.dayPeople,tot=sc.reduce((a,o)=>a+costOf(o.r,ppl),0),nb=sc.filter(o=>o.r.book).length;
+ const tm=new Date();tm.setDate(tm.getDate()+1);
+ const memb=[{n:T('أنت','You'),c:'#0f4a3c'},...st.members];
+ $('#dayBody').innerHTML=`<div class="card"><div class="row2"><div><label class="lbl" style="margin-top:0" for="dSt">${T('نبدأ الساعة','Start at')}</label><select id="dSt">${[...new Set([360,420,450,480,540,600,840,960,st.dayStart])].sort((a,b)=>a-b).map(m=>`<option value="${m}" ${m===st.dayStart?'selected':''}>${fmt(m)}</option>`).join('')}</select></div><div><span class="lbl" style="margin-top:0">${T('عدد الأشخاص','People')}</span><div class="step"><button data-dp="-1" aria-label="-">−</button><b>${ppl}</b><button data-dp="1" aria-label="+">+</button></div></div></div>
+ <span class="lbl">${T('جدولنا','Our plan')} · ${DAYS[lang][tm.getDay()]}</span>
+ <div class="mem">${memb.map(m=>`<span><i style="background:${m.c}">${esc((m.n||'?').trim()[0])}</i>${esc(m.n)}</span>`).join('')}<button class="chip" id="dShare">${T('+ شارك مع العائلة أو الأصدقاء','+ Share with family or friends')}</button></div></div>
+ ${sc.length?`<ol class="dtl" style="margin-top:8px">${sc.map((o,i)=>`<li><span class="t">${fmt(o.t)}</span><span><b>${esc(o.r.title)}</b><span>${esc(o.r.sub)}</span>${o.pr?`<span style="display:block;color:var(--aut);font-size:13px">${T('تتخللها صلاة','Includes')} ${esc(L(o.pr[1]))} ${fmt(o.pr[0])}</span>`:''}<span class="pr">${o.r.price?costOf(o.r,ppl)+' '+T('ر.س','SAR')+(o.r.est?' '+T('تقديري','est.'):''):T('مجاني','Free')}${o.r.book?' · '+T('يُحجز من أثر','bookable in ATHAR'):''}</span></span><span class="ops">${i?`<button data-mv="${i}" aria-label="${T('قدّم','Move up')}"><svg class="ico"><use href="#i-up"/></svg></button>`:''}<button data-rm="${i}" aria-label="${T('احذف','Remove')}"><svg class="ico"><use href="#i-x"/></svg></button></span></li>`).join('')}</ol>
+ <div class="sumbar"><div class="tot"><span>${T('الإجمالي التقديري','Estimated total')} · ${ppl} ${T('أشخاص','people')}</span><b>${tot} ${T('ر.س','SAR')}</b></div><div class="acts"><button class="btn" id="dBook">${T(`احجز الكل بخطوة (${nb})`,`Book all at once (${nb})`)}</button><button class="btn alt" data-go="today">${T('+ أضف تجربة','+ Add more')}</button></div></div>`
+ :`<p class="empty">${T('يومك فاضي. ابدأ من هنا:','Your day is empty. Start here:')}</p><div class="acts"><button class="btn" data-go="today">${T('وش يناسبك اليوم؟','What suits me today?')}</button><button class="btn alt" data-go="pkg">${T('يوم مديني أصيل','Authentic Madinah day')}</button></div>`}`;
+ $('#dSt').onchange=e=>{st.dayStart=+e.target.value;save();R.myday()};
+ $$('#dayBody [data-dp]').forEach(b=>b.onclick=()=>{st.dayPeople=Math.max(1,Math.min(30,st.dayPeople+ +b.dataset.dp));save();R.myday()});
+ $$('#dayBody [data-rm]').forEach(b=>b.onclick=()=>{st.day.splice(+b.dataset.rm,1);save();R.myday()});
+ $$('#dayBody [data-mv]').forEach(b=>b.onclick=()=>{const i=+b.dataset.mv;[st.day[i-1],st.day[i]]=[st.day[i],st.day[i-1]];save();R.myday()});
+ $('#dShare').onclick=shareSheet;
+ if($('#dBook'))$('#dBook').onclick=()=>bookMany(sc.filter(o=>o.r.book).map(o=>({o,it:catalog().find(c=>c.id===o.r.book)})),0);
+};
+function bookMany(list,disc){
+ if(!list.length){toast(T('لا يوجد شيء يحتاج حجز','Nothing to book'));return}
+ const tm=new Date();tm.setDate(tm.getDate()+1);const ppl=st.dayPeople;let sum=0;
+ const made=list.map(({o,it,t})=>{const p=Math.min(ppl,it.max||ppl),tot=Math.round(itTotal(it,p)*(1-(disc||0)/100));sum+=tot;const b={kind:it.kind,title:it.n,by:it.by||{ar:'',en:''},d:tm.getDay(),m:o?o.t:(t||600),p,total:tot,code:'ATH-'+String(Math.floor(1000+Math.random()*9000))};st.bookings.push(b);return b});
+ save();mode='done';
+ openSheet(`<div class="ok"><svg class="ico" style="width:56px;height:56px;color:var(--gt)" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m7 12 3.5 3.5L17 9"/></svg><h3>${T(`تم حجز ${made.length} تجارب بخطوة واحدة`,`${made.length} experiences booked in one step`)}</h3><p class="sub">${disc?T(`شامل خصم الباقة ${disc}%`,`Including ${disc}% package discount`)+' · ':''}${T('الإجمالي','Total')} ${sum} ${T('ر.س','SAR')}</p></div>
+ <div class="bk">${made.map(b=>`<div class="card"><b>${esc(L(b.title))}</b><p class="sub" style="margin:2px 0 0">${esc(slotLbl(b))} · ${b.p} ${T('أشخاص','people')} · ${priceLbl(b.total)} · ${esc(b.code)}</p></div>`).join('')}</div>
+ <p class="sub" style="margin-top:10px">${T('تصل التأكيدات لكل أعضاء الجدول، ويُرسل لكل مقدم خدمة حجزه مباشرة من نظامه.','Confirmations go to everyone on the plan; each provider receives its booking in its own system.')}</p>
+ <button class="btn w" id="toMine3">${T('حجوزاتي','My bookings')}</button>`);
+ $('#toMine3').onclick=()=>{bkF='mine';go('book')};
+}
+function shareSheet(){
+ mode='share2';
+ const memb=[{n:T('أنت','You'),c:'#0f4a3c'},...st.members];
+ openSheet(`<h3>${T('شارك جدولنا','Share our plan')}</h3><p class="sub">${T('كل من تضيفه من العائلة أو الأصدقاء يشوف الجدول ويقترح ويصوّت، ويوصله تنبيه قبل كل محطة.','Everyone you add sees the plan, suggests and votes, and gets a reminder before each stop.')}</p>
+ <div class="mem">${memb.map(m=>`<span><i style="background:${m.c}">${esc((m.n||'?').trim()[0])}</i>${esc(m.n)}</span>`).join('')}</div>
+ <form class="askL" id="mForm"><input id="mN" autocomplete="off" placeholder="${T('اسم: أمي، سالم، نورة…','Name: Mum, Salem, Noura…')}"><button>${T('أضف','Add')}</button></form>
+ <button class="btn w" id="mLink"><svg class="ico"><use href="#i-share"/></svg>${T('انسخ رابط الدعوة','Copy invite link')}</button>
+ <p class="sub" style="margin-top:8px">${T('للمجموعات الكبيرة وشركات العمرة: باقات الشركات.','Large groups and Umrah companies: see company plans.')} <button class="chip" data-go="partners" id="toBiz">${T('باقات الشركات','Company plans')}</button></p>`);
+ $('#mForm').onsubmit=e=>{e.preventDefault();const n=$('#mN').value.trim();if(!n)return;st.members.push({n,c:KCOL[st.members.length%KCOL.length]});save();shareSheet();if(cur==='myday')R.myday()};
+ $('#mLink').onclick=()=>{const u=location.href.split('#')[0]+'#myday';(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>toast(T('نُسخ رابط الدعوة (تجريبي)','Invite link copied (demo)')),()=>toast(T('رابط تجريبي: ','Demo link: ')+'#myday'))};
+ $('#toBiz').onclick=()=>{ptTab='biz'};
+}
+
+/* nearby / full visit */
+function nearbyOf(s){
+ const out=[];
+ if(TICKET_FOR[s.id])out.push({type:'exp',ref:TICKET_FOR[s.id]});
+ const gt={uhud:'g0-1',khandaq:'g0-1',hejaz:'g4-0',quba:'g6-0',qiblatain:'g6-0',nabawi:'g5-0',saqifa:'g5-0',seerah:'g1-1',darmadina:'g1-1'}[s.id];if(gt)out.push({type:'exp',ref:gt});
+ S.filter(x=>x.id!==s.id).sort((a,b)=>km(s,a)-km(s,b)).slice(0,2).forEach(x=>out.push({type:'site',ref:x.id}));
+ const r=[...RESTS].sort((a,b)=>km(s,a)-km(s,b))[0];if(r)out.push({type:'rest',ref:r.id});
+ return out;
+}
+function nbRow(x){const r=resolveDay(x);if(!r)return '';const inDay=st.day.some(y=>y.type===x.type&&y.ref===x.ref);return `<div class="nbi"><span class="exi" style="background:${r.c}"><svg class="ico"><use href="${r.i}"/></svg></span><span><b>${esc(r.title)}</b><span>${esc(r.sub)}${r.price?' · '+r.price+' '+T('ر.س','SAR'):''}</span></span><span style="display:flex;gap:4px">${r.book&&x.type!=='site'?`<button class="mini-add" data-it="${r.book}">${T('احجز','Book')}</button>`:''}<button class="mini-add" data-add="${x.type}|${x.ref}" ${inDay?'disabled':''}>${inDay?T('✓ في يومك','✓ Added'):T('+ يومي','+ Day')}</button></span></div>`}
+
+/* ATHAR Lens */
+let lensImg=null,lensBlob=null,lensSite=null,lensBusy=false,lensDone=false;
+const LENS_FACTS={uhud:[o2('وقعت غزوة أحد في شوال سنة 3 هـ عند هذا الجبل شمال المدينة.','The Battle of Uhud took place here in Shawwal, 3 AH.'),o2('خرج المسلمون نحو 700 مقاتل، وجيش قريش نحو 3000.','About 700 Muslims faced a Qurayshi army of about 3,000.'),o2('وضع النبي ﷺ خمسين من الرماة على جبل عينين (جبل الرماة) بقيادة عبدالله بن جبير، وأمرهم ألّا يغادروا مواقعهم.','The Prophet ﷺ posted 50 archers on Mount Aynayn (Archers\' Hill) under Abdullah ibn Jubayr, ordering them to hold their position.'),o2('استشهد نحو سبعين من الصحابة، منهم حمزة بن عبدالمطلب رضي الله عنه، ودُفنوا في مقبرة شهداء أحد.','About seventy Companions were martyred, among them Hamza ibn Abd al-Muttalib, and buried in the Martyrs\' cemetery.')],
+ hejaz:[o2('افتُتحت المحطة عام 1908م نهايةً لخط يبدأ من دمشق.','The station opened in 1908 as the end of a line from Damascus.'),o2('قصّر القطار رحلة الحجاج من أسابيع إلى أيام.','The train cut the pilgrims\' journey from weeks to days.'),o2('المبنى اليوم متحف يعرض قاطرات وصورًا من تلك الحقبة.','Today the building is a museum of locomotives and photographs.')],
+ quba:[o2('أول مسجد بُني في الإسلام عند وصول النبي ﷺ مهاجرًا.','The first mosque built in Islam, on the Prophet\'s ﷺ arrival.'),o2('كان النبي ﷺ يأتيه كل سبت راكبًا وماشيًا.','The Prophet ﷺ visited it every Saturday, riding or walking.'),o2('الصلاة فيه كأجر عمرة.','A prayer here carries the reward of an Umrah.')]};
+const LENS_REF={uhud:o2('سيرة ابن هشام، صحيح البخاري','Ibn Hisham\'s Sira; Sahih al-Bukhari'),quba:o2('صحيح البخاري، سنن الترمذي','Sahih al-Bukhari; Sunan al-Tirmidhi')};
+function lensArt(id){
+ const sky=`<defs><linearGradient id="lsk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#86bcd8"/><stop offset="1" stop-color="#f3e8d2"/></linearGradient></defs><rect width="400" height="340" fill="url(#lsk)"/><circle cx="320" cy="70" r="22" fill="#f2b84b" opacity=".9"/>`;
+ let b='';
+ if(id==='uhud')b=`<path d="M0 220 50 196 100 204 150 150 205 88 250 120 300 104 350 140 400 150V340H0z" fill="#b97a55"/><path d="M205 88 250 120 230 170 180 150z" fill="#c98e66" opacity=".7"/><path d="M130 340 170 250 215 236 262 262 300 340z" fill="#9a5f40"/><rect y="292" width="400" height="48" fill="#e2cfa8"/><path d="M250 294q28-22 56 0z" fill="#c9a77d"/><g fill="#2f6b4f"><use href="#i-palm" x="20" y="236" width="40" height="60"/><use href="#i-palm" x="340" y="232" width="44" height="64"/></g>`;
+ else if(id==='hejaz')b=`<rect y="262" width="400" height="78" fill="#cdbb9b"/><rect x="40" y="150" width="320" height="114" fill="#d6c19c"/><rect x="40" y="150" width="320" height="8" fill="#b9a27c"/><rect x="150" y="108" width="100" height="46" fill="#d6c19c"/><g fill="#5b4632">${[0,1,2,3,4,5].map(i=>`<path d="M${58+i*50} 262v-44a15 15 0 0 1 30 0v44z"/>`).join('')}<rect x="168" y="120" width="14" height="22" rx="7"/><rect x="194" y="120" width="14" height="22" rx="7"/><rect x="220" y="120" width="14" height="22" rx="7"/></g><path d="M170 340 192 270M230 340 208 270" stroke="#6d675e" stroke-width="5"/>`;
+ else if(['rumah','ghars','mustathil'].includes(id))b=`<rect y="250" width="400" height="90" fill="#e2cfa8"/><g fill="#2f6b4f"><use href="#i-palm" x="10" y="150" width="70" height="110"/><use href="#i-palm" x="300" y="140" width="80" height="120"/><use href="#i-palm" x="230" y="170" width="56" height="90"/></g><ellipse cx="170" cy="262" rx="62" ry="16" fill="#8d6b49"/><rect x="108" y="224" width="124" height="38" fill="#b89a74"/><ellipse cx="170" cy="224" rx="62" ry="14" fill="#5b4632"/><path d="M120 224V170h100v54" stroke="#6b4f33" stroke-width="6" fill="none"/>`;
+ else if(['saqifa','mughaysila','darmadina','seerah','urwa'].includes(id))b=`<rect y="262" width="400" height="78" fill="#e2cfa8"/><g fill="#efe2c8"><rect x="40" y="150" width="120" height="112"/><rect x="170" y="120" width="190" height="142"/></g><g fill="#7a4e2d"><rect x="190" y="140" width="56" height="70"/><rect x="270" y="140" width="56" height="70"/><rect x="60" y="180" width="34" height="50"/><rect x="108" y="180" width="34" height="50"/></g><g stroke="#c8963e" stroke-width="2">${[0,1,2,3,4,5].map(i=>`<path d="M${192+i*9} 140v70M${272+i*9} 140v70"/>`).join('')}</g><g fill="#2f6b4f"><use href="#i-palm" x="330" y="196" width="50" height="76"/></g>`;
+ else b=`<rect y="268" width="400" height="72" fill="#e2cfa8"/><rect x="90" y="170" width="220" height="100" fill="#f7f2e6"/><path d="M150 172q50-74 100 0z" fill="#f2ebdc" stroke="#d8ccb5"/><rect x="58" y="96" width="16" height="174" fill="#f7f2e6"/><rect x="326" y="96" width="16" height="174" fill="#f7f2e6"/><path d="M58 96l8-26 8 26zM326 96l8-26 8 26z" fill="#c8963e"/><g fill="#8d6b49" opacity=".5"><rect x="112" y="206" width="16" height="30" rx="8"/><rect x="140" y="206" width="16" height="30" rx="8"/><rect x="244" y="206" width="16" height="30" rx="8"/><rect x="272" y="206" width="16" height="30" rx="8"/></g><g fill="#2f6b4f"><use href="#i-palm" x="8" y="200" width="46" height="70"/></g>`;
+ return `<svg class="ph" viewBox="0 0 400 340" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${sky}${b}</svg>`;
+}
+R.lens=()=>{
+ const q=$('#quota');
+ q.innerHTML=st.plus?`<span>${T('صور غير محدودة','Unlimited photos')}</span><span class="plusB">${T('أثر بلس','ATHAR Plus')}</span>`:`<span>${T(`متبقي ${st.lensLeft} من 3 صور مجانية`,`${st.lensLeft} of 3 free photos left`)}</span><span class="dots">${[0,1,2].map(i=>`<i class="${i<st.lensLeft?'':'off'}"></i>`).join('')}</span>`;
+ const v=$('#lensV');
+ v.innerHTML=(lensImg?`<img src="${lensImg}" alt="">`:lensSite?lensArt(lensSite):`<span style="padding:24px;font-size:15px;position:relative">${T('وجّه الكاميرا إلى أي معلم في المدينة، أو اختر صورة نموذجية بالأسفل','Point the camera at any landmark, or pick a sample photo below')}</span>`)+`<div class="corner"></div>${lensBusy?'<div class="scan"></div>':''}${lensBusy?`<div class="tagL">${T('جارٍ التعرّف على المعلم…','Recognising the landmark…')}</div>`:lensSite&&!lensBusy&&lensDone?`<div class="tagL">✓ ${esc(L(byId(lensSite).n))}</div>`:''}`;
+ $('#lensSamples').innerHTML=['uhud','quba','hejaz','ghars','jumuah'].map(id=>`<button class="chip" data-ls="${id}" aria-pressed="${!lensImg&&lensSite===id}">${esc(L(byId(id).n))}</button>`).join('');
+ if(!$('#lensRes').innerHTML&&AI.img)$('#lensRes').innerHTML=`<p class="sub"><span class="aiB">✦ ${T('ذكاء اصطناعي حقيقي','Live AI')}</span> ${T('صورك تُحلَّل بالذكاء الاصطناعي وتُروى قصتها بلغتك.','Your photos are analysed by AI and narrated in your language.')}</p>`;
+};
+$('#lensSamples').onclick=e=>{const b=e.target.closest('[data-ls]');if(!b)return;lensImg=null;lensBlob=null;lensSite=b.dataset.ls;lensDone=false;$('#lensRes').innerHTML='';R.lens()};
+$('#lensFile').onchange=e=>{const f=e.target.files&&e.target.files[0];if(!f)return;const img=new Image();img.onload=()=>{const k=Math.min(1,1024/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=img.width*k;c.height=img.height*k;c.getContext('2d').drawImage(img,0,0,c.width,c.height);lensImg=c.toDataURL('image/jpeg',.8);c.toBlob(b=>{lensBlob=b},'image/jpeg',.8);lensSite=null;lensDone=false;$('#lensRes').innerHTML='';R.lens();URL.revokeObjectURL(img.src)};img.src=URL.createObjectURL(f);e.target.value=''};
+$('#lensGo').onclick=async()=>{
+ if(lensBusy)return;
+ if(!lensImg&&!lensSite){toast(T('صوّر معلمًا أو اختر صورة نموذجية','Take a photo or pick a sample'));return}
+ if(!st.plus&&st.lensLeft<=0){paywall();return}
+ lensBusy=true;$('#lensRes').innerHTML='';R.lens();
+ let ai=null,id=lensSite;
+ if(lensImg&&AI.s&&AI.img&&lensBlob){try{ai=await aiLens(lensBlob);id=ai&&ai.id&&byId(ai.id)?ai.id:null}catch(e){ai=null}}
+ else await new Promise(r=>setTimeout(r,1300));
+ lensBusy=false;
+ if(!st.plus){st.lensLeft=Math.max(0,st.lensLeft-1);save()}
+ if(lensImg&&!ai){R.lens();pickSite();return}
+ lensSite=id;showLens(id,ai);
+};
+function pickSite(){mode='pick';openSheet(`<h3>${T('أي معلم صوّرت؟','Which landmark is it?')}</h3><p class="sub">${T('في هذا النموذج يعمل التعرّف الآلي عند فتحه بحساب Claude. اختر المعلم لتكمل التجربة:','In this demo, automatic recognition runs when opened with a Claude account. Pick the landmark to continue:')}</p><div class="chips">${S.map(s=>`<button class="chip" data-pk="${s.id}">${esc(L(s.n))}</button>`).join('')}</div>`);$$('#sheet [data-pk]').forEach(b=>b.onclick=()=>{closeSheet();lensSite=b.dataset.pk;showLens(lensSite,null)})}
+function showLens(id,ai){
+ lensDone=!!id;R.lens();const s=id?byId(id):null;
+ if(!s){$('#lensRes').innerHTML=`<div class="card"><span class="aiB">✦ ${T('ذكاء اصطناعي','AI')}</span><h3 style="font-size:20px;margin:6px 0">${esc(ai&&ai.name||T('لم نتعرّف على المعلم','Not recognised'))}</h3><p>${esc(ai&&ai.story||'')}</p><button class="btn alt" id="lsSay"><svg class="ico"><use href="#i-sound"/></svg>${T('استمع','Listen')}</button></div>`;$('#lsSay').onclick=()=>speakText(ai&&ai.story,st.cl||lang);return}
+ const story=ai&&ai.story?ai.story:L(s.s),facts=!ai&&LENS_FACTS[id]?LENS_FACTS[id]:null,ref=ai?'':L(LENS_REF[id]||s.ref);
+ $('#lensRes').innerHTML=`<div class="card"><span class="badge" style="color:${TR[s.tr].c}">${ai?`<span class="aiB">✦ ${T('تعرّف بالذكاء الاصطناعي','AI recognition')}</span> `:''}${T('تم التعرّف','Recognised')} · ${esc(L(TR[s.tr].n))}${ai&&ai.confidence?' · '+Math.round(ai.confidence*100)+'%':''}</span>
+ <h3 style="font-size:22px;margin:4px 0 6px">${esc(L(s.n))}</h3><p style="margin:0 0 8px">${esc(story)}</p>
+ ${facts?`<ul class="fact">${facts.map((f,i)=>`<li><i>${i+1}</i><span>${esc(L(f))}</span></li>`).join('')}</ul>`:''}
+ ${ai&&ai.notice?`<p class="sub" style="margin:8px 0 0">${esc(ai.notice)}</p>`:''}
+ ${ref?`<p class="sub" style="margin:8px 0 0">${T('المرجع: ','Source: ')}${esc(ref)}</p>`:''}
+ <div class="acts" style="margin-top:10px"><button class="btn" id="lsSay"><svg class="ico"><use href="#i-sound"/></svg>${T('استمع بلغتك','Listen in your language')}</button>${s.ar?`<button class="btn alt" data-go="ar">${T('شاهده بالـ AR','See it in AR')}</button>`:s.vr?`<button class="btn alt" data-go="vr">${T('جولة 360°','360° tour')}</button>`:`<button class="btn alt" id="lsAsk">${T('اسأل المرشد','Ask the guide')}</button>`}</div></div>
+ <span class="lbl">${T('حولك الآن: احجز أو أضف ليومك','Around you now: book or add to your day')}</span><div class="nb">${nearbyOf(s).map(nbRow).join('')}</div>`;
+ $('#lsSay').onclick=()=>speakText(L(s.n)+'. '+story+(facts?' '+facts.map(f=>L(f)).join(' '):''),ai?(st.cl||lang):lang);
+ if($('#lsAsk'))$('#lsAsk').onclick=()=>{go('chat');ask(T('وش قصة ','Story of ')+L(s.n))};
+ if(!st.visits.some(v=>v.id===id)){st.visits.push({id,date:today()});save()}
+ $('#lensRes').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function paywall(){
+ mode='pay';let pl=0;
+ const P=[[o2('باقة الزيارة · 7 أيام','Visit pass · 7 days'),19],[o2('شهري','Monthly'),29],[o2('سنوي للزوار المتكررين','Yearly for returning visitors'),149]];
+ const draw=()=>openSheet(`<span class="plusB">${T('أثر بلس','ATHAR Plus')}</span><h3 style="margin-top:8px">${T('انتهت صورك المجانية الثلاث','Your 3 free photos are used')}</h3><p>${T('عجبتك التجربة؟ اشترك وكمّل مع مرشدك الذكي:','Enjoyed it? Subscribe and keep going with your AI guide:')}</p>
+ <ul class="ul2"><li>${T('صور غير محدودة في عدسة أثر','Unlimited ATHAR Lens photos')}</li><li>${T('القصص الكاملة بالواقع المعزز وجولات VR المميزة','Full AR stories and premium VR tours')}</li><li>${T('مرشد صوتي بلغتك يعمل بدون إنترنت','Offline audio guide in your language')}</li><li>${T('أولوية في حجز المرشدين والتجارب','Priority booking for guides and experiences')}</li></ul>
+ <div class="plans">${P.map((x,i)=>`<button class="pk" data-pl="${i}" aria-pressed="${i===pl}"><b>${esc(L(x[0]))}</b><span>${x[1]} ${T('ر.س','SAR')}</span></button>`).join('')}</div>
+ <button class="btn w" id="sub">${T('اشترك (تجريبي)','Subscribe (demo)')}</button>
+ <div class="acts" style="margin-top:8px"><button class="btn alt" id="pBiz">${T('للشركات والمجموعات','Companies & groups')}</button><button class="btn alt" id="pReset">${T('أعد المحاولات (للعرض)','Reset tries (demo)')}</button></div>`);
+ const wire=()=>{$$('#sheet [data-pl]').forEach(b=>b.onclick=()=>{pl=+b.dataset.pl;draw();wire()});$('#sub').onclick=()=>{st.plus=true;save();closeSheet();toast(T('تم الاشتراك في أثر بلس (تجريبي)','Subscribed to ATHAR Plus (demo)'));R.lens()};$('#pBiz').onclick=()=>{ptTab='biz';go('partners')};$('#pReset').onclick=()=>{st.lensLeft=3;st.plus=false;save();closeSheet();R.lens()}};
+ draw();wire();
+}
+
+/* what suits you today */
+const td={time:1,bud:1,ints:['hist','food','craft'],w:0};
+const TD_TIME=[[o2('ساعتين','2 hours'),120,2],[o2('نص يوم','Half day'),300,4],[o2('يوم كامل','Full day'),540,6]];
+const TD_BUD=[[o2('اقتصادي','Budget'),40],[o2('متوسط','Mid'),120],[o2('مميز','Premium'),400]];
+const TD_INT=[['hist',o2('تاريخ وسيرة','History & Seerah')],['her',o2('تراث وثقافة','Heritage & culture')],['food',o2('أكل محلي','Local food')],['craft',o2('تجارب يدوية','Hands-on')],['calm',o2('هدوء','Calm')],['fam',o2('للعائلة','Family')]];
+const TD_W=[[o2('معتدل 24°','Mild 24°'),24],[o2('حار 41°','Hot 41°'),41],[o2('ممطر','Rainy'),20]];
+function tdPool(){
+ const p=[];
+ S.forEach(s=>p.push({x:{type:'site',ref:s.id},ints:[s.tr==='rel'||s.tr==='hist'?'hist':s.tr==='fam'?'fam':'her',...(s.fam&&s.tr!=='rel'?['fam']:[]),...(['tabbakha','datesouq'].includes(s.id)?['food']:[])],price:0,pos:s,out:OUTDOOR.includes(s.id),gem:s.gem,love:0}));
+ TICKETS.forEach(t=>p.push({x:{type:'exp',ref:t.id},ints:['her','hist','fam'],price:t.price,pos:null,out:false}));
+ WORK.forEach(w=>p.push({x:{type:'exp',ref:w.id},ints:['craft',...(w.id==='w3'?['food']:[]),'fam'],price:w.price,out:w.id==='w4'||w.id==='w5'}));
+ HOSTS.forEach(h=>p.push({x:{type:'exp',ref:h.id},ints:['her','food','fam'],price:h.price,out:h.id==='h4',love:1}));
+ RESTS.forEach(r=>p.push({x:{type:'rest',ref:r.id},ints:['food',...(r.t.includes('family')?['fam']:[])],price:[0,25,60,120][r.b],pos:r,out:false,food:1}));
+ LOCS.filter(l=>!l.site).forEach(l=>p.push({x:{type:'loc',ref:l.id},ints:[l.cat==='quiet'?'calm':l.cat==='food'||l.cat==='cafe'?'food':l.cat==='family'?'fam':'her',...(l.cat==='quiet'||l.cat==='family'?['fam']:[])],price:0,out:l.cat==='family',love:1,food:l.cat==='cafe'||l.cat==='food'}));
+ return p;
+}
+function tdSuggest(){
+ const max=TD_BUD[td.bud][1],hot=td.w===1,rain=td.w===2,n=TD_TIME[td.time][2];
+ const sc=tdPool().filter(c=>c.price<=max).map(c=>{let s=0;const why=[];
+  const hit=c.ints.filter(i=>td.ints.includes(i));if(hit.length){s+=3+hit.length;why.push(L((TD_INT.find(t=>t[0]===hit[0])||[0,o2('','')])[1]))}
+  if(c.pos){const d=km(HOME,c.pos);if(d<1.5){s+=2;why.push(T(`قريب منك ${d.toFixed(1)} كم`,`${d.toFixed(1)} km away`))}else if(d>4)s-=1}
+  if(c.price===0){s+=.5;why.push(T('مجاني','Free'))}else why.push(T(`ضمن ميزانيتك · ${c.price} ر.س`,`In budget · ${c.price} SAR`));
+  if((hot||rain)&&c.out){s-=4}else if((hot||rain)&&!c.out){s+=2;why.push(hot?T('داخلي ومكيّف','Indoors, air-conditioned'):T('مكان مغطى','Covered'))}
+  if(!hot&&!rain&&c.out){s+=.5;why.push(T('الجو مناسب للخارج','Good weather for outdoors'))}
+  if(c.gem){s+=1.5;why.push(T('ما يعرفه إلا أهلها','Local secret'))}
+  if(c.love){s+=1;why.push(T('يحبه أهل المدينة','Locals love it'))}
+  return{...c,s,why:why.slice(0,3)}}).filter(c=>c.s>2).sort((a,b)=>b.s-a.s);
+ const out=[];let food=0,sites=0;
+ for(const c of sc){if(out.length>=n)break;if(c.food&&food>=Math.ceil(n/3))continue;if(c.x.type==='site'&&sites>=Math.max(1,Math.floor(n/2)))continue;if(c.food)food++;if(c.x.type==='site')sites++;out.push(c)}
+ if(td.ints.includes('food')&&!out.some(c=>c.food)){const f=sc.find(c=>c.food);if(f){if(out.length>=n)out[out.length-1]=f;else out.push(f)}}
+ return out;
+}
+R.today=()=>{
+ $('#tdTime').innerHTML=TD_TIME.map((t,i)=>`<button data-tt="${i}" aria-pressed="${td.time===i}">${esc(L(t[0]))}</button>`).join('');
+ $('#tdBud').innerHTML=TD_BUD.map((t,i)=>`<button data-tb2="${i}" aria-pressed="${td.bud===i}">${esc(L(t[0]))}</button>`).join('');
+ $('#tdInt').innerHTML=TD_INT.map(([k,l])=>`<button class="chip" data-ti="${k}" aria-pressed="${td.ints.includes(k)}">${esc(L(l))}</button>`).join('');
+ $('#tdW').innerHTML=TD_W.map((t,i)=>`<button data-tw="${i}" aria-pressed="${td.w===i}">${esc(L(t[0]))}</button>`).join('');
+ const sug=tdSuggest(),ppl=st.dayPeople;
+ const tot=sug.reduce((a,c)=>{const r=resolveDay(c.x);return a+(r?costOf(r,ppl):0)},0);
+ $('#tdRes').innerHTML=sug.length?`<h3 class="h2" style="font-size:20px">${T('يناسبك اليوم','Suits you today')}</h3><p class="sub">${T(`${sug.length} اقتراحات · تقديري ${tot} ر.س لـ ${ppl} أشخاص`,`${sug.length} picks · est. ${tot} SAR for ${ppl} people`)}</p>
+ <div class="sug">${sug.map(c=>{const r=resolveDay(c.x);if(!r)return '';const inDay=st.day.some(y=>y.type===c.x.type&&y.ref===c.x.ref);return `<div class="sg"><div class="hd"><span class="exi" style="background:${r.c};width:40px;height:40px;border-radius:12px"><svg class="ico"><use href="${r.i}"/></svg></span><b>${esc(r.title)}</b><button class="mini-add" data-add="${c.x.type}|${c.x.ref}" ${inDay?'disabled':''}>${inDay?T('✓ في يومك','✓ Added'):T('+ يومي','+ Day')}</button></div><span class="sub" style="margin:0">${esc(r.sub)}</span><div class="why">${c.why.map(w=>`<span>${esc(w)}</span>`).join('')}</div></div>`}).join('')}</div>
+ <div class="acts" style="margin-top:12px"><button class="btn" id="tdAll">${T('أضف الكل ليومي','Add all to my day')}</button><button class="btn alt" id="tdAsk">${T('اسأل المرشد الذكي','Ask the AI guide')}</button></div>`:`<p class="empty">${T('ما لقينا اقتراحات بهذه الاختيارات. جرّب ميزانية أعلى أو اهتمامًا آخر.','No picks for these choices. Try a higher budget or another interest.')}</p>`;
+ if($('#tdAll'))$('#tdAll').onclick=()=>{sug.forEach(c=>addDay(c.x,true));toast(T('أُضيفت الاقتراحات إلى يومك','Picks added to your day'));go('myday')};
+ if($('#tdAsk'))$('#tdAsk').onclick=()=>{go('chat');ask(T(`عندي ${L(TD_TIME[td.time][0])} وميزانيتي ${L(TD_BUD[td.bud][0])} والجو ${L(TD_W[td.w][0])}، وش تنصحني؟`,`I have ${L(TD_TIME[td.time][0])}, a ${L(TD_BUD[td.bud][0])} budget and the weather is ${L(TD_W[td.w][0])}. What do you suggest?`))};
+};
+$('#s-today').addEventListener('click',e=>{const t=e.target.closest('[data-tt]'),b=e.target.closest('[data-tb2]'),i=e.target.closest('[data-ti]'),w=e.target.closest('[data-tw]');
+ if(t)td.time=+t.dataset.tt;else if(b)td.bud=+b.dataset.tb2;else if(w)td.w=+w.dataset.tw;else if(i){const k=i.dataset.ti;td.ints=td.ints.includes(k)?td.ints.filter(x=>x!==k):[...td.ints,k]}else return;R.today()});
+
+/* ready-made days */
+let pkgSel='asil',pkgOff={};
+const PKGS=[
+ {id:'asil',disc:10,n:o2('يوم مديني أصيل','An authentic Madinah day'),d:o2('مرشد صباحي، قهوة مختصة، ورشة حرفية، غداء في سوق الطبّاخة، ضيافة مع عائلة، ومساء في المغيسلة','Morning guide, specialty coffee, a craft workshop, lunch at Tabbakha, a host family and an evening in al-Mughaysilah'),stops:[[450,'exp','g0-0',o2('جولة صباحية مع مرشد معتمد في المواقع التاريخية','Morning tour with a certified guide')],[600,'rest','r1',o2('قهوة وفطور في مقهى يحبه أهل المدينة','Coffee and breakfast at a café locals love')],[690,'exp','w1',o2('ورشة حرفية تتعرف فيها على المنتجات المحلية','A craft workshop with local products')],[790,'rest','r9',o2('غداء مديني في سوق الطبّاخة','A Madinah lunch at al-Tabbakha')],[990,'exp','h1',o2('جلسة ضيافة وقهوة مع عائلة مدينية','Coffee and hospitality with a Madinah family')],[1170,'site','mughaysila',o2('مساء في حي المغيسلة التراثي','An evening in al-Mughaysilah')]]},
+ {id:'seerah',disc:10,n:o2('على خطى السيرة: من قباء إلى أحد','The Seerah trail: from Quba to Uhud'),d:o2('مسجد قباء وبستان المستظل ومسجد الجمعة وبئر غرس، ومتحف السيرة، وأحد مع مرشد معتمد','Quba, Bustan al-Mustathil, Masjid al-Jumuah, Bir Ghars, the Seerah museum and Uhud with a certified guide'),stops:[[450,'site','quba',o2('مسجد قباء: أول مسجد في الإسلام','Quba: the first mosque in Islam')],[530,'site','mustathil',o2('بستان المستظل وبئر عذق: محطة وصول الهجرة','Bustan al-Mustathil: where the Hijrah arrived')],[590,'site','jumuah',o2('مسجد الجمعة: أول جمعة بعد الهجرة','Masjid al-Jumuah: the first Friday prayer')],[650,'site','ghars',o2('بئر غرس: من آبار النبي صلى الله عليه وسلم','Bir Ghars: a well of the Prophet')],[800,'exp','t2',o2('متحف السيرة النبوية','Museum of the Prophet\'s Biography')],[960,'exp','g0-1',o2('أحد والخندق مع مرشد معتمد','Uhud and the Trench with a certified guide')]]},
+ {id:'family',disc:10,n:o2('يوم العائلة','A family day'),d:o2('متحف السيرة، سوق التمور، مزرعة المربد وحيواناتها، جادة قباء، وآيس كريم العجوة','The Seerah museum, the dates market, Al-Marbad farm, Quba Avenue and Ajwa ice cream'),stops:[[540,'exp','t2',o2('متحف السيرة النبوية بتجربة تفاعلية','The interactive Seerah museum')],[690,'site','datesouq',o2('سوق التمور: تذوّق واختر هدايا التمر','The dates market: taste and buy gifts')],[990,'site','marbad',o2('مزرعة المربد: الطيور والحيوانات واللعب بين النخيل','Al-Marbad: birds, animals and play among the palms')],[1140,'site','jadda',o2('مشي في جادة قباء','A walk along Quba Avenue')],[1200,'rest','r6',o2('آيس كريم العجوة في مقصد قباء','Ajwa ice cream at Maqsad Quba')]]},
+ {id:'acc',disc:15,n:o2('يوم ميسّر لكبار السن وذوي الإعاقة','An accessible day for elderly & disabled visitors'),d:o2('مرشدة بلغة الإشارة، أماكن قريبة ومستوية، ومسافات قصيرة وراحة كافية','A sign-language guide, nearby level places, short distances and plenty of rest'),stops:[[540,'exp','g5-0',o2('جولة ميسّرة مع مرشدة تتقن لغة الإشارة','Accessible tour with a sign-language guide')],[690,'site','saqifa',o2('سقيفة بني ساعدة: حديقة قريبة ومستوية','Saqifat Bani Sa\'ida: a nearby level garden')],[760,'rest','r5',o2('استراحة وآيس كريم ورد المدينة قرب الحرم','A break with Madinah rose ice cream')],[990,'exp','t4',o2('متحف دار المدينة','Dar Al Madinah Museum')],[1110,'site','jadda',o2('جادة قباء: ممشى مهيأ لذوي الإعاقة','Quba Avenue: a step-free walk')]]}];
+R.pkg=()=>{
+ const P=PKGS.find(p=>p.id===pkgSel)||PKGS[0],off=pkgOff[P.id]||(pkgOff[P.id]={}),ppl=st.dayPeople;
+ $('#pkgPick').innerHTML=PKGS.map(p=>`<button class="pk" data-pkg="${p.id}" aria-pressed="${p.id===P.id}"><b>${esc(L(p.n))}</b><span>${esc(L(p.d))}</span></button>`).join('');
+ const rows=P.stops.map(([t,type,ref,note],i)=>({t,x:{type,ref},note,r:resolveDay({type,ref}),on:!off[i],i})).filter(o=>o.r);
+ const on=rows.filter(o=>o.on),all=on.length===rows.length,sub=on.reduce((a,o)=>a+costOf(o.r,ppl),0),disc=all?P.disc:0,tot=Math.round(sub*(1-disc/100));
+ $('#pkgBody').innerHTML=`<div class="card"><h3 style="font-size:20px">${esc(L(P.n))}</h3><p class="sub" style="margin:4px 0 0">${T('مقدّمة من شركاء ومضيفين موثّقين. اضغط أي محطة لإزالتها أو إرجاعها.','Run by verified partners and hosts. Tap a stop to remove or restore it.')}</p>
+ <div class="st2">${rows.map(o=>`<button class="stn" data-st="${o.i}" aria-pressed="${o.on}"><span class="cb">${o.on?'✓':''}</span><span class="t">${fmt(o.t)}</span><span><b>${esc(L(o.note))}</b><span>${esc(o.r.title)} · ${o.r.price?costOf(o.r,ppl)+' '+T('ر.س','SAR')+(o.r.est?' '+T('تقديري','est.'):''):T('مجاني','Free')}</span></span></button>`).join('')}</div>
+ <div class="row2" style="align-items:center"><span class="lbl" style="margin:0">${T('عدد الأشخاص','People')}</span><div class="step" style="justify-content:flex-end"><button data-pp="-1" aria-label="-">−</button><b>${ppl}</b><button data-pp="1" aria-label="+">+</button></div></div>
+ <div class="tot"><span>${T('الإجمالي','Total')}${disc?` <span class="disc">${T(`خصم الباقة ${disc}%`,`${disc}% package discount`)}</span>`:` <span class="sub" style="font-size:12px">${T(`احجز كل المحطات وخذ خصم ${P.disc}%`,`Book every stop for ${P.disc}% off`)}</span>`}</span><b>${tot} ${T('ر.س','SAR')}</b></div>
+ <div class="acts"><button class="btn" id="pkBook">${all?T('احجز اليوم كاملًا','Book the whole day'):T('احجز المحطات المختارة','Book selected stops')}</button><button class="btn alt" id="pkDay">${T('أضفها ليومي','Add to my day')}</button></div></div>`;
+ $('#pkBook').onclick=()=>bookMany(on.filter(o=>o.r.book).map(o=>({t:o.t,it:catalog().find(c=>c.id===o.r.book)})),disc);
+ $('#pkDay').onclick=()=>{st.dayStart=on[0]?on[0].t:st.dayStart;on.forEach(o=>addDay(o.x,true));save();toast(T('أُضيفت المحطات إلى يومك','Stops added to your day'));go('myday')};
+};
+$('#s-pkg').addEventListener('click',e=>{const p=e.target.closest('[data-pkg]'),s=e.target.closest('[data-st]'),pp=e.target.closest('[data-pp]');
+ if(p)pkgSel=p.dataset.pkg;else if(s){const P=PKGS.find(x=>x.id===pkgSel),o=pkgOff[P.id]||(pkgOff[P.id]={});o[s.dataset.st]=!o[s.dataset.st]}else if(pp){st.dayPeople=Math.max(1,Math.min(30,st.dayPeople+ +pp.dataset.pp));save()}else return;R.pkg()});
+
+/* partners */
+let ptTab='guide',ptPrice=120,grpN=30,grpCode='';
+const PTT=[['guide',o2('المرشدون والمضيفون','Guides & hosts')],['biz',o2('الشركات والمجموعات','Companies & groups')],['hotel',o2('الفنادق','Hotels')],['venue',o2('الأماكن والمتاحف','Venues & museums')]];
+const COMM=5,PLUS=19;
+const grpDisc=n=>n>=100?35:n>=30?25:n>=10?15:0;
+R.partners=()=>{
+ $('#ptF').innerHTML=PTT.map(([k,l])=>`<button class="chip" data-pt="${k}" aria-pressed="${ptTab===k}">${esc(L(l))}</button>`).join('');
+ const b=$('#ptBody');
+ if(ptTab==='guide'){
+  const c=Math.round(ptPrice*COMM)/100;
+  b.innerHTML=`<div class="card"><span class="badge">${T('لوحة المرشد · أحمد الحربي (تجريبي)','Guide dashboard · Ahmed Alharbi (sample)')}</span>
+  <div class="kpi"><div><b>18</b><span>${T('حجز هذا الشهر','bookings this month')}</span></div><div><b>4.9★</b><span>${T('التقييم','rating')}</span></div><div><b>3,249</b><span>${T('صافي الشهر ر.س','net SAR')}</span></div></div>
+  <div class="calc"><div class="rw"><span>${T('سعر جولتك (ر.س)','Your tour price (SAR)')}</span><input type="number" id="ptP" min="20" max="2000" value="${ptPrice}"></div><div class="rw"><span>${T(`عمولة أثر ${COMM}% فقط`,`ATHAR fee, only ${COMM}%`)}</span><b id="ptC">${c} ${T('ر.س','SAR')}</b></div><div class="rw big"><span>${T('صافي لك عن كل حجز','You receive per booking')}</span><b id="ptN">${ptPrice-c} ${T('ر.س','SAR')}</b></div></div>
+  <span class="lbl">${T('حجوزاتك القادمة','Upcoming bookings')}</span>
+  <div class="bk" style="margin-top:0">${[[o2('عائلة من ماليزيا · 4 أشخاص','Family from Malaysia · 4 people'),o2('جولة السيرة في المدينة','Seerah tour of Madinah'),o2('الخميس 10:00 ص','Thu 10:00 AM')],[o2('مجموعة شركة عمرة · 8 أشخاص','Umrah company group · 8 people'),o2('أحد والخندق','Uhud & the Trench'),o2('الجمعة 4:30 م','Fri 4:30 PM')],[o2('زائر من بريطانيا · شخصان','Visitor from the UK · 2 people'),o2('جولة السيرة في المدينة','Seerah tour of Madinah'),o2('السبت 9:00 ص','Sat 9:00 AM')]].map(x=>`<div class="card" style="padding:10px 12px"><b style="font-size:15px">${esc(L(x[1]))}</b><p class="sub" style="margin:2px 0 0">${esc(L(x[0]))} · ${esc(L(x[2]))}</p></div>`).join('')}</div></div>
+  <div class="card" style="margin-top:10px"><b>${T('كيف ينضم المرشد أو المضيف؟','How guides and hosts join')}</b><ol class="ul2"><li>${T('المرشد: رخصة مرشد سياحي سارية من وزارة السياحة. المضيف: توثيق الهوية والتصريح وزيارة تحقق.','Guides: a valid tour-guide licence from the Ministry of Tourism. Hosts: ID, permit and a verification visit.')}</li><li>${T('يضيف لغاته وتخصصه وجولاته ومواعيده وأسعاره.','Adds languages, specialty, tours, times and prices.')}</li><li>${T('يستقبل الحجوزات والدفع داخل أثر، ويُحوَّل له أسبوعيًا بعد خصم العمولة.','Receives bookings and payment in ATHAR, paid out weekly after the fee.')}</li><li>${T('تقييمات الزوار بعد كل تجربة تحافظ على الجودة.','Visitor reviews after every experience keep quality high.')}</li></ol><button class="btn w" style="margin-top:10px" id="ptJoin">${T('قدّم طلب انضمام (تجريبي)','Apply to join (demo)')}</button></div>`;
+  $('#ptP').oninput=e=>{ptPrice=Math.max(0,+e.target.value||0);const c2=Math.round(ptPrice*COMM)/100;$('#ptC').textContent=c2+' '+T('ر.س','SAR');$('#ptN').textContent=(Math.round((ptPrice-c2)*100)/100)+' '+T('ر.س','SAR')};
+  $('#ptJoin').onclick=()=>toast(T('وصل طلبك، وسنتحقق من الرخصة خلال يومي عمل (تجريبي)','Application received; licence check within 2 working days (demo)'));
+ }else if(ptTab==='biz'){
+  const d=grpDisc(grpN),per=Math.round(PLUS*(1-d/100)*100)/100,tot=Math.round(per*grpN);
+  b.innerHTML=`<div class="card"><b>${T('باقات الشركات والمجموعات','Company & group plans')}</b><p class="sub" style="margin:4px 0 8px">${T('مثال: شركة عمرة معها 30 معتمرًا من الفلبين. تشترك الشركة، ويستخدم كل فرد التطبيق بلغته.','Example: an Umrah company with 30 pilgrims from the Philippines. The company subscribes; each pilgrim uses the app in their language.')}</p>
+  <span class="lbl">${T('عدد أفراد المجموعة','Group size')}: <b id="gN">${grpN}</b></span><input class="range" type="range" id="gR" min="5" max="200" value="${grpN}">
+  <div class="calc"><div class="rw"><span>${T('أثر بلس للفرد','ATHAR Plus per person')}</span><b>${PLUS} ${T('ر.س','SAR')}</b></div><div class="rw"><span>${T('خصم المجموعة','Group discount')}</span><b class="disc">${d}%</b></div><div class="rw"><span>${T('سعر الفرد للشركة','Per person for the company')}</span><b>${per} ${T('ر.س','SAR')}</b></div><div class="rw big"><span>${T('إجمالي الاشتراك للرحلة','Total for the trip')}</span><b>${tot} ${T('ر.س','SAR')}</b></div></div>
+  <ul class="ul2"><li>${T('أثر بلس لكل فرد: عدسة غير محدودة وقصص AR وVR بلغته','ATHAR Plus for everyone: unlimited Lens, AR and VR in their language')}</li><li>${T('جدول جماعي واحد يتابعه مشرف الشركة، وتنبيهات مواعيد التجمع والحافلة','One group plan for the supervisor, with meeting-point and bus alerts')}</li><li>${T('مرشدون بلغة المجموعة بخصم 10%','Guides in the group\'s language at 10% off')}</li><li>${T('تقرير بعد الرحلة عن رضا المجموعة','A post-trip satisfaction report')}</li></ul>
+  <button class="btn w" style="margin-top:10px" id="gMk">${T('أنشئ رمز المجموعة','Create group code')}</button>${grpCode?`<p class="sub" style="margin-top:8px;text-align:center">${T('رمز المجموعة','Group code')}: <b style="font-family:'Reem Kufi';font-size:20px;color:var(--gt);direction:ltr;display:inline-block">${grpCode}</b><br>${T('يدخله كل فرد في التطبيق فيتفعل اشتراكه.','Each pilgrim enters it in the app to activate.')}</p>`:''}</div>`;
+  $('#gR').oninput=e=>{grpN=+e.target.value;$('#gN').textContent=grpN};$('#gR').onchange=()=>R.partners();
+  $('#gMk').onclick=()=>{grpCode='ATH-GRP-'+String(Math.floor(1000+Math.random()*9000));R.partners()};
+ }else if(ptTab==='hotel'){
+  b.innerHTML=`<div class="card"><b>${T('ربط الفنادق بأثر','Connecting hotels to ATHAR')}</b>
+  <div class="kpi"><div><b>240</b><span>${T('نزيل فعّلوا أثر','guests activated')}</span></div><div><b>96</b><span>${T('حجزًا عبر الفندق','bookings via hotel')}</span></div><div><b>4.8★</b><span>${T('رضا النزلاء','guest rating')}</span></div></div><p class="sub" style="margin:0 0 6px">${T('فندق شريك · أرقام تجريبية لهذا الشهر','Partner hotel · sample monthly figures')}</p>
+  <ol class="ul2"><li>${T('يستلم النزيل رمز أثر مع مفتاح الغرفة، فيبدأ جدوله من فندقه.','Guests get an ATHAR code with their room key; their plan starts from the hotel.')}</li><li>${T('موظف الاستقبال يحجز للنزيل الجولات والمطاعم والتجارب من نفس المنصة.','Front desk books tours, tables and experiences for guests on the same platform.')}</li><li>${T('الكونسيرج يشوف جدول النزيل ويرتب له النقل.','Concierge sees the guest\'s plan and arranges transport.')}</li><li>${T('يحصل الفندق على حصة من عمولة الحجوزات التي تتم عن طريقه.','The hotel shares the fee on bookings made through it.')}</li></ol></div>`;
+ }else{
+  b.innerHTML=`<div class="card"><b>${T('تكامل الحجز مع الأماكن','Booking integration with venues')}</b><p class="sub" style="margin:4px 0 8px">${T('بدل ما يتنقل الزائر بين مواقع مختلفة، نربط نظام حجز كل مكان بأثر.','Instead of jumping between websites, each venue\'s booking system connects to ATHAR.')}</p>
+  <div class="bk" style="margin-top:0">${[[o2('متحف دار المدينة','Dar Al Madinah Museum'),o2('تذاكر مباشرة · متصل','Live tickets · connected')],[o2('متحف سكة حديد الحجاز','Hejaz Railway Museum'),o2('تذاكر ومواعيد · متصل','Tickets & times · connected')],[o2('متحف السيرة النبوية','Museum of the Prophet\'s Biography'),o2('تذاكر · متصل','Tickets · connected')],[o2('مطاعم ومقاهٍ في حي المغيسلة','Cafés & restaurants in al-Mughaysilah'),o2('حجز طاولات · قيد الربط','Table booking · onboarding')],[o2('ورش الحرف والطبخ','Craft & cooking workshops'),o2('مواعيد وسعة لحظية · متصل','Live slots & capacity · connected')]].map(x=>`<div class="card" style="padding:10px 12px"><b style="font-size:15px">${esc(L(x[0]))}</b><p class="sub" style="margin:2px 0 0">${esc(L(x[1]))}</p></div>`).join('')}</div>
+  <ol class="ul2" style="margin-top:10px"><li>${T('يظهر للزائر الوقت المتاح والسعة لحظيًا.','Visitors see live availability and capacity.')}</li><li>${T('تصدر التذكرة من نظام المكان نفسه، وتصل للزائر في «حجوزاتي».','The ticket is issued by the venue\'s own system and lands in My bookings.')}</li><li>${T(`أثر تأخذ ${COMM}% من كل حجز، والباقي للمكان.`,`ATHAR keeps ${COMM}% of each booking; the rest goes to the venue.`)}</li><li>${T('لوحة بيانات للجهات المختصة عن توزيع الزوار على المواقع (بيانات مجمّعة دون هوية).','An anonymised dashboard for authorities on how visitors spread across sites.')}</li></ol>
+  <p class="note2">${T('حالات الربط تجريبية لأغراض العرض.','Connection statuses are sample data for the demo.')}</p></div>`;
+ }
+};
+$('#ptF').onclick=e=>{const c=e.target.closest('[data-pt]');if(!c)return;ptTab=c.dataset.pt;R.partners()};
+
+/* locals: ask for a recommendation */
+const LKW={quiet:['هادئ','هادي','هدوء','زحمة','زحام','بعيد','quiet','calm','crowd'],cafe:['قهوة','كافيه','كوفي','مقهى','coffee','cafe','café'],food:['أكل','اكل','فطور','مطعم','غداء','عشاء','فول','food','breakfast','eat','lunch'],hidden:['ما يعرف','مخفي','سر','غير معروف','hidden','secret'],love:['أفضل','مشهور','يحب','best','popular','love']};
+function localAsk(q){
+ const n=q.toLowerCase(),hits=Object.entries(LKW).filter(([k,ws])=>ws.some(w=>n.includes(w))).map(([k])=>k);
+ const fam=/عائل|أطفال|اطفال|عيال|family|kids/.test(n);
+ return allLocs().map(x=>{let s=0;if(hits.includes(x.cat))s+=3;if(hits.includes('quiet')&&x.cat==='cafe'&&/هدوء|هادئ|calm|quiet/.test(L(x.why)))s+=2;if(hits.includes('quiet')&&(x.cat==='cafe'||x.cat==='hidden'))s+=1;if(hits.includes('cafe')&&x.cat==='quiet')s+=1;if(fam&&/عائل|أطفال|family|kids/.test(x.why.ar+x.why.en))s+=2;s+=likesOf(x)/1000;return{x,s}}).filter(o=>o.s>=1).sort((a,b)=>b.s-a.s).slice(0,3).map(o=>o.x);
+}
+$('#lcAsk').onsubmit=async e=>{
+ e.preventDefault();const q=$('#lcQ').value.trim();if(!q)return;const box=$('#lcAns');
+ const render=(list,note)=>{box.innerHTML=`<div class="card" style="margin-bottom:12px"><b>${T('أهل المدينة يرشحون لك','Locals recommend')}</b>${note?`<p class="sub" style="margin:4px 0 0">${esc(note)}</p>`:''}<div class="lcl" style="margin-top:8px">${list.length?list.map(x=>`<button class="lc" data-lc="${esc(x.id)}"><b>${esc(L(x.n))}</b><p>${esc(L(x.why))}</p><span class="who">${esc(L(x.area))}</span></button>`).join(''):`<p class="sub">${T('ما لقينا ترشيحًا مطابقًا، جرّب كلمات أخرى.','No close match; try other words.')}</p>`}</div></div>`};
+ if(AI.s){box.innerHTML=`<p class="sub">✦ ${T('نسأل ترشيحات أهل المدينة…','Searching local picks…')}</p>`;try{const list=allLocs().map(x=>`${x.id}: ${x.n.en} (${x.area.en}) - ${x.why.en}`).join('\n');const r=await AI.s(`A visitor in Madinah asks for a recommendation: "${q}". Choose up to 3 matching places ONLY from these locals' picks:\n${list}\nReply JSON only: {"ids":["..."],"note":"one short sentence in ${langName()} explaining the choice"}`,{cache:false,modelTier:'quick'});const j=JSON.parse((r.text.match(/\{[\s\S]*\}/)||['{}'])[0]);const L2=(j.ids||[]).map(id=>allLocs().find(x=>x.id===id)).filter(Boolean);render(L2.length?L2:localAsk(q),j.note||'');return}catch(err){}}
+ render(localAsk(q),'');
+};
+$('#lcAns').addEventListener('click',e=>{const b=e.target.closest('[data-lc]');if(b){lcStar=5;lcDraft='';localSheet(b.dataset.lc)}});
+
+/* chat AI status */
+const _chatR=R.chat;R.chat=()=>{_chatR();$('#chatAI').innerHTML=AI.s?`<span class="aiB">✦ ${T('ذكاء اصطناعي حقيقي','Live AI')}</span> ${T(`يجيبك بـ${langName()==='Arabic'?'العربية':langName()} من مصادر موثوقة`,`Answers in ${langName()} from reliable sources`)}`:T('نموذج أولي: إجابات من قاعدة محتوى مُعدّة ومرتبطة بمصادر. يعمل بالذكاء الاصطناعي عند فتحه بحساب Claude.','Prototype: answers from a prepared, sourced content base. Runs on live AI when opened with a Claude account.')};
+const _guidesR=R.guides;R.guides=()=>{_guidesR();$$('#gList .g').forEach(el=>{const g=G[+el.dataset.g];if(g&&g.acc)el.querySelector('.badge').insertAdjacentHTML('afterend',` <span class="acc">♿ ${T('يدعم ذوي الإعاقة','Accessible')}</span>`)})};
+$('#oWheel').onchange=e=>{st.a11y.wheel=e.target.checked;save();applyA11y()};
+if(st.cl&&!['ar','en'].includes(st.cl))lang='en';
+applyA11y();
+
+R.home=renderStatic;
+applyLang();
+go((location.hash.slice(1))||'home',false);
+}
+</script>
+</body>
+</html>
